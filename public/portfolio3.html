@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unique Portfolio Template</title>
+  <style>
+    /* Reset & base */
+    * { box-sizing: border-box; 
+        margin: 0; 
+        padding: 0; 
+        scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex; 
+      min-height: 100vh; 
+      background: #f0f2f5; color:
+       #222;
+    }
+
+    /* Sidebar */
+    nav {
+      position: fixed; 
+      left: 0; 
+      top: 0; 
+      bottom: 0;
+      width: 250px;
+      background: #24292e; 
+      color: white;
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      padding: 2rem 1rem;
+    }
+    nav h1 { font-size: 1.8rem; 
+        margin-bottom: 1.5rem; 
+        letter-spacing: 2px; 
+        user-select: none; }
+    nav ul { list-style: none;
+         width: 100%; }
+    nav ul li { margin: 1rem 0; }
+    nav ul li a {
+      color: #bbb; 
+      text-decoration: none; 
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+       border-radius: 4px; 
+       display: block;
+      transition: background 0.3s, color 0.3s;
+    }
+    nav ul li a:hover, nav ul li a.active { background: #0366d6; color: white; }
+
+    /* Main content */
+    main { 
+        margin-left: 250px; 
+        padding: 2rem; flex: 1; }
+    section {
+         margin-bottom: 3rem; 
+        max-width: 900px; }
+    section h2 {
+      font-size: 2rem; margin-bottom: 1rem;
+      border-bottom: 3px solid #0366d6; 
+      padding-bottom: 0.3rem; 
+      letter-spacing: 1.5px;
+    }
+
+    /* About */
+    #about { 
+        text-align: center; }
+    #about p { 
+        line-height: 1.6; 
+        font-size: 1.1rem; 
+        margin-top: 0.5rem;
+         color: #444; }
+    #profileDisplay {
+      width: 150px; 
+      height: 150px;
+       border-radius: 50%; 
+       object-fit: cover;
+      border: 3px solid #0366d6; 
+      margin: 1rem 0;
+      box-shadow: 0 4px 10px rgb(3 102 214 / 0.3);
+    }
+
+    /* Skills */
+    #skillsList { display: flex; 
+        flex-wrap: wrap; 
+        gap: 0.5rem; 
+        margin-top: 1rem; 
+        justify-content: center; }
+    .skill-badge {
+      background: #0366d6; 
+      color: white; 
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px; 
+      font-size: 0.9rem; 
+      font-weight: 600;
+      box-shadow: 0 2px 5px rgb(0 0 0 / 0.2);
+    }
+
+    /* Projects grid */
+    #projects .project-list {
+         display: grid; 
+        grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); 
+        gap: 1.5rem; 
+        margin-top: 1rem; }
+    .project {
+      background: white; 
+      border-radius: 8px; 
+      box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+      padding: 1rem; 
+      display: flex; 
+      flex-direction: column; 
+      transition: transform 0.3s;
+    }
+    .project:hover { 
+        transform: translateY(-5px); 
+        box-shadow: 0 8px 16px rgb(0 0 0 / 0.15); }
+    .project img { 
+        width: 100%;
+        border-radius: 6px;
+        margin-bottom: 0.8rem;
+        object-fit: cover; 
+        height: 160px; }
+    .project h3 {
+         margin-bottom: 0.5rem; 
+         color: #0366d6; }
+    .project p { flex: 1; 
+        font-size: 0.95rem;
+         color: #555; }
+
+    /* Resume iframe */
+    #resume iframe {
+         width: 100%; 
+        height: 500px; 
+        border-radius: 8px; 
+        border: 1px solid #ddd; 
+        box-shadow: 0 4px 8px rgb(0 0 0 / 0.1); }
+
+    /* Contact */
+    #contact p { 
+        font-size: 1.1rem; 
+        margin-bottom: 0.6rem; }
+    #contact a { 
+        color: #0366d6;
+         text-decoration: none; 
+         font-weight: 600; }
+    #contact a:hover { 
+        text-decoration: underline; }
+
+    /* Form styles */
+    form {
+      margin-bottom: 3rem; 
+      max-width: 900px; 
+      background: white;
+      padding: 2rem;
+       border-radius: 10px; 
+       box-shadow: 0 4px 15px rgb(0 0 0 / 0.1);
+    }
+    form h2 { 
+        margin-bottom: 1rem; 
+        color: #0366d6; }
+    form label { 
+        display: block;
+         margin-top: 1rem;
+          margin-bottom: 0.4rem; 
+          font-weight: 600; }
+    form input[type="text"], form input[type="email"], form textarea, form input[type="file"] {
+      width: 100%; 
+      padding: 0.5rem; 
+      font-size: 1rem;
+       border: 1px solid #ccc;
+      border-radius: 6px; 
+      transition: border-color 0.3s;
+    }
+    form textarea {
+         resize: vertical; 
+        min-height: 80px; }
+    form button {
+      margin-top: 2rem; 
+      padding: 0.7rem 2rem; 
+      background: #0366d6; 
+      color: white;
+      border: none; 
+      border-radius: 6px; 
+      font-size: 1rem; 
+      cursor: pointer; 
+      transition: background 0.3s;
+    }
+    form button:hover { background: #024ea2; }
+
+    /* Download Section */
+    #download { 
+        display: none; 
+        margin-top: 2rem; 
+        background: white;
+         padding: 2rem;
+          border-radius: 10px;
+           box-shadow: 0 4px 15px rgb(0 0 0 / 0.1); }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      nav { position: relative;
+         width: 100%;
+          height: auto; 
+          flex-direction: row; 
+          justify-content: center; 
+          padding: 1rem 0; }
+      nav h1 { margin-right: 2rem; }
+      nav ul { display: flex; gap: 1rem; }
+      nav ul li { margin: 0; }
+      main { margin-left: 0; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1 id="navName">Your Name</h1>
+    <ul>
+      <li><a href="#about" class="active">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#download">Download</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Form -->
+    <form id="form">
+      <h2>Build Your Portfolio</h2>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="John Doe" required />
+
+      <label for="bio">Short Bio</label>
+      <textarea id="bio" placeholder="A passionate web developer..."></textarea>
+
+      <label for="profilePic">Profile Picture (image)</label>
+      <input type="file" id="profilePic" accept="image/*" />
+
+      <label for="aboutText">About You (detailed)</label>
+      <textarea id="aboutText" placeholder="Tell something about yourself..."></textarea>
+
+      <label for="skillsInput">Skills (comma separated)</label>
+      <input type="text" id="skillsInput" placeholder="HTML, CSS, JavaScript, React" />
+
+      <label for="project1Title">Project 1 Title</label>
+      <input type="text" id="project1Title" placeholder="Project 1 Title" />
+      <label for="project1Desc">Project 1 Description</label>
+      <textarea id="project1Desc" placeholder="Describe your project 1..."></textarea>
+      <label for="project1Img">Project 1 Image</label>
+      <input type="file" id="project1Img" accept="image/*" />
+
+      <label for="project2Title">Project 2 Title</label>
+      <input type="text" id="project2Title" placeholder="Project 2 Title" />
+      <label for="project2Desc">Project 2 Description</label>
+      <textarea id="project2Desc" placeholder="Describe your project 2..."></textarea>
+      <label for="project2Img">Project 2 Image</label>
+      <input type="file" id="project2Img" accept="image/*" />
+
+      <label for="project3Title">Project 3 Title</label>
+      <input type="text" id="project3Title" placeholder="Project 3 Title" />
+      <label for="project3Desc">Project 3 Description</label>
+      <textarea id="project3Desc" placeholder="Describe your project 3..."></textarea>
+      <label for="project3Img">Project 3 Image</label>
+      <input type="file" id="project3Img" accept="image/*" />
+
+      <label for="resumeFile">Upload Resume (PDF)</label>
+      <input type="file" id="resumeFile" accept="application/pdf" />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com" />
+
+      <label for="github">GitHub Username</label>
+      <input type="text" id="github" placeholder="githubusername" />
+
+      <label for="linkedin">LinkedIn URL</label>
+      <input type="text" id="linkedin" placeholder="https://linkedin.com/in/yourprofile" />
+
+      <button type="button" onclick="buildPortfolio()">Generate Portfolio</button>
+    </form>
+
+    <!-- Portfolio Sections -->
+    <section id="about" style="display:none;">
+      <h2>About Me</h2>
+      <img id="profileDisplay" src="https://via.placeholder.com/150" alt="Profile" />
+      <p id="bioDisplay"></p>
+      <p id="aboutDisplay"></p>
+    </section>
+
+    <section id="skills" style="display:none;">
+      <h2>Skills</h2>
+      <div id="skillsList"></div>
+    </section>
+
+    <section id="projects" style="display:none;">
+      <h2>Projects</h2>
+      <div class="project-list">
+        <div class="project" id="project1">
+          <img src="https://via.placeholder.com/400x160" alt="Project 1 Image" />
+          <h3></h3>
+          <p></p>
+        </div>
+        <div class="project" id="project2">
+          <img src="https://via.placeholder.com/400x160" alt="Project 2 Image" />
+          <h3></h3>
+          <p></p>
+        </div>
+        <div class="project" id="project3">
+          <img src="https://via.placeholder.com/400x160" alt="Project 3 Image" />
+          <h3></h3>
+          <p></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume" style="display:none;">
+      <h2>Resume</h2>
+      <iframe id="resumeFrame"></iframe>
+    </section>
+
+    <section id="contact" style="display:none;">
+      <h2>Contact</h2>
+      <p>Email: <a href="#" id="emailLink"></a></p>
+      <p>GitHub: <a href="#" id="githubLink" target="_blank" rel="noopener"></a></p>
+      <p>LinkedIn: <a href="#" id="linkedinLink" target="_blank" rel="noopener"></a></p>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download">
+      <h2>Download Portfolio</h2>
+      <p>You can download your generated portfolio as an HTML file.</p>
+      <button onclick="downloadPortfolio()">Download Portfolio (With Form)</button><br><br>
+      <button onclick="downloadTemplate()">Download Template (Without Form)</button>
+    </section>
+  </main>
+
+  <script>
+    function buildPortfolio() {
+      ['about','skills','projects','resume','contact','download'].forEach(id => {
+        document.getElementById(id).style.display = 'block';
+      });
+
+      document.getElementById('navName').textContent =
+        document.getElementById('name').value.trim() || "Your Name";
+
+      document.getElementById('bioDisplay').textContent =
+        document.getElementById('bio').value.trim() || "A passionate developer.";
+      document.getElementById('aboutDisplay').textContent =
+        document.getElementById('aboutText').value.trim() || "";
+
+      // Profile image
+      const profilePicInput = document.getElementById('profilePic');
+      const profileDisplay = document.getElementById('profileDisplay');
+      if (profilePicInput.files.length > 0) {
+        const reader = new FileReader();
+        reader.onload = e => profileDisplay.src = e.target.result;
+        reader.readAsDataURL(profilePicInput.files[0]);
+      } else {
+        profileDisplay.src = "https://via.placeholder.com/150";
+      }
+
+      // Skills
+      const skillsInput = document.getElementById('skillsInput').value.trim();
+      const skillsList = document.getElementById('skillsList');
+      skillsList.innerHTML = "";
+      if (skillsInput) {
+        skillsInput.split(',').map(skill => skill.trim()).filter(Boolean).forEach(skill => {
+          const span = document.createElement('span');
+          span.className = 'skill-badge';
+          span.textContent = skill;
+          skillsList.appendChild(span);
+        });
+      }
+
+      // Projects
+      for(let i=1; i<=3; i++) {
+        const title = document.getElementById(`project${i}Title`).value.trim() || `Project ${i}`;
+        const desc = document.getElementById(`project${i}Desc`).value.trim() || `Description for project ${i}.`;
+        const imgInput = document.getElementById(`project${i}Img`);
+        const project = document.getElementById(`project${i}`);
+        project.querySelector('h3').textContent = title;
+        project.querySelector('p').textContent = desc;
+
+        if(imgInput.files.length > 0){
+          const reader = new FileReader();
+          reader.onload = e => project.querySelector('img').src = e.target.result;
+          reader.readAsDataURL(imgInput.files[0]);
+        } else {
+          project.querySelector('img').src = "https://via.placeholder.com/400x160";
+        }
+      }
+
+      // Resume
+      const resumeInput = document.getElementById('resumeFile');
+      const resumeFrame = document.getElementById('resumeFrame');
+      if(resumeInput.files.length > 0){
+        const file = resumeInput.files[0];
+        if(file.type === "application/pdf"){
+          const reader = new FileReader();
+          reader.onload = e => { resumeFrame.src = e.target.result; }
+          reader.readAsDataURL(file);
+        } else { resumeFrame.src = ""; alert("Please upload a PDF file for resume."); }
+      } else { resumeFrame.src = ""; }
+
+      // Contact
+      const email = document.getElementById('email').value.trim() || "you@example.com";
+      const github = document.getElementById('github').value.trim();
+      const linkedin = document.getElementById('linkedin').value.trim();
+
+      const emailLink = document.getElementById('emailLink');
+      emailLink.href = `mailto:${email}`; emailLink.textContent = email;
+
+      const githubLink = document.getElementById('githubLink');
+      githubLink.href = github ? `https://github.com/${github}` : "#";
+      githubLink.textContent = github || "GitHub";
+
+      const linkedinLink = document.getElementById('linkedinLink');
+      linkedinLink.href = linkedin || "#";
+      linkedinLink.textContent = linkedin || "LinkedIn";
+
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function downloadPortfolio() {
+      const content = document.documentElement.outerHTML;
+      const blob = new Blob([content], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = "portfolio.html"; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadTemplate() {
+      const clone = document.documentElement.cloneNode(true);
+
+      // Remove form & download section
+      const form = clone.querySelector('form'); if (form) form.remove();
+      const downloadSec = clone.querySelector('#download'); if (downloadSec) downloadSec.remove();
+
+      const content = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([content], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = "portfolio-template.html"; a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+
+</body>
+</html>
+
+

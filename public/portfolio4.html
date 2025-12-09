@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your Name | Portfolio</title>
+<style>
+  :root {
+    --primary: #007bff;
+    --bg: #f8f9fa;
+    --text: #212529;
+    --dark: #343a40;
+    --white: #fff;
+  }
+
+  * {
+    margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background-color: var(--bg);
+    transition: background-color 0.3s, color 0.3s;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--dark);
+    color: var(--white);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+  }
+
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  nav a:hover {
+    color: var(--primary);
+  }
+
+  header h1 {
+    float: left;
+    font-size: 24px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, var(--primary), #00c6ff);
+    color: white;
+    transition: background 0.3s;
+  }
+
+  .hero h2 {
+    font-size: 36px;
+  }
+
+  .hero span {
+    color: #ffeb3b;
+  }
+
+  .btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: var(--white);
+    color: var(--primary);
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+    cursor: pointer;
+    border: none;
+    font-size: 16px;
+  }
+
+  .btn:hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  section {
+    padding: 60px 20px;
+  }
+
+  h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  #projects .project {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+  #projects img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .skill {
+    background: var(--primary);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  footer {
+    background: var(--dark);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+  }
+
+  form, #design-generator, #website-generator {
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  input, textarea, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+
+  input[type="submit"], button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+
+  input[type="submit"]:hover, button:hover {
+    background: #0056b3;
+  }
+
+  #design-generator label,
+  #website-generator label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  #download-section {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  #download-section h3 {
+    margin-bottom: 15px;
+  }
+
+  @media (max-width: 600px) {
+    nav ul {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    header h1 {
+      float: none;
+      margin-bottom: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Your Name</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#website-generator">Generate Website</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#download-section">Download</a></li>
+      </ul>
+    </nav>
+    <div style="clear:both;"></div>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="container">
+    <h2>Hello, I'm <span>Your Name</span></h2>
+    <p>Web Developer | Designer | Creator</p>
+    <a href="#projects" class="btn">View My Work</a>
+  </div>
+</section>
+
+<section id="design-generator">
+  <h2>Customize Design Colors</h2>
+  <label for="primaryColor">Primary Color:</label>
+  <input type="color" id="primaryColor" value="#007bff" />
+  <label for="backgroundColor">Background Color:</label>
+  <input type="color" id="backgroundColor" value="#f8f9fa" />
+  <label for="textColor">Text Color:</label>
+  <input type="color" id="textColor" value="#212529" />
+  <button onclick="applyColors()">Apply Colors</button>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2>About Me</h2>
+    <p>I am a developer passionate about creating modern web applications. I love solving problems and building tools that make a difference.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2>My Skills</h2>
+    <div class="skills">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">React</div>
+      <div class="skill">Node.js</div>
+      <div class="skill">MongoDB</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2>Projects</h2>
+    <div class="project">
+      <img src="https://via.placeholder.com/400x200" alt="Project One">
+      <h3><a href="https://example.com/project1" target="_blank">Project One</a></h3>
+      <p>A task management web app built with HTML, CSS, and JavaScript.</p>
+    </div>
+    <div class="project">
+      <img src="https://via.placeholder.com/400x200" alt="Project Two">
+      <h3><a href="https://example.com/project2" target="_blank">Project Two</a></h3>
+      <p>Personal blog platform with authentication built using React and Firebase.</p>
+    </div>
+    <div class="project">
+      <img src="https://via.placeholder.com/400x200" alt="Project Three">
+      <h3><a href="https://example.com/project3" target="_blank">Project Three</a></h3>
+      <p>A responsive portfolio template designed to showcase your projects and skills.</p>
+    </div>
+  </div>
+</section>
+
+<section id="website-generator">
+  <h2>Generate Your Mini Portfolio</h2>
+  <form id="generateForm">
+    <label for="userName">Your Name:</label>
+    <input type="text" id="userName" placeholder="John Doe" required />
+    
+    <label for="userDescription">Short Description:</label>
+    <textarea id="userDescription" rows="3" placeholder="A passionate web developer..." required></textarea>
+    
+    <label for="userImage">Upload Your Image:</label>
+    <input type="file" id="userImage" accept="image/*" required />
+
+    <!-- New Skills input -->
+    <label for="userSkills">Your Skills (comma separated):</label>
+    <input type="text" id="userSkills" placeholder="HTML, CSS, JavaScript, React" required />
+
+    <!-- Image Preview -->
+    <div id="imagePreview" style="margin:20px 0; text-align:center; display:none;">
+      <img id="previewImg" src="" alt="Preview" style="max-width:200px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.2);" />
+    </div>
+
+    <button type="submit">Generate Portfolio HTML</button>
+  </form>
+
+  <div id="download-section" style="display:none;">
+    <h3>Your portfolio HTML file is ready to download:</h3>
+    <a id="downloadLink" href="#" download="portfolio.html" class="btn">Download Portfolio</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2>Contact Me</h2>
+    <form onsubmit="return handleSubmit(event)">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <input type="submit" value="Send Message" />
+    </form>
+  </div>
+</section>
+
+<section id="download-section">
+  <div class="container">
+    <h2>Download My Resume</h2>
+    <a href="https://example.com/your_resume.pdf" download class="btn">Download PDF</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Your Name. All rights reserved.</p>
+</footer>
+
+<script>
+  function applyColors() {
+    const primary = document.getElementById('primaryColor').value;
+    const bg = document.getElementById('backgroundColor').value;
+    const text = document.getElementById('textColor').value;
+
+    document.documentElement.style.setProperty('--primary', primary);
+    document.documentElement.style.setProperty('--bg', bg);
+    document.documentElement.style.setProperty('--text', text);
+  }
+
+  // Show image preview
+  document.getElementById('userImage').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('previewImg').src = e.target.result;
+        document.getElementById('imagePreview').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Generate portfolio file
+  document.getElementById('generateForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('userName').value.trim();
+    const desc = document.getElementById('userDescription').value.trim();
+    const skillsInput = document.getElementById('userSkills').value.trim();
+    const skills = skillsInput.split(',').map(s => s.trim()).filter(s => s.length > 0);
+
+    const fileInput = document.getElementById('userImage');
+    const file = fileInput.files[0];
+
+    if (!file) {
+      alert('Please upload an image.');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      const imageDataURL = event.target.result;
+
+      const skillsHTML = skills.map(skill => `<div class="skill">${skill}</div>`).join('');
+
+      const portfolioHTML = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${name} | Portfolio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      color: #212529;
+      text-align: center;
+      padding: 40px 20px;
+      max-width: 700px;
+      margin: auto;
+    }
+    img {
+      max-width: 250px;
+      border-radius: 50%;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.2rem;
+      line-height: 1.5;
+      color: #555;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .skill {
+      background: #007bff;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <img src="${imageDataURL}" alt="${name}"/>
+  <h1>${name}</h1>
+  <p>${desc}</p>
+  <div class="skills">
+    ${skillsHTML}
+  </div>
+</body>
+</html>
+`;
+
+      const blob = new Blob([portfolioHTML], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+
+      const downloadLink = document.getElementById('downloadLink');
+      downloadLink.href = url;
+
+      document.querySelector('#website-generator #download-section').style.display = 'block';
+      document.querySelector('#website-generator #download-section').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    alert('Thank you for your message! I will get back to you soon.');
+    e.target.reset();
+    return false;
+  }
+</script>
+
+</body>
+</html>

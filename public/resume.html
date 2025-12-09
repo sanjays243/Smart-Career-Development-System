@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Home Page</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="resumebuild.css">
+    </head>
+
+    <style>
+        
+body {
+  background: #777;;
+}
+.navbars a {
+    display: inline-block;
+    padding: 1rem 1.5rem;
+    font-size: 1.6rem;
+    
+    border-radius: 5px;
+    text-transform: capitalize;
+
+}
+
+.navbars a:hover {
+    background-color: rgb(102, 102, 210);
+    color: var(--white);
+}
+
+.navbars {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 15px 40px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  padding: 30px;
+  
+}
+
+.logo {
+  color: #000000;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.navs-links {
+  list-style: none;
+  display: flex;
+}
+
+.navs-links li {
+  margin-left: 25px;
+}
+
+.navs-links a {
+  text-decoration: none;
+  color:#777;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.navs-links a:hover {
+  color: #ffffff;
+     
+}
+
+
+/* Mobile Menu Icon */
+.menu-icon {
+  display: none;
+  font-size: 26px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navs-links {
+    position: absolute;
+    top: 60px;
+    right: -100%;
+    background: #111;
+    height: 100vh;
+    width: 200px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding-top: 40px;
+    transition: 0.4s;
+  }
+
+  .navs-links.active {
+    right: 0;
+  }
+
+  .navs-links li {
+    margin: 20px 0;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+}
+    </style>
+    <body>
+
+        
+   <!-- Navigation Bar Section -->
+  <nav class="navbars">
+      <div style="display: flex; align-items: center;">
+  <img src="logo.png" alt="Logo" style="width:55px;   margin-right:0; padding:0;">
+  <a href="home.html" class="logo" style="text-decoration:none; color:black; font-size:25px; font-weight:bold; margin-left:0;">
+    Smart Career Coach
+  </a>
+</div>
+    <ul class="navs-links" id="navsLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="atsresume.html">Ats Resume</a></li>
+      <li><a href="resume.html">Resume Build</a></li>
+      <li><a href="mockinterview.html">Mock Interview</a></li>
+      <li><a href="portfoliointerface.html">Portfolio</a></li>
+      <li><a href="self-intro.html">Self Intro</a></li>
+    </ul>
+
+    <!-- Mobile Menu Icon -->
+    <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+  </nav>
+
+
+
+
+
+
+        <nav class = "navbar bg-white">
+            <div class="container">
+                <div class = "navbar-content">
+                    <div class = "brand-and-toggler">
+                        <a href = "index.html" class = "navbar-brand">
+                            <img src = "curriculum-vitae.jpg" alt = "" class = "navbar-brand-icon">
+                            <span class = "navbar-brand-text">Build <span>resume.</span>
+                        </a>
+                        
+                            <div class = "bars">
+                              
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <header class = "header bg-bright" id = "header">
+            <div class = "container">
+                <div class = "header-content text-center">
+                    <h6 class = "text-uppercase text-blue-dark fs-14 fw-6 ls-1">online resume builder</h6>
+                    <h1 class = "lg-title">Only 2% of resumes make it pas the first round. Be in the top 2%</h1>
+                    <p class = "text-dark fs-18">Use professional field-tested resume templates that follow that exact 'resume rules' employers look for. Easy to use and done within minutes - try now for free!</p>
+                    <a href = "resumebuild.html" class = "btn btn-primary text-uppercase">create my resume</a>
+                    <img src = "online-curriculum-vitae-template_23-2148783603.jpg">
+                </div>
+            </div>
+        </header>
+
+        
+        <div class="section-one">
+            <div class="container">
+                <div class = "section-one-content">
+                    <div class="section-one-l">
+                        <img src = "choice-worker-concept_23-2148631103.jpg" style="border-radius: 50%;">
+                    </div>
+                    <div class = "section-one-r text-center">
+                        <h2 class = "lg-title">Use the best resume maker as your guide!</h2>
+                        <p class = "text">Getting that dream job can seem like an impossible task. We're here to change that. Give yourself a real advantage with the best online resume maker: created by experts, imporved by data, trusted by millions of professionals.</p>
+                        <div class = "btn-group">
+                            <a href = "resumebuild.html" class = "btn btn-primary text-uppercase">create my resume</a>
+                            <a href = "#" class = "btn btn-secondary text-uppercase">watch video</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class = "section-two bg-bright">
+            <div class="container">
+                <div class="section-two-content">
+                    <div class = "section-items">
+                        <div class = "section-item">
+                            <div class = "section-item-icon">
+                                <img src = "4832546.jpg" alt = "" style="border-radius: 50%;">
+                            </div>
+                            <h5 class = "section-item-title">Make a resume that wins interviews!</h5>
+                            <p class = "text">Use our resume maker with its advanced creation tools to tell professional story that engages recruiters, hiring managers and even CEOs.</p>
+                        </div>
+
+                        <div class = "section-item">
+                            <div class = "section-item-icon">
+                                <img src = "selected-resume_23-2147499581.jpg" alt = "" style="border-radius:50%;">
+                            </div>
+                            <h5 class = "section-item-title">Resume writing made easy!</h5>
+                            <p class = "text">Resume writing has never been this effortless. Pre-generated text, visual designs and more - all already integrated into the resume maker. Just fill in your details.</p>
+                        </div>
+
+                        <div class = "section-item">
+                            <div class = "section-item-icon">
+                                <img src = "selected-resume_23-2147499581.jpg" alt = "" style="border-radius: 50%;">
+                            </div>
+                            <h5 class = "section-item-title">A recruiter-tested CV maker tool</h5>
+                            <p class = "text">Our resume builder and its pre-generated content are tested by recruiters and IT experts. We help your CV become truly competitive in the hiring process.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+        
+    </body>
+</html>
