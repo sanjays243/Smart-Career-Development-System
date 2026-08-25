@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Professional Self-Introduction</title>
+  <style>
+    :root {
+      --primary-color: #0f172a;
+      --accent-color: #2563eb;
+      --bg-color: #f1f5f9;
+      --card-hover: #e0f2fe;
+    }
+    body {
+      background-image: url();
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--primary-color);
+    }
+    header {
+      padding: 2rem;
+      background-color: var(--primary-color);
+      color: white;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-top: 150px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      background-color: var(--card-hover);
+    }
+    .output {
+      margin-top: 2rem;
+      background: white;
+      padding: 2rem;
+      border-left: 4px solid var(--accent-color);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: none;
+    }
+    .intro-selector {
+      margin-bottom: 1rem;
+      font-weight: bold;
+    }
+    select {
+      padding: 0.5rem;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      border-radius: 5px;
+    }
+    .speak-btn {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background-color: var(--accent-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .speak-btn:hover {
+      background-color: #1d4ed8;
+    }
+    #text-content {
+      white-space: pre-wrap;
+      line-height: 1.6;
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+
+body {
+  background: #777;;
+}
+.navbar a {
+    display: inline-block;
+    padding: 1rem 1.5rem;
+    font-size: 1.6rem;
+    
+    border-radius: 5px;
+    text-transform: capitalize;
+
+}
+
+.navbar a:hover {
+    background-color: rgb(102, 102, 210);
+    color: var(--white);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 15px 40px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  padding: 10px;
+}
+
+.logo {
+  color: #000000;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-links li {
+  margin-left: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color:#777;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+     
+}
+
+
+/* Mobile Menu Icon */
+.menu-icon {
+  display: none;
+  font-size: 26px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    right: -100%;
+    background: #111;
+    height: 100vh;
+    width: 200px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding-top: 40px;
+    transition: 0.4s;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links li {
+    margin: 20px 0;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+
+  
+   <!-- Navigation Bar Section -->
+  <nav class="navbar">
+      <div style="display: flex; align-items: center;">
+  <img src="logo.png" alt="Logo" style="width:55px;   margin-right:0; padding:0;">
+  <a href="home.html" class="logo" style="text-decoration:none; color:black; font-size:25px; font-weight:bold; margin-left:0;">
+    Smart Career Coach
+  </a>
+</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="atsresume.html">Ats Resume</a></li>
+      <li><a href="resume.html">Resume Build</a></li>
+      <li><a href="mockinterview.html">Mock Interview</a></li>
+      <li><a href="portfoliointerface.html">Portfolio</a></li>
+      <li><a href="self-intro.html">Self Intro</a></li>
+    </ul>
+
+    <!-- Mobile Menu Icon -->
+    <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+  </nav>
+
+<header>Professional Self-Introduction</header>
+
+<div class="container">
+  <div class="cards">
+    <div class="card" onclick="loadCategory('student')">School Student</div>
+    <div class="card" onclick="loadCategory('college')">College Student</div>
+    <div class="card" onclick="loadCategory('it')">IT Fresher</div>
+    <div class="card" onclick="loadCategory('nonit')">Non-IT Fresher</div>
+    <div class="card" onclick="loadCategory('newjoin')">New Joiner</div>
+    <div class="card" onclick="loadCategory('manager')">Manager / Lead</div>
+  </div>
+
+  <div id="output" class="output">
+    <div class="intro-selector">
+      Select Format:
+      <select id="intro-variant" onchange="showIntro(currentRole, this.value)">
+        <option value="0">Version 1</option>
+        <option value="1">Version 2</option>
+        <option value="2">Version 3</option>
+        <option value="3">Version 4</option>
+        <option value="4">Version 5</option>
+      </select>
+    </div>
+    <div id="text-content"></div>
+    <button class="speak-btn" onclick="toggleSpeech()" id="speechToggle">🔊 Read Aloud</button>
+  </div>
+</div>
+
+<script>
+  let currentRole = '';
+  let speech = window.speechSynthesis;
+  let isSpeaking = false;
+
+  const intros = {
+    student: [
+      `Hello everyone! My name is [Your Name], and I’m currently studying in Class 10 at [School Name]. I have a keen interest in science and technology and often participate in science exhibitions and quizzes. One of my favorite activities is building simple circuits and learning how machines work.
+Besides academics, I’m also an active member of our school’s debate team and enjoy improving my communication skills. I recently won second place in a zonal quiz competition, which boosted my confidence even further. I believe in teamwork, discipline, and developing both academic and creative skills. I look forward to learning from you all and sharing my experiences as well. Thank you!`,
+      `Good day! I'm [Your Name], currently a Class 9 student at [School Name]. I’ve always been curious about how the world works, especially when it comes to math and computers. I’ve started learning basic Python programming through online platforms, which has been really fun and engaging.
+Apart from academics, I enjoy writing poems and short stories. I’m also part of the Scouts and Guides team and believe that teamwork and leadership are important both inside and outside the classroom. My goal is to explore computer engineering in the future, and I’m working step by step toward that dream.`,
+      `Hello everyone, I’m [Your Name], a Class 8 student at [School Name]. I’m passionate about exploring different subjects like astronomy, history, and English literature. I love reading books about space, and I dream of becoming a scientist at ISRO one day.
+Outside academics, I participate in storytelling and drawing competitions. I’ve won prizes for creative writing and also for painting. I believe school is the foundation of our dreams, and I want to make the best use of every opportunity I get. It’s great to be part of this learning journey!`,
+      `Hi, I’m [Your Name] from Class 11. My core interests are biology, environmental science, and robotics. I’ve taken part in several school-level environmental awareness programs and tree-planting drives. I’m very passionate about preserving nature.
+I also lead our school’s eco-club and help organize awareness activities. Recently, I gave a presentation on clean energy in our school assembly. I believe learning isn’t just about textbooks but also about developing leadership, empathy, and problem-solving skills. Thank you!`,
+      `IGood morning! I’m [Your Name], a Class 12 student at [School Name] preparing for my board exams. I am highly focused on subjects like Physics and Mathematics and plan to pursue engineering. I’ve participated in Olympiads and coding workshops, which helped me build logical thinking.
+I enjoy volunteering at school events and mentoring juniors in subjects like Science. Outside school, I read biographies of inventors and scientists. My dream is to contribute to India’s space or defense research sector and continue lifelong learning.`
+    ],
+    college: [
+      `Hello, I’m [Your Name], currently in my second year of [Your Degree] at [College Name]. My academic interests include [Core Subjects], and I’m also building skills in tools like Excel, Python, and Google Analytics.
+I’ve been a part of our cultural committee and managed several intercollege events, which helped me grow as a communicator and organizer. I’m currently exploring internship opportunities in [HR/Finance/Analytics/etc.], and I look forward to working with organizations where I can contribute meaningfully and gain industry exposure.`,
+      `Hi, I’m [Your Name], pursuing my final year of [BBA/B.Com/B.A] at [College]. I’m a focused learner with a passion for public speaking, organizing events, and leading teams.
+I’ve completed certifications in Tally, MS Office, and soft skills training. During my second year, I did a virtual internship in business development and learned the importance of goal-setting and teamwork. I’m now preparing to enter the corporate world and aim to build a career in marketing or operations.`,
+      `Greetings! I’m [Your Name], currently in the third year of my B.Sc in Mathematics from [University]. I’ve always loved solving problems and analyzing data, which led me to pursue online certifications in data science and analytics.
+I’m part of our college’s mathematics club, where we conduct math quizzes and problem-solving events. My long-term goal is to become a data analyst or pursue research in applied mathematics. I believe in continuous learning, and I’m excited to explore career paths that combine math and technology.`,
+      `I’m [Your Name], a final-year student of B.A. English Literature at [College Name]. Literature has helped me develop strong communication and analytical skills. I’ve written for our college magazine, hosted fests, and even won prizes in creative writing.
+Currently, I’m learning content marketing and social media branding. I want to pursue a career in content creation, publishing, or education. I’m passionate about language and storytelling and want to use them to connect with people.`,
+      `Hello, I’m [Your Name], pursuing B.Com with a specialization in Accounting and Taxation. I’ve always enjoyed working with numbers and systems, and recently cleared my CA foundation exam.
+I’ve worked on academic mini-projects related to GST and income tax filing. I’m also a volunteer tutor for underprivileged children in my locality. My aim is to become a chartered accountant and help small businesses manage their finances effectively.`
+    ],
+    it: [
+      `Hello, my name is [Your Name], and I recently completed my Bachelor's degree in Computer Science from [Your College].
+Over the last couple of years, I’ve developed a strong interest in full-stack web development. I’ve worked on several personal and academic projects using technologies like HTML, CSS, JavaScript, React for frontend, and Node.js with MongoDB for the backend.
+One of my key projects was a Job Portal application where I built the entire system end-to-end including secure login, job listing filters, and role-based dashboards. It helped me understand backend routing, authentication, and database modeling.
+In addition to hands-on coding, I’ve also worked with Git for version control, VS Code as my primary IDE, and I’ve explored basic CI/CD pipelines for deploying my work.
+I regularly practice problem-solving on platforms like HackerRank and LeetCode to sharpen my algorithmic skills.
+I’m passionate about building responsive, accessible, and scalable applications, and I’m excited to join a team where I can contribute to real-world solutions and grow as a software engineer.`,
+      `Good morning! I’m [Your Name], a Computer Science graduate with a strong inclination toward cloud computing and DevOps practices.
+During my final year, I completed a cloud internship where I explored Microsoft Azure and learned how to deploy web apps, configure virtual machines, and monitor cloud resources.
+I’ve also taken online certifications in Docker and GitHub Actions to understand containerization and CI/CD concepts.
+While I enjoy coding in Python and Java, my focus has recently shifted toward integrating development with automated deployment and operations.
+I believe that in today’s fast-moving development cycles, knowing cloud tools, pipelines, and automation is just as important as writing good code.
+I’m excited to begin my professional journey in an organization that emphasizes modern development practices and cloud-first strategies.`,
+      `Hello everyone, I’m [Your Name], a recent graduate in Computer Science, with a keen interest in front-end development and user interface design.
+I’m proficient in HTML, CSS, JavaScript, and modern frameworks like React.js. I’ve worked on responsive website projects where I applied UI/UX principles to enhance user experience.
+One of my favorite projects was a course listing portal, where I implemented mobile-first design and used animations and transitions for interactive navigation.
+I also have experience with tools like Figma and Adobe XD, where I designed wireframes and prototypes before writing code.
+Beyond coding, I value user empathy and accessibility, ensuring that apps are intuitive and usable for a wide range of users.
+I’m eager to join a design-focused development team where I can contribute creatively and keep learning the evolving design trends and technologies.`,
+      `Hi, I’m [Your Name], a Computer Science fresher with a focused interest in software quality assurance and testing.
+I’ve undergone training in manual testing, test case design, and bug reporting using tools like JIRA. I’ve also started learning automation testing with Selenium and Java.
+In my college project, I played the role of QA lead where I developed test plans, coordinated peer reviews, and identified bugs in front-end behavior and backend APIs.
+What I enjoy most about testing is the investigative nature—understanding how systems behave under different scenarios and ensuring they meet expectations.
+I believe that quality is not just about fixing bugs but about preventing them through planning and clear communication.
+I’m now looking for an opportunity to join a QA team where I can continue developing my skills, contribute to release cycles, and grow into a test automation engineer.`,
+      `Hello, I’m [Your Name], and I’ve recently completed my B.Tech in Computer Science.
+Over the past few years, I’ve explored multiple areas in the IT field—from front-end development using React and Vue.js, backend development with Node.js, to experimenting with Python automation scripts.
+I enjoy building things from scratch, and I’ve developed mini projects like a notes app, an expense tracker, and a quiz game using JavaScript.
+Apart from coding, I’ve taken part in college hackathons, coding contests, and group projects, which helped me improve my collaboration, debugging, and time management skills.
+I try to stay updated with current tech trends by reading blogs and participating in developer communities.
+I’m flexible, eager to learn, and looking for a work environment where I can adapt quickly and gradually specialize in an area that matches my strengths and the team’s goals.`
+    ],
+    nonit: [
+  `Hello, my name is [Your Name], and I’m a Mechanical Engineering graduate from [College Name].  
+My interest lies in the design and manufacturing sector. During my final year, I worked on a mini-project involving an automated pulley system where I applied AutoCAD and SolidWorks for the mechanical design.  
+I’ve completed certifications in CAD software and participated in industrial visits to understand manufacturing workflows.  
+My internship at [Company] gave me practical exposure to design interpretation, material selection, and team-based execution.  
+I enjoy problem-solving and love building physical models and prototypes. My goal is to join a core engineering or design team where I can apply both theoretical and practical knowledge while continuing to learn industry tools and processes.`,
+
+  `Hi, I’m [Your Name], and I recently graduated with a B.Sc in Chemistry.  
+I’m passionate about lab-based research and have done multiple experiments related to organic and physical chemistry, including titration accuracy, chromatography, and reaction analysis.  
+I’m trained in lab safety protocols, basic instrumentation, and chemical inventory handling.  
+My academic project was focused on water quality testing in local communities, where I analyzed mineral content and created awareness reports.  
+I aim to begin my career in a chemical or pharmaceutical lab where I can assist in real-world testing, documentation, and quality assurance.`,
+
+  `Good day! My name is [Your Name], and I recently completed a B.A. in English Literature.  
+I have a deep interest in language, communication, and writing. Over the past few years, I’ve contributed to college magazines, hosted literary events, and written blogs on storytelling, motivation, and education.  
+I also completed a content writing internship, where I created web articles, social media captions, and newsletters for NGOs.  
+My strength lies in expression—whether it's verbal or written—and I want to pursue a career in content writing, public relations, or digital marketing, where I can connect with audiences meaningfully.`,
+
+  `Hello everyone, I’m [Your Name], and I hold a degree in Civil Engineering from [College Name].  
+During my coursework, I worked on several mini-projects related to environmental engineering and building design, and I’m trained in AutoCAD and basic STAAD Pro.  
+I’ve done a short internship at a residential construction site where I learned about field supervision, material quality checks, and site layout planning.  
+I’m particularly interested in sustainable construction practices and I hope to build my career in the infrastructure sector where I can work on green building projects.`,
+
+  `Hi, I’m [Your Name], a B.Com graduate with a focus on finance and accounting.  
+I’ve developed a strong foundation in financial statements, cost accounting, and taxation during my academic years. I also cleared the CA Foundation and am preparing for the next level.  
+I’ve completed a virtual internship in auditing, where I assisted in ledger review and transaction reporting. I also use Tally and Excel for basic accounting tasks.  
+I’m looking forward to beginning my career in accounting, audit, or taxation roles, where I can apply my skills and continue to pursue professional certifications.`
+],
+    newjoin: [
+  `Hi everyone, my name is [Your Name], and I’m thrilled to join the organization as a Software Developer.  
+I come from a background in Computer Science, and over the past few months, I’ve worked extensively with modern web technologies like React.js, Node.js, and MongoDB.  
+In my final-year project, I built a full-stack job portal system where I handled both the frontend UI and backend APIs.  
+Beyond technical skills, I enjoy team-based problem-solving, brainstorming new ideas, and following clean code practices.  
+I’m excited to collaborate with this talented team and contribute to real projects that deliver real impact. Thank you for the warm welcome!`,
+
+  `Hello everyone, I’m [Your Name], and I’ve recently joined as a Business Analyst.  
+My academic background is in Business Analytics and I’ve completed internships that involved data visualization, report generation, and requirement gathering.  
+I enjoy understanding user behavior and using data to uncover insights that support smarter business decisions.  
+I also bring strong documentation and client communication skills, and I’ve worked with tools like Excel, Power BI, and JIRA.  
+I’m excited to contribute by bridging business and technical teams to create better solutions. Looking forward to working with all of you!`,
+
+  `Hi team, I’m [Your Name], and I’m happy to be part of the IT Support and Technical Documentation team.  
+My role involves handling user queries, troubleshooting system issues, and maintaining internal knowledge base articles.  
+I believe in creating user-first solutions and communicating technical information in a way that’s simple and effective.  
+During my internship, I gained hands-on experience with ticketing systems like ServiceNow and tools like Confluence and SharePoint.  
+I look forward to making processes smoother and ensuring everyone gets the support they need to stay productive.`,
+
+  `Hello everyone, I’m [Your Name], a fresh graduate who has just stepped into the professional world.  
+This is my first corporate role, and I’m both grateful and excited for this opportunity.  
+While I’m still new, I bring a strong eagerness to learn, adapt, and grow. I’ve spent the last few months preparing myself with relevant training in [e.g., software development, data analysis, communication skills].  
+I’m looking forward to learning from all of you and gradually finding ways I can contribute effectively to the team. Thanks for having me onboard!`,
+
+  `Hi all, I’m [Your Name], and I recently joined as a Quality Assurance Associate.  
+My background includes an internship where I worked in product testing, test case writing, and basic automation using Selenium.  
+I’ve always enjoyed checking systems for flaws and ensuring everything runs as expected.  
+What excites me about this role is the chance to contribute to the overall product quality and help maintain smooth user experiences.  
+I’m looking forward to learning from the team and growing into a stronger QA professional.`
+],
+    manager: [
+  `Hello everyone, I’m [Your Name], and I currently serve as the Project Manager for this team.  
+With over [X years] of experience in the IT industry, I’ve managed end-to-end delivery for multiple web and enterprise-level applications.  
+My leadership style is rooted in agile methodologies, continuous feedback loops, and clear communication.  
+I believe strongly in creating a safe space where team members can ask questions, share ideas, and grow at their own pace.  
+I’m here to enable the team, remove blockers, and ensure we achieve high-quality outcomes while fostering a positive, collaborative culture.`,
+
+  `Hi, I’m [Your Name], and I’ve had the privilege of leading software engineering teams for the past 5 years.  
+My background includes full-stack development, DevOps, and agile coaching. I’ve worked on scaling applications, streamlining development workflows, and building cross-functional collaboration between developers, testers, and product managers.  
+Mentoring has always been close to my heart—I love working with early-career developers, helping them sharpen their skills, and supporting their professional growth.  
+I look forward to working with all of you and delivering solutions that matter.`,
+
+  `Hello, I’m [Your Name], and I work as a Team Lead in the [Department/Project].  
+My role is to align the team’s goals with the broader organizational vision, ensure task clarity, and help unblock challenges that impact delivery.  
+I’ve been in this industry for over [X years], and one thing I’ve learned is the value of balancing technical depth with people leadership.  
+I aim to build a team where every individual feels heard, valued, and driven. Let’s continue building great things together and supporting one another through it all.`,
+
+  `Hi all, I’m [Your Name], and I focus on execution strategy and delivery management.  
+My core strength lies in translating business requirements into workable development roadmaps.  
+Over the years, I’ve handled product launches, infrastructure migrations, and process automation projects.  
+I enjoy working closely with cross-functional teams to identify goals, break them into deliverables, and align KPIs.  
+I’m always open to feedback, and I believe innovation often comes from ground-level discussions and experimentation.`,
+
+  `Good day, everyone. I’m [Your Name], and I’m here as your Engineering Manager.  
+My goal is to support the team in every possible way—whether it’s clarifying direction, improving processes, or removing obstacles.  
+I believe high-performing teams are built on trust, empowerment, and shared ownership.  
+Over my career, I’ve led teams of various sizes and backgrounds, and I continue to learn from each new challenge.  
+Let’s collaborate to build a culture of excellence and impact. I’m excited to work with each of you.`
+]
+
+  };
+
+  function loadCategory(role) {
+    stopSpeaking(); // Always stop before loading new one
+    currentRole = role;
+    document.getElementById("intro-variant").selectedIndex = 0;
+    showIntro(role, 0);
+    document.getElementById("output").style.display = "block";
+  }
+
+  function showIntro(role, index) {
+    stopSpeaking();
+    const content = intros[role][index];
+    document.getElementById("text-content").textContent = content;
+    updateSpeechButton(false);
+  }
+
+  function toggleSpeech() {
+    if (isSpeaking) {
+      stopSpeaking();
+      updateSpeechButton(false);
+    } else {
+      speakText();
+      updateSpeechButton(true);
+    }
+  }
+
+  function speakText() {
+    const text = document.getElementById("text-content").textContent;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.onend = () => updateSpeechButton(false);
+    speech.speak(utterance);
+    isSpeaking = true;
+  }
+
+  function stopSpeaking() {
+    if (speech.speaking || isSpeaking) {
+      speech.cancel();
+      isSpeaking = false;
+    }
+  }
+
+  function updateSpeechButton(state) {
+    isSpeaking = state;
+    document.getElementById("speechToggle").textContent = state ? "🔇 Mute" : "🔊 Read Aloud";
+  }
+</script>
+
+</body>
+</html>

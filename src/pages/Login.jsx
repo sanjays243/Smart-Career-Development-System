@@ -1,0 +1,230 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+const Login = () => {
+  const [isRightPanelActive, setIsRightPanelActive] = useState(false);
+  const [loginData, setLoginData] = useState({ email: '', password: '' });
+  const [registerData, setRegisterData] = useState({ name: '', email: '', password: '' });
+  const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
+
+  const handleLoginSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const res = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(loginData)
+      });
+
+      const data = await res.json().catch(() => null);
+
+      if (res.ok && data) {
+        alert(`Welcome back, ${data.name}!`);
+        localStorage.setItem('username', data.name);
+        navigate('/');
+        window.location.reload();
+      } else {
+        alert(typeof data === 'string' ? data : (data?.message || 'Login failed. Please check credentials.'));
+      }
+    } catch (err) {
+      alert('Unable to connect to backend server. (Ensure Express server is running on port 5000)');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleRegisterSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const res = await fetch('/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(registerData)
+      });
+
+      if (res.ok) {
+        alert('✅ Registration successful! Please Sign In.');
+        setIsRightPanelActive(false);
+      } else {
+        alert('❌ Registration failed.');
+      }
+    } catch (err) {
+      alert('Unable to connect to backend server.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div style={{
+      minHeight: '80vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '40px 20px'
+    }}>
+      <div style={{
+        background: '#fff',
+        borderRadius: '24px',
+        boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
+        width: '800px',
+        maxWidth: '100%',
+        minHeight: '480px',
+        display: 'flex',
+        overflow: 'hidden',
+        position: 'relative'
+      }}>
+        {/* Sign In Form */}
+        <div style={{
+          width: '50%',
+          padding: '40px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          transition: 'all 0.4s ease'
+        }}>
+          <h2 style={{ fontSize: '1.8rem', color: '#1e293b', marginBottom: '8px' }}>Sign In</h2>
+          <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '25px' }}>Access your Smart Career account</p>
+
+          <form onSubmit={handleLoginSubmit}>
+            <div style={{ marginBottom: '15px' }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Email</label>
+              <input
+                type="email"
+                required
+                value={loginData.email}
+                onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
+                style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+              />
+            </div>
+
+            <div style={{ marginBottom: '20px' }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Password</label>
+              <input
+                type="password"
+                required
+                value={loginData.password}
+                onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
+                style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+              />
+            </div>
+
+            <button type="submit" className="btn" disabled={loading} style={{ width: '100%', padding: '12px' }}>
+              {loading ? 'Signing In...' : 'Sign In'}
+            </button>
+          </form>
+        </div>
+
+        {/* Panel Banner */}
+        <div style={{
+          width: '50%',
+          background: 'linear-gradient(135deg, #3e61ad 0%, #2c3e50 100%)',
+          color: '#fff',
+          padding: '40px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          alignItems: 'center',
+          textAlign: 'center'
+        }}>
+          {!isRightPanelActive ? (
+            <>
+              <h2 style={{ fontSize: '1.8rem', marginBottom: '10px' }}>New User?</h2>
+              <p style={{ color: '#cbd5e1', fontSize: '0.95rem', marginBottom: '25px', lineHeight: '1.5' }}>
+                Sign up today to create ATS resumes, practice mock interviews, and build your portfolio.
+              </p>
+              <button
+                onClick={() => setIsRightPanelActive(true)}
+                className="btn"
+                style={{ background: 'transparent', border: '2px solid #fff', color: '#fff' }}
+              >
+                Create Account
+              </button>
+            </>
+          ) : (
+            <>
+              <h2 style={{ fontSize: '1.8rem', marginBottom: '10px' }}>Welcome Back!</h2>
+              <p style={{ color: '#cbd5e1', fontSize: '0.95rem', marginBottom: '25px', lineHeight: '1.5' }}>
+                Already have an account? Sign in to access your saved resume and interview history.
+              </p>
+              <button
+                onClick={() => setIsRightPanelActive(false)}
+                className="btn"
+                style={{ background: 'transparent', border: '2px solid #fff', color: '#fff' }}
+              >
+                Sign In Instead
+              </button>
+            </>
+          )}
+        </div>
+
+        {/* Overlay Register Form */}
+        {isRightPanelActive && (
+          <div style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '50%',
+            height: '100%',
+            background: '#fff',
+            padding: '40px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            zIndex: 10
+          }}>
+            <h2 style={{ fontSize: '1.8rem', color: '#1e293b', marginBottom: '8px' }}>Create Account</h2>
+            <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: '25px' }}>Enter your details to register</p>
+
+            <form onSubmit={handleRegisterSubmit}>
+              <div style={{ marginBottom: '15px' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Full Name</label>
+                <input
+                  type="text"
+                  required
+                  value={registerData.name}
+                  onChange={(e) => setRegisterData({ ...registerData, name: e.target.value })}
+                  style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                />
+              </div>
+
+              <div style={{ marginBottom: '15px' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Email</label>
+                <input
+                  type="email"
+                  required
+                  value={registerData.email}
+                  onChange={(e) => setRegisterData({ ...registerData, email: e.target.value })}
+                  style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                />
+              </div>
+
+              <div style={{ marginBottom: '20px' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Password</label>
+                <input
+                  type="password"
+                  required
+                  value={registerData.password}
+                  onChange={(e) => setRegisterData({ ...registerData, password: e.target.value })}
+                  style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                />
+              </div>
+
+              <button type="submit" className="btn" disabled={loading} style={{ width: '100%', padding: '12px' }}>
+                {loading ? 'Creating Account...' : 'Register'}
+              </button>
+            </form>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default Login;

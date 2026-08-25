@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mock Interview Platform - IT Professions</title>
+<style>
+  body {
+    
+    background: #f0f4f8;
+    margin: 0; padding: 0;
+    color: #333;
+    margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(-45deg, #cb1130, #bd4e71, #39e6e6, #bf1da9);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: #333;
+   margin-top:150px;
+   
+    
+  }
+  
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.background {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  top: 0; left: 0;
+}
+
+.background div {
+  position: absolute;
+  width: 20px; height: 20px;
+  background: rgba(255, 255, 255, 0.714);
+  border-radius: 50%;
+  animation: float 20s linear infinite;
+
+}
+
+.background div:nth-child(1) { left: 10%; width: 25px; height: 25px; animation-duration: 15s; }
+.background div:nth-child(2) { left: 25%; width: 35px; height: 35px; animation-duration: 18s; }
+.background div:nth-child(3) { left: 40%; width: 20px; height: 20px; animation-duration: 22s; }
+.background div:nth-child(4) { left: 60%; width: 30px; height: 30px; animation-duration: 20s; }
+.background div:nth-child(5) { left: 75%; width: 40px; height: 40px; animation-duration: 25s; }
+.background div:nth-child(6) { left: 85%; width: 15px; height: 15px; animation-duration: 28s; }
+.background div:nth-child(7) { left: 50%; width: 22px; height: 22px; animation-duration: 30s; }
+.background div:nth-child(8) { left: 15%; width: 28px; height: 28px; animation-duration: 35s; }
+.background div:nth-child(9) { left: 70%; width: 18px; height: 18px; animation-duration: 32s; }
+.background div:nth-child(10){ left: 95%; width: 25px; height: 25px; animation-duration: 40s; }
+
+
+@keyframes float {
+  0% { top: 100%; opacity: 0; }
+  50% { opacity: 1; }
+  100% { top: -10%; opacity: 0; }
+}
+
+  header {
+    background: #2c3e50;
+    color: #ecf0f1;
+    padding: 1rem;
+    text-align: center;
+  }
+  .container {
+    max-width: 700px;
+    margin: 2rem auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    padding: 2rem;
+  }
+  select, button {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    margin: 0.5rem 0;
+    border-radius: 5px;
+    border: 1.5px solid #2980b9;
+    cursor: pointer;
+  }
+  select {
+    width: 100%;
+  }
+  button:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+  }
+  .question {
+    font-weight: 600;
+    margin: 1rem 0 0.8rem;
+    font-size: 1.2rem;
+  }
+  .options {
+    list-style: none;
+    padding: 0;
+  }
+  .options li {
+    background: #ecf0f1;
+    margin-bottom: 0.5rem;
+    border-radius: 5px;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+  }
+  .options li:hover {
+    background: #d0e7f9;
+    border-color: #2980b9;
+  }
+  .options li.selected {
+    background: #2980b9;
+    color: white;
+    border-color: #1b5980;
+  }
+  .explanation {
+    background: #dff0d8;
+    color: #3c763d;
+    border-radius: 5px;
+    padding: 1rem;
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+  }
+  .sound-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+
+
+.navbar a {
+    display: inline-block;
+    padding: 1rem 1.5rem;
+    font-size: 1.6rem;
+    color: #777;
+    border-radius: 5px;
+    text-transform: capitalize;
+    
+
+}
+
+.navbar a:hover {
+    background-color: rgb(102, 102, 210);
+    color: var(--white);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 15px 40px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  padding: 5px;
+  
+}
+
+.logo {
+  color: #000000;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-links li {
+  margin-left: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color:#777;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+     
+}
+
+
+/* Mobile Menu Icon */
+.menu-icon {
+  display: none;
+  font-size: 26px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    right: -100%;
+    background: #111;
+    height: 100vh;
+    width: 200px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding-top: 40px;
+    transition: 0.4s;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links li {
+    margin: 20px 0;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+}
+
+
+
+
+</style>
+</head>
+<body>
+
+  
+   <!-- Navigation Bar Section -->
+  <nav class="navbar">
+      <div style="display: flex; align-items: center;">
+  <img src="logo.png" alt="Logo" style="width:55px;   margin-right:0; padding:0;">
+  <a href="home.html" class="logo" style="text-decoration:none; color:black; font-size:25px; font-weight:bold; margin-left:0;">
+    Smart Career Coach
+  </a>
+</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="atsresume.html">Ats Resume</a></li>
+      <li><a href="resume.html">Resume Build</a></li>
+      <li><a href="mockinterview.html">Mock Interview</a></li>
+      <li><a href="portfoliointerface.html">Portfolio</a></li>
+      <li><a href="self-intro.html">Self Intro</a></li>
+    </ul>
+
+    <!-- Mobile Menu Icon -->
+    <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+  </nav>
+
+</head>
+<body>
+
+  
+
+<header>
+
+<div class="background">
+  <div></div><div></div><div></div><div></div><div></div>
+</div>
+
+  <h1>Mock Interview Platform</h1>
+  <p>Select your profession and start practicing!</p>
+</header>
+
+<div class="container">
+
+  <label for="profession-select"><strong>Select Profession:</strong></label>
+  <select id="profession-select">
+    <option value="">--Choose Profession--</option>
+  </select>
+
+  <div id="quiz-area" style="display:none;">
+    <div class="sound-toggle">
+      <label><input type="checkbox" id="sound-toggle" checked /> Narration On/Off</label>
+    </div>
+
+    <div id="question-container">
+      <div class="question" id="question-text"></div>
+      <ul class="options" id="options-list"></ul>
+      <div class="explanation" id="explanation" style="display:none;"></div>
+    </div>
+
+    <div class="controls">
+      <button id="next-btn" disabled>Next</button>
+      <button id="submit-btn" disabled>Submit</button>
+    </div>
+  </div>
+
+</div>
+
+
+
+<script>
+  // Data: 12 IT professions, 2 questions each (for demo, add more to expand)
+  
+  const professionsData = {
+  "Cyber Security": [
+    {
+      question: "What is the main purpose of a firewall?",
+      options: [
+        "To scan for viruses",
+        "To filter incoming and outgoing network traffic",
+        "To speed up the internet connection",
+        "To store user passwords"
+      ],
+      answerIndex: 1,
+      explanation: "A firewall controls network traffic by filtering packets according to security rules to protect systems from unauthorized access."
+    },
+    {
+      question: "Which protocol is used to securely browse a website?",
+      options: [
+        "HTTP",
+        "FTP",
+        "HTTPS",
+        "SMTP"
+      ],
+      answerIndex: 2,
+      explanation: "HTTPS is the secure version of HTTP, encrypting data between browser and website."
+    },
+    {
+      question: "What does VPN stand for?",
+      options: [
+        "Virtual Private Network",
+        "Verified Public Network",
+        "Virtual Public Node",
+        "Verified Private Network"
+      ],
+      answerIndex: 0,
+      explanation: "VPN stands for Virtual Private Network, which encrypts internet traffic and hides user IP addresses."
+    },
+    {
+      question: "What type of attack involves flooding a network with excessive traffic?",
+      options: [
+        "Phishing",
+        "DDoS Attack",
+        "SQL Injection",
+        "Man-in-the-Middle"
+      ],
+      answerIndex: 1,
+      explanation: "DDoS (Distributed Denial of Service) attacks overwhelm a system with traffic to disrupt services."
+    },
+    {
+      question: "Which is a strong password practice?",
+      options: [
+        "Using 'password123'",
+        "Using a mix of letters, numbers, and symbols",
+        "Using your birthdate",
+        "Using the same password everywhere"
+      ],
+      answerIndex: 1,
+      explanation: "Strong passwords include a mix of letters, numbers, and symbols and are unique."
+    },
+    {
+      question: "What does phishing aim to do?",
+      options: [
+        "Steal sensitive information by pretending to be trustworthy",
+        "Scan for viruses",
+        "Encrypt files",
+        "Update software automatically"
+      ],
+      answerIndex: 0,
+      explanation: "Phishing tries to trick users into revealing passwords or personal info via fake messages."
+    },
+    {
+      question: "Which security principle means giving only necessary access?",
+      options: [
+        "Least Privilege",
+        "Maximum Access",
+        "Open Access",
+        "Access Denied"
+      ],
+      answerIndex: 0,
+      explanation: "Least Privilege means users get only the access needed to perform their job."
+    },
+    {
+      question: "What does 2FA stand for?",
+      options: [
+        "Two-Factor Authentication",
+        "Two-Fold Access",
+        "Two-Form Authorization",
+        "Two-Factor Authorization"
+      ],
+      answerIndex: 0,
+      explanation: "2FA adds an extra layer of security requiring two types of verification."
+    },
+    {
+      question: "Which of the following is malware?",
+      options: [
+        "Trojan Horse",
+        "HTTP",
+        "SMTP",
+        "FTP"
+      ],
+      answerIndex: 0,
+      explanation: "A Trojan Horse is malicious software disguised as legitimate software."
+    },
+    {
+      question: "Which encryption method uses two keys: public and private?",
+      options: [
+        "Symmetric Encryption",
+        "Asymmetric Encryption",
+        "Hashing",
+        "Steganography"
+      ],
+      answerIndex: 1,
+      explanation: "Asymmetric encryption uses a public key for encryption and private key for decryption."
+    }
+  ],
+
+  "Developer": [
+    {
+      question: "What does HTML stand for?",
+      options: [
+        "Hyperlinks and Text Markup Language",
+        "Hyper Text Markup Language",
+        "Home Tool Markup Language",
+        "Hyper Tool Markup Language"
+      ],
+      answerIndex: 1,
+      explanation: "HTML stands for Hyper Text Markup Language."
+    },
+    {
+      question: "Which language is primarily used for styling web pages?",
+      options: [
+        "HTML",
+        "Python",
+        "CSS",
+        "JavaScript"
+      ],
+      answerIndex: 2,
+      explanation: "CSS (Cascading Style Sheets) is used to style HTML elements."
+    },
+    {
+      question: "What does JS stand for in web development?",
+      options: [
+        "Java Source",
+        "JavaScript",
+        "Just Script",
+        "Java Style"
+      ],
+      answerIndex: 1,
+      explanation: "JS stands for JavaScript, a scripting language for the web."
+    },
+    {
+      question: "Which symbol is used to denote an ID selector in CSS?",
+      options: [
+        ". (dot)",
+        "# (hash)",
+        "* (asterisk)",
+        "$ (dollar)"
+      ],
+      answerIndex: 1,
+      explanation: "In CSS, '#' denotes an ID selector."
+    },
+    {
+      question: "Which of these is a JavaScript framework?",
+      options: [
+        "React",
+        "Laravel",
+        "Django",
+        "Flask"
+      ],
+      answerIndex: 0,
+      explanation: "React is a popular JavaScript framework for building user interfaces."
+    },
+    {
+      question: "What keyword declares a variable in JavaScript?",
+      options: [
+        "var",
+        "let",
+        "const",
+        "All of the above"
+      ],
+      answerIndex: 3,
+      explanation: "'var', 'let', and 'const' are all used to declare variables in JavaScript."
+    },
+    {
+      question: "Which HTML tag is used to include JavaScript?",
+      options: [
+        "<script>",
+        "<js>",
+        "<javascript>",
+        "<code>"
+      ],
+      answerIndex: 0,
+      explanation: "The <script> tag is used to include JavaScript in HTML."
+    },
+    {
+      question: "Which method is used to print messages to the browser console in JavaScript?",
+      options: [
+        "console.log()",
+        "print()",
+        "echo()",
+        "System.out.println()"
+      ],
+      answerIndex: 0,
+      explanation: "console.log() outputs messages to the browser console."
+    },
+    {
+      question: "What is the correct syntax for an arrow function in JavaScript?",
+      options: [
+        "function => () {}",
+        "() => {}",
+        "() => []",
+        "() -> {}"
+      ],
+      answerIndex: 1,
+      explanation: "An arrow function syntax looks like: () => {}"
+    },
+    {
+      question: "Which method converts a JSON string to a JavaScript object?",
+      options: [
+        "JSON.stringify()",
+        "JSON.parse()",
+        "JSON.convert()",
+        "JSON.toObject()"
+      ],
+      answerIndex: 1,
+      explanation: "JSON.parse() converts a JSON string into a JavaScript object."
+    }
+  ],
+
+  "Data Scientist": [
+    {
+      question: "What is supervised learning?",
+      options: [
+        "Learning without labeled data",
+        "Learning from labeled data",
+        "Learning through reinforcement",
+        "Learning with neural networks only"
+      ],
+      answerIndex: 1,
+      explanation: "Supervised learning uses labeled datasets to train algorithms."
+    },
+    {
+      question: "Which library is commonly used for data manipulation in Python?",
+      options: [
+        "NumPy",
+        "Pandas",
+        "Matplotlib",
+        "Scikit-learn"
+      ],
+      answerIndex: 1,
+      explanation: "Pandas is widely used for data manipulation and analysis."
+    },
+    {
+      question: "Which algorithm is used for classification problems?",
+      options: [
+        "Linear Regression",
+        "Decision Trees",
+        "K-Means Clustering",
+        "PCA"
+      ],
+      answerIndex: 1,
+      explanation: "Decision Trees are commonly used for classification tasks."
+    },
+    {
+      question: "What is the purpose of a confusion matrix?",
+      options: [
+        "To evaluate classification model performance",
+        "To store data",
+        "To split datasets",
+        "To normalize data"
+      ],
+      answerIndex: 0,
+      explanation: "A confusion matrix shows true vs predicted classifications to evaluate model accuracy."
+    },
+    {
+      question: "Which metric is used for regression model evaluation?",
+      options: [
+        "Accuracy",
+        "Mean Squared Error",
+        "F1 Score",
+        "Recall"
+      ],
+      answerIndex: 1,
+      explanation: "Mean Squared Error (MSE) measures regression model error."
+    },
+    {
+      question: "What does PCA stand for?",
+      options: [
+        "Principal Component Analysis",
+        "Primary Cluster Algorithm",
+        "Parallel Computation Array",
+        "Predictive Classification Algorithm"
+      ],
+      answerIndex: 0,
+      explanation: "PCA is used for dimensionality reduction in datasets."
+    },
+    {
+      question: "Which technique is used for unsupervised learning?",
+      options: [
+        "K-Means Clustering",
+        "Logistic Regression",
+        "Random Forest",
+        "Support Vector Machine"
+      ],
+      answerIndex: 0,
+      explanation: "K-Means is a popular clustering algorithm for unsupervised learning."
+    },
+    {
+      question: "Which language is most popular for Data Science?",
+      options: [
+        "Java",
+        "Python",
+        "C++",
+        "Ruby"
+      ],
+      answerIndex: 1,
+      explanation: "Python is widely preferred for Data Science due to libraries and ease of use."
+    },
+    {
+      question: "What is overfitting in machine learning?",
+      options: [
+        "Model performs well on training and test data",
+        "Model performs well on training data but poorly on new data",
+        "Model does not learn anything",
+        "Model has no bias"
+      ],
+      answerIndex: 1,
+      explanation: "Overfitting means the model memorizes training data but does not generalize well."
+    },
+    {
+      question: "Which of these is a Python library for machine learning?",
+      options: [
+        "TensorFlow",
+        "React",
+        "Angular",
+        "Laravel"
+      ],
+      answerIndex: 0,
+      explanation: "TensorFlow is an open-source machine learning library."
+    }
+  ],
+"Network Engineer": [
+  {
+    question: "Which device forwards packets based on MAC addresses?",
+    options: ["Router", "Switch", "Hub", "Gateway"],
+    answerIndex: 1,
+    explanation: "Switches forward frames based on MAC addresses within a LAN."
+  },
+  {
+    question: "What does DHCP stand for?",
+    options: ["Dynamic Host Configuration Protocol", "Data Host Control Protocol", "Dynamic Help Configuration Protocol", "Data Help Control Protocol"],
+    answerIndex: 0,
+    explanation: "DHCP automates assigning IP addresses on a network."
+  },
+  {
+    question: "What is the purpose of a subnet mask?",
+    options: ["Encrypt data", "Identify network vs host portion of IP", "Authenticate users", "Resolve domain names"],
+    answerIndex: 1,
+    explanation: "Subnet masks separate the network and host parts of an IP address."
+  },
+  {
+    question: "Which cable type is immune to EMI?",
+    options: ["Coaxial", "Twisted Pair", "Fiber optic", "Ethernet"],
+    answerIndex: 2,
+    explanation: "Fiber optic cables use light, so they're not affected by electromagnetic interference."
+  },
+  {
+    question: "What does NAT do?",
+    options: ["Encrypting data", "Translating private to public IPs", "Running diagnostics", "Caching DNS records"],
+    answerIndex: 1,
+    explanation: "Network Address Translation (NAT) maps private IP addresses to a public one."
+  },
+  {
+    question: "What port does SSH use by default?",
+    options: ["21", "22", "23", "25"],
+    answerIndex: 1,
+    explanation: "SSH (Secure Shell) defaults to port 22."
+  },
+  {
+    question: "Which layer of the OSI model is responsible for logical addressing?",
+    options: ["Physical", "Data Link", "Network", "Transport"],
+    answerIndex: 2,
+    explanation: "The Network layer (Layer 3) handles IP addressing and routing."
+  },
+  {
+    question: "What protocol translates a domain name to an IP address?",
+    options: ["DHCP", "DNS", "HTTP", "FTP"],
+    answerIndex: 1,
+    explanation: "DNS (Domain Name System) translates domain names to IP addresses."
+  },
+  {
+    question: "What is the purpose of VLANs?",
+    options: ["Increase wireless signal", "Segment networks logically", "Store data", "Host virtual machines"],
+    answerIndex: 1,
+    explanation: "VLANs separate devices into different logical networks even if physically connected together."
+  },
+  {
+    question: "Which tool tests network connectivity?",
+    options: ["ping", "ls", "mkdir", "grep"],
+    answerIndex: 0,
+    explanation: "`ping` sends ICMP echo requests to test reachability."
+  }
+],
+
+"Database Administrator": [
+  {
+    question: "What is ACID in databases?",
+    options: ["Auto, Commit, Instant, Drop", "Atomicity, Consistency, Isolation, Durability", "Add, Change, Insert, Delete", "Always Comply In Data"],
+    answerIndex: 1,
+    explanation: "ACID properties ensure reliable database transactions."
+  },
+  {
+    question: "Which SQL clause filters rows?",
+    options: ["SELECT", "JOIN", "WHERE", "GROUP BY"],
+    answerIndex: 2,
+    explanation: "The WHERE clause filters rows based on conditions."
+  },
+  {
+    question: "What does index do?",
+    options: ["Optimize query performance", "Backup data", "Encrypt tables", "Grant permissions"],
+    answerIndex: 0,
+    explanation: "Indexes speed up lookups on columns."
+  },
+  {
+    question: "Which command removes a table?",
+    options: ["DELETE TABLE", "DROP TABLE", "REMOVE TABLE", "ERASE TABLE"],
+    answerIndex: 1,
+    explanation: "DROP TABLE deletes the table structure and its data."
+  },
+  {
+    question: "What is a primary key?",
+    options: ["Unique row identifier", "User password", "File location", "Database version"],
+    answerIndex: 0,
+    explanation: "A primary key uniquely identifies each row in a table."
+  },
+  {
+    question: "Which backup type captures only changed data since last full backup?",
+    options: ["Full", "Differential", "Incremental", "Mirror"],
+    answerIndex: 2,
+    explanation: "Incremental backups save data changed since last backup."
+  },
+  {
+    question: "Which SQL statement adds rows?",
+    options: ["INSERT", "UPDATE", "ALTER", "CREATE"],
+    answerIndex: 0,
+    explanation: "INSERT adds new records to a table."
+  },
+  {
+    question: "What is normalization?",
+    options: ["Encrypting data", "Organizing tables to reduce duplication", "Backing up data", "Designing UI"],
+    answerIndex: 1,
+    explanation: "Normalization reduces data redundancy by organizing tables efficiently."
+  },
+  {
+    question: "What kind of join returns all rows from left table and matched right rows?",
+    options: ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL JOIN"],
+    answerIndex: 1,
+    explanation: "LEFT JOIN returns all records from left table and those matching on the right."
+  },
+  {
+    question: "Which query aggregates data?",
+    options: ["SELECT *", "COUNT()", "UPDATE", "ALTER"],
+    answerIndex: 1,
+    explanation: "COUNT() is an aggregate SQL function."
+  }
+],
+
+"System Administrator": [
+  {
+    question: "Which command lists files in Unix/Linux?",
+    options: ["ls", "dir", "list", "show"],
+    answerIndex: 0,
+    explanation: "`ls` lists directory contents on Unix/Linux."
+  },
+  {
+    question: "Which file contains user password hashes on Linux?",
+    options: ["/etc/passwd", "/etc/shadow", "/etc/group", "/etc/config"],
+    answerIndex: 1,
+    explanation: "Sensitive password hashes are stored in /etc/shadow."
+  },
+  {
+    question: "Which cmd resets network in Windows?",
+    options: ["ipconfig /flushdns", "netstat /reset", "ifconfig reset", "net reset"],
+    answerIndex: 0,
+    explanation: "`ipconfig /flushdns` clears the DNS resolver cache."
+  },
+  {
+    question: "Which service manages user logins on Windows?",
+    options: ["SSHD", "Winlogon", "cron", "udev"],
+    answerIndex: 1,
+    explanation: "Winlogon handles user login/logout processes."
+  },
+  {
+    question: "Which command shows running processes in Unix/Linux?",
+    options: ["ps", "proc", "tasklist", "run"],
+    answerIndex: 0,
+    explanation: "`ps` lists current processes."
+  },
+  {
+    question: "What is virtualization technology?",
+    options: ["Running apps locally", "Creating virtual machines", "Encrypting disks", "Backing up data"],
+    answerIndex: 1,
+    explanation: "Virtualization enables running multiple OS instances on one host."
+  },
+  {
+    question: "Which log contains system events in Linux?",
+    options: ["/var/log/syslog", "/etc/log", "/log/system", "/var/shop/log"],
+    answerIndex: 0,
+    explanation: "/var/log/syslog (or /var/log/messages) stores system event logs."
+  },
+  {
+    question: "Which command changes file permissions?",
+    options: ["chmod", "chown", "chperm", "permchg"],
+    answerIndex: 0,
+    explanation: "`chmod` modifies file permissions in Unix/Linux."
+  },
+  {
+    question: "What’s the purpose of RAID?",
+    options: ["Encrypt data", "Improve storage performance/fault tolerance", "Monitor CPU", "Manage users"],
+    answerIndex: 1,
+    explanation: "RAID combines disks for redundancy or speed."
+  },
+  {
+    question: "Which tool schedules tasks in Unix/Linux?",
+    options: ["cron", "schtasks", "jobsched", "atd"],
+    answerIndex: 0,
+    explanation: "`cron` is the Unix scheduler for recurring jobs."
+  }
+],
+      "Cloud Engineer": [
+  {
+    question: "What is IaaS in cloud computing?",
+    options: ["Infrastructure as a Service", "Integration as a Software", "Internet as a Service", "Information as a System"],
+    answerIndex: 0,
+    explanation: "IaaS provides virtualized computing resources over the internet."
+  },
+  {
+    question: "Which service is used for object storage in AWS?",
+    options: ["EBS", "S3", "RDS", "EC2"],
+    answerIndex: 1,
+    explanation: "Amazon S3 is AWS's scalable object storage service."
+  },
+  {
+    question: "What does scalability mean in cloud?",
+    options: ["Storing backups", "Handling increased demand", "Encrypting files", "Improving UI"],
+    answerIndex: 1,
+    explanation: "Scalability refers to the ability to handle growth or demand spikes."
+  },
+  {
+    question: "What is a cloud region?",
+    options: ["Data format", "User account type", "Geographical area with data centers", "Pricing model"],
+    answerIndex: 2,
+    explanation: "Regions are physical locations where cloud providers host data centers."
+  },
+  {
+    question: "What does multi-tenancy mean?",
+    options: ["Single user systems", "Dedicated hardware", "Shared resources among users", "Offline backups"],
+    answerIndex: 2,
+    explanation: "Multi-tenancy refers to multiple users sharing infrastructure securely."
+  },
+  {
+    question: "Which is a serverless compute service?",
+    options: ["EC2", "Lambda", "CloudTrail", "CloudWatch"],
+    answerIndex: 1,
+    explanation: "AWS Lambda lets you run code without provisioning servers."
+  },
+  {
+    question: "Which service in Azure handles virtual machines?",
+    options: ["Blob Storage", "VM", "App Service", "Functions"],
+    answerIndex: 1,
+    explanation: "Azure VMs are used to deploy and manage virtual machines."
+  },
+  {
+    question: "What is hybrid cloud?",
+    options: ["Only private servers", "Only public cloud", "Mix of public and private cloud", "No internet access"],
+    answerIndex: 2,
+    explanation: "Hybrid cloud integrates private and public cloud resources."
+  },
+  {
+    question: "Which protocol is commonly used for secure file transfers?",
+    options: ["FTP", "SMTP", "SFTP", "HTTP"],
+    answerIndex: 2,
+    explanation: "SFTP (Secure File Transfer Protocol) encrypts data during transfer."
+  },
+  {
+    question: "Which tool is used to manage cloud infrastructure as code?",
+    options: ["Terraform", "Jenkins", "Postman", "Grafana"],
+    answerIndex: 0,
+    explanation: "Terraform enables infrastructure management using configuration files."
+  }
+],
+
+"DevOps Engineer": [
+  {
+    question: "What is CI/CD?",
+    options: ["Continuous Integration/Continuous Deployment", "Code Integration/Data Control", "Cloud Integration/Code Delivery", "Continuous Insertion/Code Design"],
+    answerIndex: 0,
+    explanation: "CI/CD automates code integration and deployment pipelines."
+  },
+  {
+    question: "Which tool is commonly used for containerization?",
+    options: ["Ansible", "Docker", "Git", "Jenkins"],
+    answerIndex: 1,
+    explanation: "Docker packages applications in containers for consistent environments."
+  },
+  {
+    question: "What does Jenkins do?",
+    options: ["Backup servers", "Run unit tests", "Automate CI/CD pipelines", "Encrypt passwords"],
+    answerIndex: 2,
+    explanation: "Jenkins automates builds and deployments in CI/CD processes."
+  },
+  {
+    question: "Which command lists running Docker containers?",
+    options: ["docker start", "docker ps", "docker run", "docker log"],
+    answerIndex: 1,
+    explanation: "`docker ps` lists all active containers."
+  },
+  {
+    question: "What is infrastructure as code (IaC)?",
+    options: ["Writing network firmware", "Manual configuration", "Code-based infrastructure setup", "Database scripting"],
+    answerIndex: 2,
+    explanation: "IaC lets you provision infrastructure using code and automation."
+  },
+  {
+    question: "Which is a configuration management tool?",
+    options: ["Docker", "Jenkins", "Ansible", "Grafana"],
+    answerIndex: 2,
+    explanation: "Ansible automates software provisioning and configuration."
+  },
+  {
+    question: "What does Git do?",
+    options: ["Run scripts", "Manage code versions", "Host databases", "Build containers"],
+    answerIndex: 1,
+    explanation: "Git is a version control system used to track code changes."
+  },
+  {
+    question: "What is the purpose of a build pipeline?",
+    options: ["Store backups", "Run integration tests and create deployable packages", "Monitor network", "Encrypt logs"],
+    answerIndex: 1,
+    explanation: "A build pipeline automates code build, test, and deployment."
+  },
+  {
+    question: "What is blue-green deployment?",
+    options: ["Offline testing", "Canary rollout", "Switch between two identical environments", "Database sharding"],
+    answerIndex: 2,
+    explanation: "Blue-green deployment reduces downtime by routing traffic to the new environment after testing."
+  },
+  {
+    question: "Which monitoring tool is used for metrics and alerting?",
+    options: ["Jenkins", "Nagios", "Prometheus", "Kubernetes"],
+    answerIndex: 2,
+    explanation: "Prometheus collects and stores time series metrics for monitoring."
+  }
+],
+
+"QA Engineer": [
+  {
+    question: "What does QA stand for?",
+    options: ["Query Analysis", "Quality Assurance", "Quick Assessment", "Qualified Automation"],
+    answerIndex: 1,
+    explanation: "QA ensures the product meets defined standards and requirements."
+  },
+  {
+    question: "Which test verifies individual units of code?",
+    options: ["System Test", "Unit Test", "Integration Test", "Regression Test"],
+    answerIndex: 1,
+    explanation: "Unit tests validate individual functions or components."
+  },
+  {
+    question: "What is black-box testing?",
+    options: ["Testing with source code", "Testing performance", "Testing with no internal knowledge", "Security testing"],
+    answerIndex: 2,
+    explanation: "Black-box testing evaluates software without knowing internal code."
+  },
+  {
+    question: "What is regression testing?",
+    options: ["Testing new features", "Testing after changes to confirm nothing broke", "Stress testing", "Usability testing"],
+    answerIndex: 1,
+    explanation: "Regression tests ensure existing features still work after updates."
+  },
+  {
+    question: "Which tool is used for automated testing?",
+    options: ["JIRA", "Postman", "Selenium", "MySQL"],
+    answerIndex: 2,
+    explanation: "Selenium automates browser testing for web applications."
+  },
+  {
+    question: "What is a test case?",
+    options: ["Bug report", "Set of steps to validate functionality", "UI design", "Database query"],
+    answerIndex: 1,
+    explanation: "A test case outlines how to validate a specific function or feature."
+  },
+  {
+    question: "Which phase involves fixing reported issues?",
+    options: ["Planning", "Execution", "Bug fixing", "Debugging"],
+    answerIndex: 3,
+    explanation: "Debugging involves identifying and fixing defects."
+  },
+  {
+    question: "What is a bug life cycle?",
+    options: ["Order of test execution", "Phases of code compilation", "Stages from defect identification to closure", "Version history"],
+    answerIndex: 2,
+    explanation: "Bug life cycle describes states of a defect from detection to resolution."
+  },
+  {
+    question: "Which test ensures the system works as a whole?",
+    options: ["Unit Testing", "Integration Testing", "System Testing", "Smoke Testing"],
+    answerIndex: 2,
+    explanation: "System testing evaluates the complete and integrated software product."
+  },
+  {
+    question: "What is severity in bug tracking?",
+    options: ["Impact of bug on system", "Likelihood of occurrence", "Developer opinion", "Code version"],
+    answerIndex: 0,
+    explanation: "Severity refers to how badly a defect affects the application."
+  }
+],
+
+"AI Engineer": [
+  {
+    question: "What is the goal of Artificial Intelligence?",
+    options: ["Faster computation", "Human-like decision making", "Data storage", "Graphic rendering"],
+    answerIndex: 1,
+    explanation: "AI aims to simulate human intelligence in machines."
+  },
+  {
+    question: "Which algorithm is used for classification problems?",
+    options: ["Linear Regression", "Decision Tree", "K-Means", "PCA"],
+    answerIndex: 1,
+    explanation: "Decision Trees are used for classification tasks."
+  },
+  {
+    question: "Which library is used for deep learning?",
+    options: ["NumPy", "Pandas", "TensorFlow", "Flask"],
+    answerIndex: 2,
+    explanation: "TensorFlow is widely used for building neural networks."
+  },
+  {
+    question: "What is supervised learning?",
+    options: ["Unlabeled data", "Data with labels and guidance", "Self learning", "Reinforcement feedback"],
+    answerIndex: 1,
+    explanation: "Supervised learning uses labeled data to train models."
+  },
+  {
+    question: "What does NLP stand for?",
+    options: ["Natural Learning Practice", "Neural Link Processor", "Natural Language Processing", "Numerical Logic Program"],
+    answerIndex: 2,
+    explanation: "NLP enables machines to understand and interpret human language."
+  },
+  {
+    question: "What is overfitting?",
+    options: ["Model not trained enough", "Model performs well on test data", "Model fits training data too well and performs poorly on unseen data", "Model has too few features"],
+    answerIndex: 2,
+    explanation: "Overfitting means the model memorizes training data and can't generalize well."
+  },
+  {
+    question: "Which is a clustering algorithm?",
+    options: ["Logistic Regression", "Random Forest", "K-Means", "Naive Bayes"],
+    answerIndex: 2,
+    explanation: "K-Means is a popular unsupervised clustering algorithm."
+  },
+  {
+    question: "Which metric evaluates classification accuracy?",
+    options: ["RMSE", "Precision", "R-squared", "MAE"],
+    answerIndex: 1,
+    explanation: "Precision measures the relevance of positive predictions."
+  },
+  {
+    question: "What is reinforcement learning?",
+    options: ["Learning with labeled data", "Learning by doing and getting rewards", "Unsupervised classification", "Statistical modeling"],
+    answerIndex: 1,
+    explanation: "Reinforcement learning involves agents learning from rewards/punishments."
+  },
+  {
+    question: "Which model mimics the human brain?",
+    options: ["Decision Tree", "Neural Network", "SVM", "KNN"],
+    answerIndex: 1,
+    explanation: "Neural networks are inspired by the human brain structure."
+  }
+],
+    "Technical Support": [
+  {
+    question: "What is the first step in troubleshooting a user issue?",
+    options: ["Restart the system", "Replace hardware", "Identify and understand the problem", "Escalate to higher support"],
+    answerIndex: 2,
+    explanation: "Understanding the issue through user input is critical before taking action."
+  },
+  {
+    question: "Which tool is commonly used for remote desktop support?",
+    options: ["Excel", "TeamViewer", "Photoshop", "Slack"],
+    answerIndex: 1,
+    explanation: "TeamViewer allows support technicians to access and control remote machines securely."
+  },
+  {
+    question: "What is a common cause of slow computer performance?",
+    options: ["Too much RAM", "Overclocked CPU", "Too many background processes", "Low screen resolution"],
+    answerIndex: 2,
+    explanation: "Too many running processes consume memory and CPU, slowing performance."
+  },
+  {
+    question: "Which Windows command is used to check IP configuration?",
+    options: ["ping", "netstat", "ipconfig", "tracert"],
+    answerIndex: 2,
+    explanation: "`ipconfig` shows IP address, subnet mask, and gateway for the system."
+  },
+  {
+    question: "Which port does HTTP use by default?",
+    options: ["21", "443", "25", "80"],
+    answerIndex: 3,
+    explanation: "HTTP uses port 80 for standard web traffic; HTTPS uses 443."
+  },
+  {
+    question: "Which of the following is a blue screen error in Windows called?",
+    options: ["Kernel Panic", "System Fault Alert", "Critical System Halt", "BSOD"],
+    answerIndex: 3,
+    explanation: "BSOD stands for Blue Screen of Death, indicating a critical system error."
+  },
+  {
+    question: "What is the function of BIOS?",
+    options: ["Manages applications", "Connects printers", "Initializes hardware at boot", "Protects files from viruses"],
+    answerIndex: 2,
+    explanation: "BIOS performs hardware initialization and hands control to the OS loader."
+  },
+  {
+    question: "What should you do if a user's system has a malware infection?",
+    options: ["Format immediately", "Ignore it", "Run antivirus and isolate system", "Send it to HR"],
+    answerIndex: 2,
+    explanation: "Run antivirus, isolate the system from the network, then assess further."
+  },
+  {
+    question: "What is the primary role of a ticketing system in support?",
+    options: ["Managing payroll", "Tracking and managing user requests/issues", "Sending emails", "Testing code"],
+    answerIndex: 1,
+    explanation: "Ticketing systems like Jira or Zendesk log, track, and prioritize support requests."
+  },
+  {
+    question: "Which tool checks and repairs file system errors in Windows?",
+    options: ["CHKDSK", "MSCONFIG", "NETSTAT", "DEFRAG"],
+    answerIndex: 0,
+    explanation: "`CHKDSK` (Check Disk) is used to verify file system integrity and fix logical errors."
+  }
+]
+
+  };
+
+  // Elements
+  const professionSelect = document.getElementById('profession-select');
+  const quizArea = document.getElementById('quiz-area');
+  const questionText = document.getElementById('question-text');
+  const optionsList = document.getElementById('options-list');
+  const explanationDiv = document.getElementById('explanation');
+  const nextBtn = document.getElementById('next-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const soundToggle = document.getElementById('sound-toggle');
+
+  let currentProfession = null;
+  let currentQuestions = [];
+  let currentQuestionIndex = 0;
+  let selectedOptionIndex = null;
+
+  // Populate profession dropdown
+  function populateProfessions() {
+    const profs = Object.keys(professionsData);
+    profs.forEach(prof => {
+      const opt = document.createElement('option');
+      opt.value = prof;
+      opt.textContent = prof;
+      professionSelect.appendChild(opt);
+    });
+  }
+
+  // Load question
+  function loadQuestion() {
+    explanationDiv.style.display = 'none';
+    explanationDiv.textContent = '';
+    selectedOptionIndex = null;
+    nextBtn.disabled = true;
+    submitBtn.disabled = false;
+
+    const q = currentQuestions[currentQuestionIndex];
+    questionText.textContent = `Q${currentQuestionIndex + 1}. ${q.question}`;
+
+    optionsList.innerHTML = '';
+    q.options.forEach((opt, idx) => {
+      const li = document.createElement('li');
+      li.textContent = opt;
+      li.onclick = () => {
+        // Select option
+        selectedOptionIndex = idx;
+        updateOptionsSelection();
+        submitBtn.disabled = false;
+        nextBtn.disabled = true;
+      };
+      optionsList.appendChild(li);
+    });
+
+    if(soundToggle.checked) speakQuestion(q.question);
+  }
+
+  function updateOptionsSelection() {
+    [...optionsList.children].forEach((li, idx) => {
+      li.classList.toggle('selected', idx === selectedOptionIndex);
+    });
+  }
+
+  function speakQuestion(text) {
+    if(window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+    }
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1; // Normal speed
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // Show explanation and disable selection
+  function submitAnswer() {
+    if(selectedOptionIndex === null) return alert("Please select an option before submitting.");
+
+    submitBtn.disabled = true;
+
+    const q = currentQuestions[currentQuestionIndex];
+    if(selectedOptionIndex === q.answerIndex) {
+      explanationDiv.style.backgroundColor = '#d4edda';
+      explanationDiv.style.color = '#155724';
+      explanationDiv.textContent = `Correct! ✅\n${q.explanation}`;
+    } else {
+      explanationDiv.style.backgroundColor = '#f8d7da';
+      explanationDiv.style.color = '#721c24';
+      explanationDiv.textContent = `Incorrect ❌. Correct answer: "${q.options[q.answerIndex]}".\n${q.explanation}`;
+    }
+    explanationDiv.style.display = 'block';
+
+    // Disable options selection after submitting
+    [...optionsList.children].forEach(li => {
+      li.onclick = null;
+      li.style.cursor = 'default';
+    });
+
+    if(currentQuestionIndex < currentQuestions.length - 1) {
+      nextBtn.disabled = false;
+    } else {
+      nextBtn.disabled = true;
+      submitBtn.style.display = 'none';
+      alert('You have completed the mock interview. Thanks for practicing!');
+    }
+  }
+
+  // Next question
+  function nextQuestion() {
+    currentQuestionIndex++;
+    if(currentQuestionIndex < currentQuestions.length) {
+      loadQuestion();
+      submitBtn.style.display = 'inline-block';
+    } else {
+      quizArea.style.display = 'none';
+    }
+  }
+
+  // On profession change
+  professionSelect.addEventListener('change', () => {
+    const selected = professionSelect.value;
+    if(!selected) {
+      quizArea.style.display = 'none';
+      return;
+    }
+    currentProfession = selected;
+    currentQuestions = professionsData[currentProfession];
+    currentQuestionIndex = 0;
+    quizArea.style.display = 'block';
+    submitBtn.style.display = 'inline-block';
+    loadQuestion();
+  });
+
+  nextBtn.addEventListener('click', () => {
+    nextBtn.disabled = true;
+    submitBtn.disabled = true;
+    explanationDiv.style.display = 'none';
+    explanationDiv.textContent = '';
+    nextQuestion();
+  });
+
+  submitBtn.addEventListener('click', () => {
+    submitAnswer();
+  });
+
+  // Sound toggle
+  soundToggle.addEventListener('change', () => {
+    if(!soundToggle.checked && window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+    }
+  });
+
+  // Initialize
+  populateProfessions();
+
+</script>
+
+</body>
+</html>
