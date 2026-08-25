@@ -6,10 +6,12 @@ const Home = () => {
     <div className="home-page">
       {/* Hero Section */}
       <section style={{
-        padding: '60px 5%',
-        background: 'linear-gradient(135deg, #eef2fa 0%, #e0e7ff 100%)',
-        borderRadius: '0 0 30px 30px',
-        marginBottom: '40px'
+        padding: '70px 5%',
+        background: 'linear-gradient(135deg, #1e293b 0%, #3e61ad 50%, #2563eb 100%)',
+        borderRadius: '0 0 36px 36px',
+        marginBottom: '50px',
+        boxShadow: '0 12px 30px rgba(37, 99, 235, 0.25)',
+        color: '#ffffff'
       }}>
         <div style={{
           maxWidth: '1200px',
@@ -21,23 +23,32 @@ const Home = () => {
           gap: '40px'
         }}>
           <div style={{ flex: '1 1 500px' }}>
-            <h1 style={{ fontSize: '2.8rem', color: '#1e293b', lineHeight: '1.2', fontWeight: 800, marginBottom: '20px' }}>
-              Grow Fast With an <span style={{ color: '#3e61ad' }}>AI Career Coach</span>
+            <h1 style={{ fontSize: '3rem', color: '#ffffff', lineHeight: '1.2', fontWeight: 800, marginBottom: '20px' }}>
+              Grow Fast With an <span style={{ color: '#38bdf8' }}>AI Career Coach</span>
             </h1>
-            <p style={{ fontSize: '1.1rem', color: '#475569', lineHeight: '1.7', marginBottom: '30px' }}>
+            <p style={{ fontSize: '1.15rem', color: '#e2e8f0', lineHeight: '1.7', marginBottom: '30px' }}>
               Whether you're starting your career, switching paths, or aiming higher, our AI-driven tools help you stand out and succeed. Explore ATS resume analyzers, smart resume builders, AI mock interviews, and personalized advice — all in one place.
             </p>
             <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
-              <Link to="/resume-builder" className="btn">
+              <Link to="/resume-builder" className="btn" style={{ background: '#38bdf8', color: '#0f172a', fontWeight: 700 }}>
                 <i className="fas fa-file-invoice" style={{ marginRight: '8px' }}></i> Create My Resume
               </Link>
-              <Link to="/ats-resume" className="btn btn-secondary">
+              <Link to="/ats-resume" className="btn btn-secondary" style={{ background: 'rgba(255, 255, 255, 0.15)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.3)' }}>
                 <i className="fas fa-search" style={{ marginRight: '8px' }}></i> Try ATS Scanner
               </Link>
             </div>
           </div>
-          <div style={{ flex: '1 1 400px', textAlign: 'center' }}>
-            <img src="/carrer.png" alt="Career Coach" style={{ maxWidth: '100%', height: 'auto', borderRadius: '20px', filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.1))' }} />
+          <div style={{
+            flex: '1 1 400px',
+            textAlign: 'center',
+            background: 'rgba(255, 255, 255, 0.1)',
+            padding: '20px',
+            borderRadius: '28px',
+            backdropFilter: 'blur(10px)',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            boxShadow: '0 15px 35px rgba(0, 0, 0, 0.2)'
+          }}>
+            <img src="/carrer.png" alt="Career Coach" style={{ maxWidth: '100%', height: 'auto', borderRadius: '20px', filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.2))' }} />
           </div>
         </div>
       </section>
