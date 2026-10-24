@@ -35,24 +35,49 @@ const Home = () => {
           }}>
             Whether you're starting your career, switching paths, or aiming higher, our AI-driven tools help you stand out and succeed. Explore resume builders, AI portfolios, mock interviews, and personalized job advice — all in one place.
           </p>
-          <div>
+          <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
             <Link
               to="/resume-builder"
               className="btn"
               style={{
                 backgroundColor: 'rgb(102, 102, 210)',
                 color: '#ffffff',
-                padding: '12px 30px',
+                padding: '13px 28px',
                 fontSize: '1rem',
                 fontWeight: 600,
-                borderRadius: '6px',
+                borderRadius: '8px',
                 textTransform: 'uppercase',
                 letterSpacing: '0.5px',
                 boxShadow: '0 4px 14px rgba(102, 102, 210, 0.35)',
-                display: 'inline-block'
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                textDecoration: 'none'
               }}
             >
-              create my resume
+              <i className="fas fa-file-alt"></i> Create My Resume
+            </Link>
+
+            <Link
+              to="/ats-resume"
+              className="btn"
+              style={{
+                backgroundColor: '#1e293b',
+                color: '#ffffff',
+                padding: '13px 28px',
+                fontSize: '1rem',
+                fontWeight: 600,
+                borderRadius: '8px',
+                textTransform: 'uppercase',
+                letterSpacing: '0.5px',
+                boxShadow: '0 4px 14px rgba(30, 41, 59, 0.35)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                textDecoration: 'none'
+              }}
+            >
+              <i className="fas fa-search"></i> Try ATS Scanner
             </Link>
           </div>
         </div>
