@@ -22,6 +22,7 @@ function App() {
             <Route path="/resume-builder" element={<ResumeBuilder />} />
             <Route path="/mock-interview" element={<MockInterview />} />
             <Route path="/portfolio" element={<PortfolioInterface />} />
+            <Route path="/portfolio/:username" element={<PortfolioInterface />} />
             <Route path="/self-intro" element={<SelfIntro />} />
             <Route path="/login" element={<Login />} />
           </Routes>

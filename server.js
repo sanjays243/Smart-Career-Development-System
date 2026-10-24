@@ -1,71 +1,68 @@
-const express = require('express');
-const mysql = require('mysql2');
-const bcrypt = require('bcryptjs');
-const bodyParser = require('body-parser');
-const cors = require('cors');
-const path = require('path');
+import express from 'express';
+import cors from 'cors';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
+
+import { initDB } from './backend/config/db.js';
+import authRoutes from './backend/routes/authRoutes.js';
+import atsRoutes from './backend/routes/atsRoutes.js';
+import resumeRoutes from './backend/routes/resumeRoutes.js';
+import interviewRoutes from './backend/routes/interviewRoutes.js';
+import portfolioRoutes from './backend/routes/portfolioRoutes.js';
+import selfIntroRoutes from './backend/routes/selfIntroRoutes.js';
+
+// Load environment variables
+dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
+
+// Middlewares
 app.use(cors());
-app.use(bodyParser.json());
+app.use(express.json({ limit: '15mb' }));
+app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Connect to MySQL
-const db = mysql.createConnection({
-  host: 'localhost',
-  user: 'root',     // your MySQL username
-  password: 'selvam@2004',     // your MySQL password (keep empty if none)
-  database: 'smartcareer'
-});
+// Connect & setup database tables
+initDB();
 
-db.connect(err => {
-  if (err) {
-    console.error('Database connection failed:', err);
-    return;
-  }
-  console.log('✅ Connected to MySQL Database');
-});
+// API Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/ats', atsRoutes);
+app.use('/api/resumes', resumeRoutes);
+app.use('/api/interview', interviewRoutes);
+app.use('/api/portfolio', portfolioRoutes);
+app.use('/api/self-intro', selfIntroRoutes);
 
-// REGISTER API
-app.post('/register', (req, res) => {
-  const { name, email, password } = req.body;
+// Legacy backward-compatibility routes for existing frontend auth
+import { login, register } from './backend/controllers/authController.js';
+app.post('/login', login);
+app.post('/register', register);
 
-  // Hash password
-  const hashedPassword = bcrypt.hashSync(password, 10);
-
-  const sql = 'INSERT INTO users (name, email, password) VALUES (?, ?, ?)';
-  db.query(sql, [name, email, hashedPassword], (err, result) => {
-    if (err) {
-      console.error(err);
-      res.status(500).send('Registration failed');
-    } else {
-      res.send('User registered successfully');
-    }
+// Health check endpoint
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'online',
+    timestamp: new Date(),
+    service: 'Smart Career Backend API'
   });
 });
 
-// LOGIN API
-app.post('/login', (req, res) => {
-  const { email, password } = req.body;
-  const sql = 'SELECT * FROM users WHERE email = ?';
-
-  db.query(sql, [email], (err, results) => {
-    if (err) {
-      res.status(500).send('Database error');
-    } else if (results.length === 0) {
-      res.status(400).send('User not found');
-    } else {
-      const user = results[0];
-      const isPasswordValid = bcrypt.compareSync(password, user.password);
-      if (isPasswordValid) {
-        res.send({ message: 'Login successful', name: user.name });
-      } else {
-        res.status(400).send('Incorrect password');
-      }
-    }
+// Global Error Handler
+app.use((err, req, res, next) => {
+  console.error('Unhandled Server Error:', err);
+  res.status(500).json({
+    success: false,
+    message: err.message || 'Internal Server Error'
   });
 });
 
-// Start server
-const PORT = 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+// Start Server
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`🚀 Smart Career Server running on http://localhost:${PORT}`);
+  console.log(`📡 API Endpoints ready under http://localhost:${PORT}/api/`);
+});

@@ -17,6 +17,38 @@ My core expertise includes ${formData.skills}. I specialize in ${formData.highli
 
 I am excited to bring my technical skills, problem-solving mindset, and dedication to high-quality code to a forward-thinking team. Thank you for this opportunity!`;
 
+  const [saving, setSaving] = useState(false);
+
+  const handleSavePitch = async () => {
+    setSaving(true);
+    try {
+      const token = localStorage.getItem('token');
+      const headers = { 'Content-Type': 'application/json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
+      const res = await fetch('/api/self-intro/save', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          title: `${formData.name}'s Pitch`,
+          roleTitle: formData.role,
+          script: generatedPitch
+        })
+      });
+
+      const data = await res.json();
+      if (res.ok && data.success) {
+        alert('✅ Self-introduction pitch saved successfully!');
+      } else {
+        alert(data.message || 'Failed to save pitch.');
+      }
+    } catch (err) {
+      alert('Could not connect to backend server.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleSpeak = () => {
     if (!('speechSynthesis' in window)) {
       alert('Speech synthesis is not supported in this browser.');
@@ -128,14 +160,22 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
             </div>
           </div>
 
-          <div style={{ marginTop: '25px', display: 'flex', gap: '15px' }}>
+          <div style={{ marginTop: '25px', display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
             <button
               onClick={handleSpeak}
               className="btn"
-              style={{ flex: 1, background: isSpeaking ? '#ef4444' : '#f59e0b', padding: '12px', fontSize: '1rem' }}
+              style={{ flex: 1, background: isSpeaking ? '#ef4444' : '#f59e0b', padding: '12px', fontSize: '1rem', minWidth: '180px' }}
             >
               <i className={`fas ${isSpeaking ? 'fa-stop' : 'fa-volume-up'}`} style={{ marginRight: '8px' }}></i>
               {isSpeaking ? 'Stop Audio Pitch' : 'Listen to Audio Pitch'}
+            </button>
+            <button
+              onClick={handleSavePitch}
+              disabled={saving}
+              className="btn"
+              style={{ flex: 1, background: '#3b82f6', padding: '12px', fontSize: '1rem', minWidth: '180px' }}
+            >
+              {saving ? 'Saving...' : '💾 Save Pitch'}
             </button>
           </div>
         </div>

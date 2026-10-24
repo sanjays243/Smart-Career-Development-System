@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-const QUESTION_BANK = {
+const FALLBACK_BANK = {
   frontend: [
     { id: 1, q: "Explain Virtual DOM in React and how it improves rendering performance.", hint: "Focus on reconciliation, diffing algorithm, and batching DOM updates." },
     { id: 2, q: "What is the difference between CSS Flexbox and CSS Grid?", hint: "Flexbox is 1D (rows OR columns), Grid is 2D (rows AND columns)." },
@@ -20,14 +20,31 @@ const QUESTION_BANK = {
 
 const MockInterview = () => {
   const [domain, setDomain] = useState('fullstack');
+  const [questions, setQuestions] = useState(FALLBACK_BANK.fullstack);
   const [activeSession, setActiveSession] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswer, setUserAnswer] = useState('');
   const [answers, setAnswers] = useState([]);
   const [timer, setTimer] = useState(120); // 2 minutes per question
   const [isCompleted, setIsCompleted] = useState(false);
+  const [evaluating, setEvaluating] = useState(false);
+  const [evaluationResult, setEvaluationResult] = useState(null);
 
-  const questions = QUESTION_BANK[domain] || QUESTION_BANK.fullstack;
+  // Fetch questions from backend
+  useEffect(() => {
+    fetch(`/api/interview/questions?domain=${domain}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.questions && data.questions.length > 0) {
+          setQuestions(data.questions);
+        } else {
+          setQuestions(FALLBACK_BANK[domain] || FALLBACK_BANK.fullstack);
+        }
+      })
+      .catch(() => {
+        setQuestions(FALLBACK_BANK[domain] || FALLBACK_BANK.fullstack);
+      });
+  }, [domain]);
 
   useEffect(() => {
     let interval = null;
@@ -46,10 +63,19 @@ const MockInterview = () => {
     setUserAnswer('');
     setTimer(120);
     setIsCompleted(false);
+    setEvaluationResult(null);
   };
 
   const handleNextQuestion = () => {
-    const updated = [...answers, { question: questions[currentIndex].q, answer: userAnswer || "No answer provided." }];
+    const currentQ = questions[currentIndex];
+    const updated = [
+      ...answers,
+      {
+        questionId: currentQ.id,
+        question: currentQ.q,
+        answer: userAnswer || "No answer provided."
+      }
+    ];
     setAnswers(updated);
     setUserAnswer('');
     setTimer(120);
@@ -57,7 +83,37 @@ const MockInterview = () => {
     if (currentIndex + 1 < questions.length) {
       setCurrentIndex(currentIndex + 1);
     } else {
-      setIsCompleted(true);
+      finishInterview(updated);
+    }
+  };
+
+  const finishInterview = async (finalAnswers) => {
+    setIsCompleted(true);
+    setActiveSession(false);
+    setEvaluating(true);
+
+    try {
+      const token = localStorage.getItem('token');
+      const headers = { 'Content-Type': 'application/json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
+      const res = await fetch('/api/interview/evaluate', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          domain,
+          answers: finalAnswers
+        })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        setEvaluationResult(data);
+      }
+    } catch (err) {
+      console.error('Evaluation request error:', err);
+    } finally {
+      setEvaluating(false);
     }
   };
 
@@ -82,62 +138,62 @@ const MockInterview = () => {
       {!activeSession && !isCompleted && (
         <div style={{ background: '#fff', padding: '40px', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.06)', textAlign: 'center' }}>
           <h2 style={{ fontSize: '1.6rem', color: '#1e293b', marginBottom: '15px' }}>Select Your Tech Track</h2>
-          <p style={{ color: '#64748b', marginBottom: '25px' }}>Choose a specialization to begin your 3-question mock interview session.</p>
+          <p style={{ color: '#64748b', marginBottom: '25px' }}>Choose a specialization to begin your technical interview session.</p>
 
-          <select
-            value={domain}
-            onChange={(e) => setDomain(e.target.value)}
-            style={{
-              padding: '12px 20px',
-              fontSize: '1rem',
-              borderRadius: '8px',
-              border: '2px solid #3e61ad',
-              background: '#f8fafc',
-              marginBottom: '30px',
-              maxWidth: '350px',
-              width: '100%',
-              outline: 'none',
-              cursor: 'pointer'
-            }}
-          >
-            <option value="fullstack">Full Stack Software Engineer</option>
-            <option value="frontend">Frontend React Developer</option>
-            <option value="backend">Backend Node & SQL Specialist</option>
-          </select>
-
-          <div>
-            <button onClick={handleStart} className="btn" style={{ padding: '14px 40px', fontSize: '1.1rem' }}>
-              <i className="fas fa-play" style={{ marginRight: '8px' }}></i> Start Mock Session
-            </button>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '15px', flexWrap: 'wrap', marginBottom: '30px' }}>
+            {['fullstack', 'frontend', 'backend', 'hr'].map((track) => (
+              <button
+                key={track}
+                onClick={() => setDomain(track)}
+                style={{
+                  padding: '12px 24px',
+                  borderRadius: '10px',
+                  border: domain === track ? '2px solid #10b981' : '1px solid #cbd5e1',
+                  background: domain === track ? '#ecfdf5' : '#fff',
+                  color: domain === track ? '#065f46' : '#475569',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  textTransform: 'capitalize'
+                }}
+              >
+                {track} Track
+              </button>
+            ))}
           </div>
+
+          <button onClick={handleStart} className="btn" style={{ padding: '12px 36px', fontSize: '1.1rem' }}>
+            Start Timed Interview
+          </button>
         </div>
       )}
 
-      {activeSession && !isCompleted && (
-        <div style={{ background: '#fff', padding: '35px', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
-          {/* Progress header */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', borderBottom: '1px solid #e2e8f0', paddingBottom: '15px' }}>
-            <span style={{ fontWeight: 700, color: '#3e61ad' }}>Question {currentIndex + 1} of {questions.length}</span>
+      {activeSession && !isCompleted && questions[currentIndex] && (
+        <div style={{ background: '#fff', padding: '40px', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+            <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#64748b' }}>
+              Question {currentIndex + 1} of {questions.length} ({domain.toUpperCase()})
+            </span>
             <span style={{
-              background: timer < 30 ? '#fee2e2' : '#e0e7ff',
-              color: timer < 30 ? '#ef4444' : '#3730a3',
+              background: timer < 30 ? '#fee2e2' : '#f1f5f9',
+              color: timer < 30 ? '#ef4444' : '#334155',
               padding: '6px 14px',
               borderRadius: '20px',
               fontWeight: 700,
-              fontSize: '0.9rem'
+              fontSize: '0.95rem'
             }}>
-              ⏱️ {Math.floor(timer / 60)}:{(timer % 60).toString().padStart(2, '0')}
+              ⏱️ {Math.floor(timer / 60)}:{timer % 60 < 10 ? `0${timer % 60}` : timer % 60}
             </span>
           </div>
 
-          <h2 style={{ fontSize: '1.4rem', color: '#1e293b', lineHeight: '1.5', marginBottom: '15px' }}>
+          <h3 style={{ fontSize: '1.4rem', color: '#1e293b', marginBottom: '15px', lineHeight: 1.4 }}>
             {questions[currentIndex].q}
-          </h2>
+          </h3>
 
-          <div style={{ background: '#f8fafc', padding: '12px 18px', borderRadius: '8px', borderLeft: '4px solid #3e61ad', marginBottom: '25px' }}>
-            <strong style={{ fontSize: '0.85rem', color: '#3e61ad' }}>💡 KEY AREAS TO ADDRESS:</strong>
-            <p style={{ fontSize: '0.9rem', color: '#475569', marginTop: '4px' }}>{questions[currentIndex].hint}</p>
-          </div>
+          {questions[currentIndex].hint && (
+            <div style={{ background: '#f8fafc', padding: '12px 16px', borderRadius: '8px', borderLeft: '4px solid #3b82f6', marginBottom: '20px', fontSize: '0.9rem', color: '#475569' }}>
+              💡 <strong>Interviewer Hint:</strong> {questions[currentIndex].hint}
+            </div>
+          )}
 
           <textarea
             rows="6"
@@ -157,7 +213,7 @@ const MockInterview = () => {
           ></textarea>
 
           <button onClick={handleNextQuestion} className="btn" style={{ width: '100%', padding: '14px', fontSize: '1.05rem' }}>
-            {currentIndex + 1 === questions.length ? 'Finish Session' : 'Submit & Next Question'}
+            {currentIndex + 1 === questions.length ? 'Finish & Evaluate Answers' : 'Submit & Next Question'}
           </button>
         </div>
       )}
@@ -166,17 +222,71 @@ const MockInterview = () => {
         <div style={{ background: '#fff', padding: '40px', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
           <div style={{ textAlign: 'center', marginBottom: '30px' }}>
             <span style={{ fontSize: '3rem' }}>🎉</span>
-            <h2 style={{ fontSize: '1.8rem', color: '#1e293b', marginTop: '10px' }}>Session Completed!</h2>
-            <p style={{ color: '#64748b' }}>Here is a summary of your responses and AI guidance.</p>
+            <h2 style={{ fontSize: '1.8rem', color: '#1e293b', marginTop: '10px' }}>Interview Completed!</h2>
+            {evaluating ? (
+              <p style={{ color: '#059669', fontWeight: 600, marginTop: '8px' }}>
+                Analyzing your responses and calculating performance metrics...
+              </p>
+            ) : (
+              <p style={{ color: '#64748b' }}>Here is your comprehensive AI evaluation and feedback.</p>
+            )}
           </div>
 
+          {evaluationResult && (
+            <div style={{
+              background: '#f0fdf4',
+              border: '1px solid #bbf7d0',
+              padding: '24px',
+              borderRadius: '12px',
+              marginBottom: '30px',
+              textAlign: 'center'
+            }}>
+              <div style={{ fontSize: '2.5rem', fontWeight: 800, color: '#16a34a' }}>
+                {evaluationResult.overallScore}%
+              </div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#166534', marginTop: '4px' }}>
+                Overall Score
+              </div>
+              <p style={{ color: '#15803d', marginTop: '8px', maxWidth: '700px', margin: '8px auto 0' }}>
+                {evaluationResult.summary}
+              </p>
+            </div>
+          )}
+
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '30px' }}>
-            {answers.map((item, idx) => (
+            {(evaluationResult?.results || answers).map((item, idx) => (
               <div key={idx} style={{ background: '#f8fafc', padding: '20px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-                <h4 style={{ color: '#1e293b', marginBottom: '8px' }}>Q{idx + 1}: {item.question}</h4>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                  <h4 style={{ color: '#1e293b', margin: 0 }}>Q{idx + 1}: {item.question}</h4>
+                  {item.score !== undefined && (
+                    <span style={{
+                      background: item.score >= 75 ? '#dcfce7' : item.score >= 50 ? '#fef3c7' : '#fee2e2',
+                      color: item.score >= 75 ? '#166534' : item.score >= 50 ? '#92400e' : '#991b1b',
+                      padding: '4px 10px',
+                      borderRadius: '12px',
+                      fontWeight: 700,
+                      fontSize: '0.85rem'
+                    }}>
+                      Score: {item.score}%
+                    </span>
+                  )}
+                </div>
+
                 <p style={{ color: '#334155', fontSize: '0.95rem', background: '#fff', padding: '12px', borderRadius: '6px', border: '1px solid #cbd5e1' }}>
-                  <strong>Your Answer:</strong> {item.answer}
+                  <strong>Your Answer:</strong> {item.userAnswer || item.answer}
                 </p>
+
+                {item.feedback && (
+                  <p style={{ fontSize: '0.9rem', color: '#475569', marginTop: '8px' }}>
+                    💡 <strong>AI Feedback:</strong> {item.feedback}
+                  </p>
+                )}
+
+                {item.matchedKeywords && item.matchedKeywords.length > 0 && (
+                  <div style={{ marginTop: '8px', fontSize: '0.85rem', color: '#16a34a' }}>
+                    ✅ <strong>Covered concepts:</strong> {item.matchedKeywords.join(', ')}
+                  </div>
+                )}
               </div>
             ))}
           </div>

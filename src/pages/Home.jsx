@@ -4,52 +4,75 @@ import { Link } from 'react-router-dom';
 const Home = () => {
   return (
     <div className="home-page">
-      {/* Hero Section */}
+      {/* Hero Section - Matching screenshot layout, colors and typography */}
       <section style={{
-        padding: '70px 5%',
-        background: 'linear-gradient(135deg, #1e293b 0%, #3e61ad 50%, #2563eb 100%)',
-        borderRadius: '0 0 36px 36px',
+        padding: '70px 8%',
+        background: 'linear-gradient(135deg, #d7dde8 0%, #757f9a 100%)',
         marginBottom: '50px',
-        boxShadow: '0 12px 30px rgba(37, 99, 235, 0.25)',
-        color: '#ffffff'
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        flexWrap: 'wrap',
+        gap: '40px'
       }}>
-        <div style={{
-          maxWidth: '1200px',
-          margin: '0 auto',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '40px'
-        }}>
-          <div style={{ flex: '1 1 500px' }}>
-            <h1 style={{ fontSize: '3rem', color: '#ffffff', lineHeight: '1.2', fontWeight: 800, marginBottom: '20px' }}>
-              Grow Fast With an <span style={{ color: '#38bdf8' }}>AI Career Coach</span>
-            </h1>
-            <p style={{ fontSize: '1.15rem', color: '#e2e8f0', lineHeight: '1.7', marginBottom: '30px' }}>
-              Whether you're starting your career, switching paths, or aiming higher, our AI-driven tools help you stand out and succeed. Explore ATS resume analyzers, smart resume builders, AI mock interviews, and personalized advice — all in one place.
-            </p>
-            <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
-              <Link to="/resume-builder" className="btn" style={{ background: '#38bdf8', color: '#0f172a', fontWeight: 700 }}>
-                <i className="fas fa-file-invoice" style={{ marginRight: '8px' }}></i> Create My Resume
-              </Link>
-              <Link to="/ats-resume" className="btn btn-secondary" style={{ background: 'rgba(255, 255, 255, 0.15)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.3)' }}>
-                <i className="fas fa-search" style={{ marginRight: '8px' }}></i> Try ATS Scanner
-              </Link>
-            </div>
-          </div>
-          <div style={{
-            flex: '1 1 400px',
-            textAlign: 'center',
-            background: 'rgba(255, 255, 255, 0.1)',
-            padding: '20px',
-            borderRadius: '28px',
-            backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
-            boxShadow: '0 15px 35px rgba(0, 0, 0, 0.2)'
+        <div style={{ flex: '1 1 520px', maxWidth: '680px' }}>
+          <h1 style={{
+            fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif",
+            fontSize: 'clamp(2.8rem, 5.2vw, 4.4rem)',
+            color: '#000000',
+            lineHeight: '1.15',
+            fontWeight: 800,
+            marginBottom: '20px'
           }}>
-            <img src="/carrer.png" alt="Career Coach" style={{ maxWidth: '100%', height: 'auto', borderRadius: '20px', filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.2))' }} />
+            Grow Fast With a<br />Coach
+          </h1>
+          <p style={{
+            fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif",
+            fontSize: 'clamp(1.2rem, 2vw, 1.55rem)',
+            color: '#000000',
+            lineHeight: '1.55',
+            marginBottom: '30px'
+          }}>
+            Whether you're starting your career, switching paths, or aiming higher, our AI-driven tools help you stand out and succeed. Explore resume builders, AI portfolios, mock interviews, and personalized job advice — all in one place.
+          </p>
+          <div>
+            <Link
+              to="/resume-builder"
+              className="btn"
+              style={{
+                backgroundColor: 'rgb(102, 102, 210)',
+                color: '#ffffff',
+                padding: '12px 30px',
+                fontSize: '1rem',
+                fontWeight: 600,
+                borderRadius: '6px',
+                textTransform: 'uppercase',
+                letterSpacing: '0.5px',
+                boxShadow: '0 4px 14px rgba(102, 102, 210, 0.35)',
+                display: 'inline-block'
+              }}
+            >
+              create my resume
+            </Link>
           </div>
+        </div>
+
+        <div style={{
+          flex: '1 1 420px',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center'
+        }}>
+          <img
+            src="/carrer.png"
+            alt="Career Coach"
+            style={{
+              maxWidth: '100%',
+              width: '560px',
+              height: 'auto',
+              objectFit: 'contain'
+            }}
+          />
         </div>
       </section>
 

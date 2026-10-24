@@ -25,6 +25,7 @@ const Login = () => {
       if (res.ok && data) {
         alert(`Welcome back, ${data.name}!`);
         localStorage.setItem('username', data.name);
+        if (data.token) localStorage.setItem('token', data.token);
         navigate('/');
         window.location.reload();
       } else {

@@ -1,4 +1,5 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 
 const PORTFOLIO_TEMPLATES = [
   {
@@ -31,6 +32,7 @@ const PORTFOLIO_TEMPLATES = [
 ];
 
 const PortfolioInterface = () => {
+  const { username } = useParams();
   const [selectedTemplate, setSelectedTemplate] = useState(PORTFOLIO_TEMPLATES[0]);
   const [isGenerated, setIsGenerated] = useState(true);
 
@@ -53,6 +55,24 @@ const PortfolioInterface = () => {
 
   const previewRef = useRef(null);
 
+  useEffect(() => {
+    if (username) {
+      fetch(`/api/portfolio/public/${username}`)
+        .then(res => res.json())
+        .then(data => {
+          if (data.success && data.portfolio) {
+            const raw = typeof data.portfolio.portfolio_data === 'string'
+              ? JSON.parse(data.portfolio.portfolio_data)
+              : data.portfolio.portfolio_data;
+            if (raw) setProfile(raw);
+            const tmpl = PORTFOLIO_TEMPLATES.find(t => t.id === data.portfolio.template_id);
+            if (tmpl) setSelectedTemplate(tmpl);
+          }
+        })
+        .catch(err => console.error('Error fetching public portfolio:', err));
+    }
+  }, [username]);
+
   const handleSelectTemplate = (tmpl) => {
     setSelectedTemplate(tmpl);
     setIsGenerated(true);
@@ -64,6 +84,37 @@ const PortfolioInterface = () => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setProfile((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const [saving, setSaving] = useState(false);
+
+  const handleSavePortfolio = async () => {
+    setSaving(true);
+    try {
+      const token = localStorage.getItem('token');
+      const headers = { 'Content-Type': 'application/json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
+      const res = await fetch('/api/portfolio/save', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          templateId: selectedTemplate.id,
+          profileData: profile
+        })
+      });
+
+      const data = await res.json();
+      if (res.ok && data.success) {
+        alert(`✅ Portfolio saved successfully! Your shareable link: ${window.location.origin}${data.publicUrl}`);
+      } else {
+        alert(data.message || 'Failed to save portfolio.');
+      }
+    } catch (err) {
+      alert('Could not connect to backend server.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handlePrint = () => {
@@ -211,6 +262,14 @@ const PortfolioInterface = () => {
             style={{ background: selectedTemplate.accentColor }}
           >
             🚀 View Generated Portfolio Below
+          </button>
+          <button
+            onClick={handleSavePortfolio}
+            disabled={saving}
+            className="btn"
+            style={{ background: '#3b82f6' }}
+          >
+            {saving ? 'Saving...' : '💾 Save & Publish to Database'}
           </button>
           <button onClick={handlePrint} className="btn btn-secondary">
             🖨️ Print / Save PDF

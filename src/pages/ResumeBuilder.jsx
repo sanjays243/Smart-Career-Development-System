@@ -25,15 +25,64 @@ const ResumeBuilder = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const [saving, setSaving] = useState(false);
+
+  const handleSaveResume = async () => {
+    setSaving(true);
+    try {
+      const token = localStorage.getItem('token');
+      const headers = { 'Content-Type': 'application/json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
+      const res = await fetch('/api/resumes', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          title: `${formData.firstname} ${formData.lastname} - ${formData.designation}`,
+          resumeData: formData
+        })
+      });
+
+      const data = await res.json();
+      if (res.ok && data.success) {
+        alert('✅ Resume saved to database successfully!');
+      } else {
+        alert(data.message || 'Failed to save resume.');
+      }
+    } catch (err) {
+      alert('Could not connect to backend server.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handlePrint = () => {
     window.print();
   };
 
   return (
     <div style={{ padding: '40px 5%', maxWidth: '1400px', margin: '0 auto' }}>
-      <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+      <div style={{ textAlign: 'center', marginBottom: '30px' }}>
         <h1 style={{ fontSize: '2.5rem', color: '#1e293b', fontWeight: 800 }}>Live Resume Builder</h1>
-        <p style={{ color: '#64748b', fontSize: '1.1rem' }}>Fill in your details to generate a real-time, print-ready ATS resume.</p>
+        <p style={{ color: '#64748b', fontSize: '1.1rem', marginBottom: '20px' }}>Fill in your details to generate a real-time, print-ready ATS resume.</p>
+        
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '15px' }}>
+          <button
+            onClick={handleSaveResume}
+            disabled={saving}
+            className="btn"
+            style={{ padding: '10px 22px', fontSize: '0.95rem', background: '#3b82f6', border: 'none' }}
+          >
+            {saving ? 'Saving...' : '💾 Save Resume to Database'}
+          </button>
+          <button
+            onClick={handlePrint}
+            className="btn"
+            style={{ padding: '10px 22px', fontSize: '0.95rem', background: '#10b981', border: 'none' }}
+          >
+            🖨️ Print / Download PDF
+          </button>
+        </div>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(450px, 1fr))', gap: '30px', alignItems: 'start' }}>

@@ -7,49 +7,48 @@ const AtsResume = () => {
   const [analyzing, setAnalyzing] = useState(false);
   const [scoreResult, setScoreResult] = useState(null);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!file && !jobDesc) return;
+    if (!file && !jobDesc) {
+      alert('Please select a resume file or enter a job description.');
+      return;
+    }
 
     setAnalyzing(true);
     setScoreResult(null);
 
-    setTimeout(() => {
-      const score = Math.floor(Math.random() * 35) + 65; // 65% - 100%
-      let feedback = '';
-
-      if (score > 85) {
-        feedback = {
-          level: 'Excellent',
-          color: '#10b981',
-          text: 'Your resume performs very well! You match most key terms in the job description.',
-          missingSections: ['Certifications'],
-          missingKeywords: ['React', 'REST API', 'Agile Workflow'],
-          tips: 'Fine-tune your summary statement to reach 100% match.'
-        };
-      } else if (score > 72) {
-        feedback = {
-          level: 'Good',
-          color: '#f59e0b',
-          text: 'Your resume is fairly ATS-friendly, but requires optimization to pass competitive filters.',
-          missingSections: ['Projects Showcase'],
-          missingKeywords: ['Node.js', 'Express', 'SQL', 'TypeScript'],
-          tips: 'Ensure job-related skills appear naturally in your experience bullet points. Avoid graphic tables.'
-        };
-      } else {
-        feedback = {
-          level: 'Needs Improvement',
-          color: '#ef4444',
-          text: 'Your resume lacks critical keywords and formatting elements required by ATS scanners.',
-          missingSections: ['Professional Summary', 'Technical Skills', 'Certifications'],
-          missingKeywords: ['React', 'SQL', 'REST API', 'CI/CD'],
-          tips: 'Use standard section headings (Education, Experience, Skills) and clear text formatting.'
-        };
+    try {
+      const formData = new FormData();
+      if (file) {
+        formData.append('resumeFile', file);
+      }
+      if (jobDesc) {
+        formData.append('jobDescription', jobDesc);
       }
 
-      setScoreResult({ score, feedback });
+      const token = localStorage.getItem('token');
+      const headers = {};
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
+      const res = await fetch('/api/ats/analyze', {
+        method: 'POST',
+        headers,
+        body: formData
+      });
+
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setScoreResult({ score: data.score, feedback: data.feedback });
+      } else {
+        alert(data.message || 'ATS Analysis failed.');
+      }
+    } catch (err) {
+      console.error('ATS request error:', err);
+      // Friendly fallback if offline
+      alert('Could not connect to ATS backend server. Please verify backend is running on port 5000.');
+    } finally {
       setAnalyzing(false);
-    }, 1200);
+    }
   };
 
   return (
