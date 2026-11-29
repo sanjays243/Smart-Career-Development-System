@@ -557,28 +557,28 @@ const MockInterview = () => {
 
   return (
     <div style={{ padding: '40px 5%', maxWidth: '1100px', margin: '0 auto', color: '#f8fafc' }}>
-      {/* Banner */}
+      {/* Banner - Emerald Green matching Image 2 */}
       <div style={{
-        background: 'radial-gradient(circle at 80% 30%, rgba(22, 139, 255, 0.22) 0%, rgba(55, 213, 255, 0.12) 40%, transparent 65%), linear-gradient(135deg, rgba(82, 106, 137, 0.25) 0%, rgba(23, 40, 63, 0.85) 60%, var(--color-midnight-navy) 100%)',
+        background: 'linear-gradient(135deg, #022419 0%, #064e3b 45%, #059669 85%, #10b981 100%)',
         color: '#fff',
         padding: '50px 35px',
         borderRadius: '24px',
         textAlign: 'center',
         marginBottom: '40px',
-        border: '1px solid rgba(55, 213, 255, 0.25)',
-        boxShadow: '0 10px 30px rgba(11, 23, 43, 0.4), 0 0 25px rgba(22, 139, 255, 0.12)'
+        border: '1px solid rgba(16, 185, 129, 0.45)',
+        boxShadow: '0 14px 40px rgba(2, 36, 25, 0.6), 0 0 30px rgba(16, 185, 129, 0.25)'
       }}>
         <div style={{
           display: 'inline-block',
-          background: 'rgba(22, 139, 255, 0.15)',
-          color: '#37D5FF',
+          background: 'rgba(16, 185, 129, 0.2)',
+          color: '#34d399',
           padding: '6px 20px',
           borderRadius: '30px',
           fontSize: '0.85rem',
           marginBottom: '15px',
           fontWeight: 700,
-          border: '1px solid rgba(55, 213, 255, 0.35)',
-          boxShadow: '0 0 16px rgba(55, 213, 255, 0.2)'
+          border: '1px solid rgba(52, 211, 153, 0.45)',
+          boxShadow: '0 0 16px rgba(16, 185, 129, 0.3)'
         }}>
           🎙️ Voice AI & Real-Time Technical Assessment
         </div>

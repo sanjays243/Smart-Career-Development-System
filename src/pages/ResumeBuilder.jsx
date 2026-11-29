@@ -62,25 +62,35 @@ const ResumeBuilder = () => {
 
   return (
     <div style={{ padding: '40px 5%', maxWidth: '1400px', margin: '0 auto', color: '#f8fafc' }}>
-      <div style={{ textAlign: 'center', marginBottom: '35px' }}>
+      {/* Header Banner - Ruby Rose Theme */}
+      <div style={{
+        background: 'linear-gradient(135deg, #3b071e 0%, #831843 45%, #be123c 85%, #e11d48 100%)',
+        color: '#fff',
+        padding: '50px 35px',
+        borderRadius: '24px',
+        textAlign: 'center',
+        marginBottom: '40px',
+        border: '1px solid rgba(225, 29, 72, 0.45)',
+        boxShadow: '0 14px 40px rgba(59, 7, 30, 0.6), 0 0 30px rgba(225, 29, 72, 0.25)'
+      }}>
         <div style={{
           display: 'inline-block',
-          background: 'rgba(22, 139, 255, 0.15)',
-          color: '#37D5FF',
+          background: 'rgba(225, 29, 72, 0.2)',
+          color: '#fb7185',
           padding: '6px 20px',
           borderRadius: '30px',
           fontSize: '0.85rem',
           fontWeight: 700,
           marginBottom: '15px',
-          border: '1px solid rgba(55, 213, 255, 0.35)',
-          boxShadow: '0 0 16px rgba(55, 213, 255, 0.2)'
+          border: '1px solid rgba(251, 113, 133, 0.45)',
+          boxShadow: '0 0 16px rgba(225, 29, 72, 0.3)'
         }}>
           📄 Professional ATS-Formatted Resume Generator
         </div>
         <h1 style={{ fontSize: '2.6rem', color: '#ffffff', fontWeight: 800, marginBottom: '10px' }}>
           Live Resume Builder
         </h1>
-        <p style={{ color: '#cbd5e1', fontSize: '1.1rem', marginBottom: '24px', maxWidth: '650px', margin: '0 auto 24px' }}>
+        <p style={{ color: '#ffe4e6', fontSize: '1.1rem', marginBottom: '24px', maxWidth: '650px', margin: '0 auto 24px' }}>
           Fill in your credentials to generate a real-time, print-ready ATS resume formatted for top tech hiring systems.
         </p>
         
@@ -93,9 +103,9 @@ const ResumeBuilder = () => {
               padding: '12px 28px',
               fontSize: '0.95rem',
               fontWeight: 700,
-              background: 'linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)',
+              background: 'linear-gradient(135deg, #be123c 0%, #e11d48 100%)',
               border: 'none',
-              boxShadow: '0 4px 15px rgba(79, 70, 229, 0.4)'
+              boxShadow: '0 4px 18px rgba(225, 29, 72, 0.45)'
             }}
           >
             {saving ? 'Saving...' : '💾 Save Resume to Database'}

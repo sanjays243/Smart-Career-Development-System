@@ -232,98 +232,114 @@ const Home = () => {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '30px' }}>
           
-          {/* ATS Card */}
-          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #37D5FF' }}>
+          {/* ATS Card - Sapphire Blue */}
+          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #1d4ed8' }}>
             <div>
-              <span style={{ background: 'rgba(55, 213, 255, 0.15)', color: '#37D5FF', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+              <span style={{ background: 'rgba(29, 78, 216, 0.2)', color: '#60a5fa', border: '1px solid rgba(96, 165, 250, 0.35)', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
                 🔍 Semantic ATS Scanner
               </span>
-              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Resume Analyzer & STAR Enhancer</h3>
+              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>AI-Powered ATS Resume Analyzer</h3>
               <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
-                Test if your resume passes applicant tracking systems. Detect keyword gaps, score STAR impact metrics, and rewrite bullets in 1 click.
+                Evaluate your resume against real applicant tracking systems with multi-pillar scoring: keyword density, STAR impact metrics, and readability.
               </p>
             </div>
-            <Link to="/ats-resume" className="btn" style={{ textAlign: 'center' }}>
+            <Link to="/ats-resume" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)', boxShadow: '0 4px 18px rgba(29, 78, 216, 0.45)' }}>
               Try ATS Scanner →
             </Link>
           </div>
 
-          {/* Voice Interview Card */}
+          {/* Voice Interview Card - Emerald Green */}
           <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #10b981' }}>
             <div>
-              <span style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
-                🎙️ Voice AI Simulator
+              <span style={{ background: 'rgba(16, 185, 129, 0.2)', color: '#34d399', border: '1px solid rgba(52, 211, 153, 0.35)', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+                🎙️ Voice AI Assessment
               </span>
-              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Voice Mock Interviews</h3>
+              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Interactive AI Mock Interview</h3>
               <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
                 Simulate real technical rounds with real-time speech-to-text, audio question readouts, filler word tracking, and dynamic follow-up probes.
               </p>
             </div>
-            <Link to="/mock-interview" className="btn" style={{ textAlign: 'center' }}>
+            <Link to="/mock-interview" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)', boxShadow: '0 4px 18px rgba(16, 185, 129, 0.45)' }}>
               Start Voice Practice →
             </Link>
           </div>
 
-          {/* AI Roadmap Card */}
-          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #7655FF' }}>
+          {/* Elevator Pitch Card - Sunset Amber */}
+          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #ea580c' }}>
             <div>
-              <span style={{ background: 'rgba(118, 85, 255, 0.15)', color: '#a5b4fc', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
-                🗺️ Career Pathway
+              <span style={{ background: 'rgba(234, 88, 12, 0.2)', color: '#fbbf24', border: '1px solid rgba(251, 191, 36, 0.35)', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+                ⚡ 60-Second Opener
               </span>
-              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>AI Career Roadmap</h3>
+              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Elevator Pitch & Self Introduction</h3>
               <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
-                Map out step-by-step skill transition milestones from your current background to dream roles like Senior Full Stack or AI Engineer.
+                Craft a powerful 60-second self-introduction for interviews, networking, and hiring events with instant audio playback.
               </p>
             </div>
-            <Link to="/career-roadmap" className="btn" style={{ textAlign: 'center' }}>
+            <Link to="/self-intro" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #ea580c 0%, #f59e0b 100%)', boxShadow: '0 4px 18px rgba(234, 88, 12, 0.45)' }}>
+              Generate Audio Pitch →
+            </Link>
+          </div>
+
+          {/* AI Roadmap Card - Royal Violet */}
+          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #8b5cf6' }}>
+            <div>
+              <span style={{ background: 'rgba(139, 92, 246, 0.2)', color: '#c084fc', border: '1px solid rgba(196, 181, 253, 0.35)', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+                🗺️ Career Pathway
+              </span>
+              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Interactive AI Career Roadmap</h3>
+              <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
+                Discover exactly what skills, projects, and milestones you need to transition from your current role to your dream engineering position.
+              </p>
+            </div>
+            <Link to="/career-roadmap" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%)', boxShadow: '0 4px 18px rgba(139, 92, 246, 0.45)' }}>
               Explore Roadmaps →
             </Link>
           </div>
 
-          {/* AI Outreach Card */}
-          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #168BFF' }}>
+          {/* AI Outreach Card - Electric Cyan */}
+          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #06b6d4' }}>
             <div>
-              <span style={{ background: 'rgba(22, 139, 255, 0.15)', color: '#37D5FF', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
-                ✉️ Cold Pitch Suite
+              <span style={{ background: 'rgba(6, 182, 212, 0.2)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.35)', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+                ✉️ Recruiter Suite
               </span>
-              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Outreach & Cover Letters</h3>
+              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>AI Cover Letter & Cold Outreach</h3>
               <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
-                Draft high-conversion recruiter cold emails, tailored cover letters, and punchy LinkedIn connection notes with proof of work.
+                Craft tailored cold emails, high-acceptance LinkedIn connection requests, and professional cover letters in seconds.
               </p>
             </div>
-            <Link to="/ai-outreach" className="btn" style={{ textAlign: 'center' }}>
+            <Link to="/ai-outreach" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #0284c7 0%, #06b6d4 100%)', boxShadow: '0 4px 18px rgba(6, 182, 212, 0.45)' }}>
               Generate Outreach →
             </Link>
           </div>
 
-          {/* Portfolio Card */}
-          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #37D5FF' }}>
+          {/* Portfolio Card - Deep Indigo */}
+          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #6366f1' }}>
             <div>
-              <span style={{ background: 'rgba(55, 213, 255, 0.15)', color: '#37D5FF', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
-                ⚡ GitHub Sync
+              <span style={{ background: 'rgba(99, 102, 241, 0.2)', color: '#818cf8', border: '1px solid rgba(165, 180, 252, 0.35)', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+                ⚡ 1-Click GitHub Sync
               </span>
-              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Developer Portfolio</h3>
+              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Dynamic Developer Portfolio</h3>
               <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
-                1-click auto-import from public GitHub profiles with repository stars, tech badges, public URL sharing, and recruiter contact forms.
+                Instantly generate, host, and publish a modern web portfolio with public sharing links and automatic GitHub repository imports.
               </p>
             </div>
-            <Link to="/portfolio" className="btn" style={{ textAlign: 'center' }}>
+            <Link to="/portfolio" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #4338ca 0%, #6366f1 100%)', boxShadow: '0 4px 18px rgba(99, 102, 241, 0.45)' }}>
               Create Portfolio →
             </Link>
           </div>
 
-          {/* Resume Builder Card */}
-          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #7655FF' }}>
+          {/* Resume Builder Card - Ruby Rose */}
+          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #e11d48' }}>
             <div>
-              <span style={{ background: 'rgba(118, 85, 255, 0.15)', color: '#a5b4fc', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
-                📝 Live Editor
+              <span style={{ background: 'rgba(225, 29, 72, 0.2)', color: '#fb7185', border: '1px solid rgba(251, 113, 133, 0.35)', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+                📄 ATS Print Ready
               </span>
-              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Resume Builder</h3>
+              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Live Resume Builder</h3>
               <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
-                Interactive template editor with live preview, cloud storage persistence, and instant PDF/print export options.
+                Fill in your credentials to generate a real-time, print-ready ATS resume formatted for top tech hiring systems.
               </p>
             </div>
-            <Link to="/resume-builder" className="btn" style={{ textAlign: 'center' }}>
+            <Link to="/resume-builder" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #be123c 0%, #e11d48 100%)', boxShadow: '0 4px 18px rgba(225, 29, 72, 0.45)' }}>
               Build My Resume →
             </Link>
           </div>

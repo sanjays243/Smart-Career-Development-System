@@ -115,35 +115,35 @@ const AiOutreach = () => {
 
   return (
     <div style={{ padding: '40px 5%', maxWidth: '1150px', margin: '0 auto', color: '#f8fafc' }}>
-      {/* Banner */}
+      {/* Banner - Electric Cyan Theme */}
       <div style={{
-        background: 'radial-gradient(circle at 80% 30%, rgba(22, 139, 255, 0.22) 0%, rgba(55, 213, 255, 0.12) 40%, transparent 65%), linear-gradient(135deg, rgba(82, 106, 137, 0.25) 0%, rgba(23, 40, 63, 0.85) 60%, var(--color-midnight-navy) 100%)',
+        background: 'linear-gradient(135deg, #04243a 0%, #075985 45%, #0284c7 85%, #06b6d4 100%)',
         color: '#fff',
         padding: '50px 35px',
         borderRadius: '24px',
         textAlign: 'center',
         marginBottom: '40px',
-        border: '1px solid rgba(55, 213, 255, 0.25)',
-        boxShadow: '0 10px 30px rgba(11, 23, 43, 0.4), 0 0 25px rgba(22, 139, 255, 0.12)'
+        border: '1px solid rgba(6, 182, 212, 0.45)',
+        boxShadow: '0 14px 40px rgba(4, 36, 58, 0.6), 0 0 30px rgba(6, 182, 212, 0.25)'
       }}>
         <div style={{
           display: 'inline-block',
-          background: 'rgba(22, 139, 255, 0.15)',
-          color: '#37D5FF',
+          background: 'rgba(6, 182, 212, 0.2)',
+          color: '#38bdf8',
           padding: '6px 20px',
           borderRadius: '30px',
           fontSize: '0.85rem',
           marginBottom: '15px',
           fontWeight: 700,
-          border: '1px solid rgba(55, 213, 255, 0.35)',
-          boxShadow: '0 0 16px rgba(55, 213, 255, 0.2)'
+          border: '1px solid rgba(56, 189, 248, 0.45)',
+          boxShadow: '0 0 16px rgba(6, 182, 212, 0.3)'
         }}>
           ✉️ High-Conversion Recruiter Outreach Suite
         </div>
         <h1 style={{ fontSize: '2.6rem', marginBottom: '12px', fontWeight: 800 }}>
           AI Cover Letter & Cold Outreach Generator
         </h1>
-        <p style={{ fontSize: '1.1rem', color: '#cbd5e1', maxWidth: '750px', margin: '0 auto', lineHeight: '1.6' }}>
+        <p style={{ fontSize: '1.1rem', color: '#e0f2fe', maxWidth: '750px', margin: '0 auto', lineHeight: '1.6' }}>
           Craft tailored cold emails, high-acceptance LinkedIn connection requests, and professional cover letters in seconds.
         </p>
       </div>
@@ -165,13 +165,13 @@ const AiOutreach = () => {
             style={{
               padding: '13px 26px',
               borderRadius: '25px',
-              border: outreachType === t.id ? '2px solid #168BFF' : '1px solid rgba(82, 106, 137, 0.35)',
-              background: outreachType === t.id ? 'rgba(22, 139, 255, 0.18)' : 'rgba(23, 40, 63, 0.82)',
-              color: outreachType === t.id ? '#37D5FF' : '#cbd5e1',
+              border: outreachType === t.id ? '2px solid #06b6d4' : '1px solid rgba(82, 106, 137, 0.35)',
+              background: outreachType === t.id ? 'rgba(6, 182, 212, 0.2)' : 'rgba(23, 40, 63, 0.82)',
+              color: outreachType === t.id ? '#38bdf8' : '#cbd5e1',
               fontWeight: 700,
               fontSize: '0.95rem',
               cursor: 'pointer',
-              boxShadow: outreachType === t.id ? '0 0 20px rgba(22, 139, 255, 0.35)' : 'none',
+              boxShadow: outreachType === t.id ? '0 0 20px rgba(6, 182, 212, 0.35)' : 'none',
               transition: 'all 0.2s ease'
             }}
           >
@@ -225,7 +225,14 @@ const AiOutreach = () => {
           onClick={() => handleGenerate()}
           disabled={loading}
           className="btn"
-          style={{ width: '100%', padding: '16px', fontSize: '1.05rem', fontWeight: 700 }}
+          style={{
+            width: '100%',
+            padding: '16px',
+            fontSize: '1.05rem',
+            fontWeight: 700,
+            background: 'linear-gradient(135deg, #0284c7 0%, #06b6d4 100%)',
+            boxShadow: '0 4px 18px rgba(6, 182, 212, 0.45)'
+          }}
         >
           {loading ? '⚡ Drafting with AI...' : `Generate ${outreachType === 'linkedin' ? 'LinkedIn Note' : outreachType === 'cold_email' ? 'Cold Email Pitch' : 'Cover Letter'}`}
         </button>

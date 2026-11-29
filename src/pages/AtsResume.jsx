@@ -107,28 +107,28 @@ const AtsResume = () => {
 
   return (
     <div style={{ padding: '40px 5%', maxWidth: '1240px', margin: '0 auto', color: '#f8fafc' }}>
-      {/* Header Banner */}
+      {/* Header Banner - Sapphire Blue matching Image 1 */}
       <div style={{
-        background: 'radial-gradient(circle at 80% 30%, rgba(22, 139, 255, 0.22) 0%, rgba(55, 213, 255, 0.12) 40%, transparent 65%), linear-gradient(135deg, rgba(82, 106, 137, 0.25) 0%, rgba(23, 40, 63, 0.85) 60%, var(--color-midnight-navy) 100%)',
+        background: 'linear-gradient(135deg, #091736 0%, #0e2e6d 45%, #1d4ed8 85%, #2563eb 100%)',
         color: '#fff',
         padding: '50px 35px',
         borderRadius: '24px',
         textAlign: 'center',
         marginBottom: '40px',
-        border: '1px solid rgba(55, 213, 255, 0.25)',
-        boxShadow: '0 10px 30px rgba(11, 23, 43, 0.4), 0 0 25px rgba(22, 139, 255, 0.12)'
+        border: '1px solid rgba(37, 99, 235, 0.45)',
+        boxShadow: '0 14px 40px rgba(9, 23, 54, 0.6), 0 0 30px rgba(37, 99, 235, 0.25)'
       }}>
         <div style={{
           display: 'inline-block',
-          background: 'rgba(22, 139, 255, 0.15)',
-          color: '#37D5FF',
+          background: 'rgba(37, 99, 235, 0.2)',
+          color: '#60a5fa',
           padding: '6px 20px',
           borderRadius: '30px',
           fontSize: '0.85rem',
           marginBottom: '15px',
           fontWeight: 700,
-          border: '1px solid rgba(55, 213, 255, 0.35)',
-          boxShadow: '0 0 16px rgba(55, 213, 255, 0.2)'
+          border: '1px solid rgba(96, 165, 250, 0.45)',
+          boxShadow: '0 0 16px rgba(37, 99, 235, 0.3)'
         }}>
           🚀 Next-Gen Semantic ATS & STAR Bullet Optimizer
         </div>

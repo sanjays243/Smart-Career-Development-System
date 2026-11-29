@@ -87,41 +87,41 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
 
   return (
     <div style={{ padding: '40px 5%', maxWidth: '1100px', margin: '0 auto', color: '#f8fafc' }}>
-      {/* Header Banner */}
+      {/* Header Banner - Sunset Amber matching Image 3 */}
       <div style={{
-        background: 'radial-gradient(circle at 80% 30%, rgba(22, 139, 255, 0.22) 0%, rgba(55, 213, 255, 0.12) 40%, transparent 65%), linear-gradient(135deg, rgba(82, 106, 137, 0.25) 0%, rgba(23, 40, 63, 0.85) 60%, var(--color-midnight-navy) 100%)',
+        background: 'linear-gradient(135deg, #7c2d12 0%, #c2410c 40%, #ea580c 80%, #f59e0b 100%)',
         color: '#fff',
         padding: '50px 35px',
         borderRadius: '24px',
         textAlign: 'center',
         marginBottom: '40px',
-        border: '1px solid rgba(55, 213, 255, 0.25)',
-        boxShadow: '0 10px 30px rgba(11, 23, 43, 0.4), 0 0 25px rgba(22, 139, 255, 0.12)'
+        border: '1px solid rgba(245, 158, 11, 0.5)',
+        boxShadow: '0 14px 40px rgba(124, 45, 18, 0.6), 0 0 30px rgba(245, 158, 11, 0.35)'
       }}>
         <div style={{
           display: 'inline-block',
-          background: 'rgba(22, 139, 255, 0.15)',
-          color: '#37D5FF',
+          background: 'rgba(245, 158, 11, 0.25)',
+          color: '#fbbf24',
           padding: '6px 20px',
           borderRadius: '30px',
           fontSize: '0.85rem',
           marginBottom: '15px',
           fontWeight: 700,
-          border: '1px solid rgba(55, 213, 255, 0.35)',
-          boxShadow: '0 0 16px rgba(55, 213, 255, 0.2)'
+          border: '1px solid rgba(251, 191, 36, 0.5)',
+          boxShadow: '0 0 16px rgba(245, 158, 11, 0.3)'
         }}>
           ⚡ Audio Pitch & 60-Second Interview Opener
         </div>
-        <h1 style={{ fontSize: '2.6rem', marginBottom: '12px', fontWeight: 800 }}>Elevator Pitch & Self Introduction</h1>
-        <p style={{ fontSize: '1.1rem', color: '#cbd5e1', maxWidth: '720px', margin: '0 auto', lineHeight: '1.6' }}>
-          Craft a powerful 60-second self-introduction for interviews, networking, and hiring events with instant audio playback.
+        <h1 style={{ fontSize: '2.6rem', marginBottom: '12px', fontWeight: 800 }}>Elevator Pitch & Self Introduction Generator</h1>
+        <p style={{ fontSize: '1.1rem', color: '#fef3c7', maxWidth: '720px', margin: '0 auto', lineHeight: '1.6' }}>
+          Craft a powerful 60-second self-introduction for interviews, networking, and hiring events.
         </p>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '30px' }}>
         {/* Form Inputs */}
-        <div className="dark-card">
-          <h2 style={{ fontSize: '1.4rem', color: '#37D5FF', marginBottom: '20px', fontWeight: 700, borderBottom: '1px solid rgba(55, 213, 255, 0.15)', paddingBottom: '10px' }}>
+        <div className="dark-card" style={{ borderTop: '4px solid #f59e0b' }}>
+          <h2 style={{ fontSize: '1.4rem', color: '#fbbf24', marginBottom: '20px', fontWeight: 700, borderBottom: '1px solid rgba(245, 158, 11, 0.2)', paddingBottom: '10px' }}>
             Customize Your Intro Details
           </h2>
 
@@ -172,21 +172,21 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
         </div>
 
         {/* Generated Pitch & Audio Player */}
-        <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #ea580c' }}>
           <div>
-            <h2 style={{ fontSize: '1.4rem', color: '#37D5FF', marginBottom: '16px', fontWeight: 700, borderBottom: '1px solid rgba(55, 213, 255, 0.15)', paddingBottom: '10px' }}>
+            <h2 style={{ fontSize: '1.4rem', color: '#fbbf24', marginBottom: '16px', fontWeight: 700, borderBottom: '1px solid rgba(245, 158, 11, 0.2)', paddingBottom: '10px' }}>
               Generated Script Preview
             </h2>
             <div style={{
               background: '#0B172B',
-              borderLeft: '4px solid #168BFF',
+              borderLeft: '4px solid #f59e0b',
               padding: '24px',
               borderRadius: '12px',
               fontSize: '1.05rem',
               lineHeight: '1.75',
               color: '#e2e8f0',
               whiteSpace: 'pre-wrap',
-              border: '1px solid rgba(55, 213, 255, 0.12)',
+              border: '1px solid rgba(245, 158, 11, 0.2)',
               borderLeftWidth: '4px'
             }}>
               {generatedPitch}
@@ -199,12 +199,12 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
               className="btn"
               style={{
                 flex: 1,
-                background: isSpeaking ? '#ef4444' : 'linear-gradient(135deg, #168BFF 0%, #7655FF 100%)',
+                background: isSpeaking ? '#ef4444' : 'linear-gradient(135deg, #ea580c 0%, #f59e0b 100%)',
                 padding: '14px',
                 fontSize: '1rem',
                 minWidth: '180px',
                 fontWeight: 700,
-                boxShadow: isSpeaking ? '0 0 20px rgba(239, 68, 68, 0.5)' : '0 4px 18px rgba(22, 139, 255, 0.45)'
+                boxShadow: isSpeaking ? '0 0 20px rgba(239, 68, 68, 0.5)' : '0 4px 18px rgba(234, 88, 12, 0.45)'
               }}
             >
               <i className={`fas ${isSpeaking ? 'fa-stop' : 'fa-volume-up'}`} style={{ marginRight: '8px' }}></i>
@@ -216,15 +216,16 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
               className="btn"
               style={{
                 flex: 1,
-                background: 'linear-gradient(135deg, #168BFF 0%, #7655FF 100%)',
+                background: 'linear-gradient(135deg, #c2410c 0%, #ea580c 100%)',
                 padding: '14px',
                 fontSize: '1rem',
                 minWidth: '180px',
                 fontWeight: 700,
-                boxShadow: '0 4px 18px rgba(22, 139, 255, 0.45)'
+                boxShadow: '0 4px 18px rgba(194, 65, 12, 0.45)'
               }}
             >
-              {saving ? 'Saving...' : '💾 Save Pitch'}
+              <i className="fas fa-bookmark" style={{ marginRight: '8px' }}></i>
+              {saving ? 'Saving...' : '💾 Save to Profile'}
             </button>
           </div>
         </div>
