@@ -501,7 +501,7 @@ const PortfolioInterface = () => {
             onClick={handleSavePortfolio}
             disabled={saving}
             className="btn"
-            style={{ background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', boxShadow: '0 0 20px rgba(37, 99, 235, 0.4)' }}
+            style={{ background: 'linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)', boxShadow: '0 4px 15px rgba(79, 70, 229, 0.4)' }}
           >
             {saving ? 'Publishing...' : '💾 Publish to Cloud & Generate Link'}
           </button>

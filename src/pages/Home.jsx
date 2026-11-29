@@ -103,8 +103,8 @@ const Home = () => {
               Get Started Free
             </Link>
 
-            <Link
-              to="/career-roadmap"
+            <a
+              href="#features-suite"
               style={{
                 background: 'rgba(255, 255, 255, 0.05)',
                 color: '#ffffff',
@@ -122,15 +122,15 @@ const Home = () => {
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = 'rgba(255, 255, 255, 0.12)';
-                e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.5)';
+                e.currentTarget.style.borderColor = 'rgba(99, 102, 241, 0.5)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
                 e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.22)';
               }}
             >
-              <span>▶</span> Explore Roadmaps
-            </Link>
+              <span>▷</span> Watch Demo
+            </a>
           </div>
         </div>
 
@@ -206,7 +206,7 @@ const Home = () => {
       </section>
 
       {/* Feature Cards Grid */}
-      <section style={{ maxWidth: '1240px', margin: '0 auto 70px', padding: '0 24px' }}>
+      <section id="features-suite" style={{ maxWidth: '1240px', margin: '0 auto 70px', padding: '0 24px', scrollMarginTop: '100px' }}>
         <div style={{ textAlign: 'center', marginBottom: '45px' }}>
           <span style={{ color: '#38bdf8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.85rem' }}>
             NEXT-GENERATION SUITE

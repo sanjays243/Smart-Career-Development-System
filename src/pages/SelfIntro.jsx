@@ -198,12 +198,12 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
               className="btn"
               style={{
                 flex: 1,
-                background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+                background: 'linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)',
                 padding: '14px',
                 fontSize: '1rem',
                 minWidth: '180px',
                 fontWeight: 700,
-                boxShadow: '0 0 20px rgba(37, 99, 235, 0.4)'
+                boxShadow: '0 4px 15px rgba(79, 70, 229, 0.4)'
               }}
             >
               {saving ? 'Saving...' : '💾 Save Pitch'}

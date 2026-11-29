@@ -93,9 +93,9 @@ const ResumeBuilder = () => {
               padding: '12px 28px',
               fontSize: '0.95rem',
               fontWeight: 700,
-              background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+              background: 'linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)',
               border: 'none',
-              boxShadow: '0 0 20px rgba(37, 99, 235, 0.5)'
+              boxShadow: '0 4px 15px rgba(79, 70, 229, 0.4)'
             }}
           >
             {saving ? 'Saving...' : '💾 Save Resume to Database'}
