@@ -6,9 +6,14 @@ const Footer = () => {
     <footer className="react-footer">
       <div className="footer-grid">
         <div>
-          <h3>Smart Career Coach</h3>
-          <p style={{ fontSize: '0.9rem', color: '#94a3b8', lineHeight: '1.6' }}>
-            Empowering job seekers with AI-driven tools, ATS resume scanning, interactive resume building, and mock interview practice.
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+            <img src="/logo.png" alt="Smart Career Coach" style={{ width: '36px', height: '36px', objectFit: 'contain', filter: 'drop-shadow(0 0 6px rgba(0, 210, 255, 0.4))' }} />
+            <h3 style={{ margin: 0, color: '#f8fafc', fontSize: '1.3rem' }}>
+              Smart <span style={{ color: '#00d2ff' }}>Career Coach</span>
+            </h3>
+          </div>
+          <p style={{ fontSize: '0.88rem', color: '#94a3b8', lineHeight: '1.6' }}>
+            Advanced AI Career Development Platform empowering candidates with ATS resume intelligence, voice mock interviews, career roadmaps, and recruiter outreach.
           </p>
         </div>
 
@@ -16,28 +21,29 @@ const Footer = () => {
           <h3>Quick Links</h3>
           <ul>
             <li><Link to="/">Home</Link></li>
-            <li><Link to="/ats-resume">ATS Resume Check</Link></li>
+            <li><Link to="/career-roadmap">AI Career Roadmap</Link></li>
+            <li><Link to="/ats-resume">ATS Resume Scanner</Link></li>
             <li><Link to="/resume-builder">Resume Builder</Link></li>
-            <li><Link to="/mock-interview">Mock Interview</Link></li>
-            <li><Link to="/portfolio">Portfolio Generator</Link></li>
-            <li><Link to="/self-intro">Self Introduction</Link></li>
+            <li><Link to="/mock-interview">Voice Mock Interview</Link></li>
+            <li><Link to="/ai-outreach">Outreach & Cover Letters</Link></li>
+            <li><Link to="/portfolio">Developer Portfolio</Link></li>
           </ul>
         </div>
 
         <div>
-          <h3>Services</h3>
+          <h3>AI Capabilities</h3>
           <ul>
-            <li><a href="#services">ATS Keyword Optimization</a></li>
-            <li><a href="#services">Mock Interview Practice</a></li>
-            <li><a href="#services">Portfolio Creation</a></li>
-            <li><a href="#services">Career Guidance</a></li>
+            <li><Link to="/ats-resume">STAR Bullet Point Rewriter</Link></li>
+            <li><Link to="/mock-interview">Real-Time Speech STT & Analytics</Link></li>
+            <li><Link to="/career-roadmap">Skill Gap & Milestones</Link></li>
+            <li><Link to="/portfolio">1-Click GitHub Repository Sync</Link></li>
           </ul>
         </div>
 
         <div>
           <h3>Contact Us</h3>
           <ul>
-            <li><i className="fas fa-envelope"></i> support@smartcareer.com</li>
+            <li><i className="fas fa-envelope"></i> support@smartcareer.coach</li>
             <li><i className="fas fa-phone"></i> +1 (800) 555-SMART</li>
             <li><i className="fas fa-map-marker-alt"></i> Tech Park, Innovation Hub</li>
           </ul>
@@ -45,7 +51,7 @@ const Footer = () => {
       </div>
 
       <div className="copyright">
-        &copy; {new Date().getFullYear()} Smart Career Coach. All rights reserved.
+        &copy; {new Date().getFullYear()} Smart Career Coach. Advanced AI Career Development Platform. All rights reserved.
       </div>
     </footer>
   );

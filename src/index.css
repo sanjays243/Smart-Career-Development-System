@@ -2,15 +2,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --main-color: #3e61ad;
-  --red: #e74c3c;
-  --light-color: #777;
-  --light-bg: #f4f7fe;
-  --black: #2c3e50;
-  --white: #fff;
-  --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-  --border: 1px solid rgba(0, 0, 0, 0.1);
-  --primary-gradient: linear-gradient(135deg, #3e61ad 0%, #6666d2 100%);
+  --main-color: #00d2ff;
+  --secondary-color: #38bdf8;
+  --accent-purple: #8b5cf6;
+  --accent-gold: #f59e0b;
+  --dark-navy: #0b1329;
+  --dark-slate: #0f172a;
+  --red: #ef4444;
+  --light-color: #94a3b8;
+  --light-bg: #f8fafc;
+  --black: #0f172a;
+  --white: #ffffff;
+  --box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  --border: 1px solid rgba(0, 210, 255, 0.15);
+  --primary-gradient: linear-gradient(135deg, #00d2ff 0%, #3b82f6 50%, #8b5cf6 100%);
+  --gold-gradient: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
 }
 
 * {
@@ -77,18 +83,18 @@ ul {
   background: #495057;
 }
 
-/* Navbar */
+/* Navbar - Futuristic AI Cyberpunk / Modern Navy Theme */
 .react-navbar {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 72px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid #e2e8f0;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  height: 75px;
+  background: rgba(11, 19, 41, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.45);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -96,7 +102,7 @@ ul {
 }
 
 .react-navbar .navbar-inner {
-  max-width: 1300px;
+  max-width: 1320px;
   width: 100%;
   margin: 0 auto;
   padding: 0 24px;
@@ -106,27 +112,74 @@ ul {
   gap: 20px;
 }
 
+/* Brand Logo Section */
 .react-navbar .logo-container {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
   flex-shrink: 0;
 }
 
+.react-navbar .logo-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 210, 255, 0.2) 0%, rgba(139, 92, 246, 0.25) 70%, rgba(11, 19, 41, 0.8) 100%);
+  border: 1.5px solid rgba(0, 210, 255, 0.5);
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.react-navbar .logo-container:hover .logo-badge {
+  transform: scale(1.05);
+  box-shadow: 0 0 22px rgba(0, 210, 255, 0.55);
+  border-color: #00d2ff;
+}
+
 .react-navbar .logo-img {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(0, 210, 255, 0.6));
+}
+
+.react-navbar .logo-brand-block {
+  display: flex;
+  flex-direction: column;
 }
 
 .react-navbar .logo-text {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.3px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.15;
   white-space: nowrap;
+}
+
+.react-navbar .logo-smart {
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+}
+
+.react-navbar .logo-career {
+  font-weight: 800;
+  background: linear-gradient(90deg, #00d2ff 0%, #38bdf8 55%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.react-navbar .logo-tagline {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #38bdf8;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-top: 1px;
 }
 
 /* Nav Links & Dropdowns */
@@ -141,7 +194,7 @@ ul {
   font-family: 'Poppins', sans-serif;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #475569;
+  color: #cbd5e1;
   padding: 8px 14px;
   border-radius: 8px;
   transition: all 0.2s ease;
@@ -151,8 +204,9 @@ ul {
 
 .react-navbar .nav-item:hover,
 .react-navbar .nav-item.active {
-  color: #4338ca;
-  background: #eef2ff;
+  color: #00d2ff;
+  background: rgba(0, 210, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(0, 210, 255, 0.25);
 }
 
 /* Dropdown Container */
@@ -166,7 +220,7 @@ ul {
   font-family: 'Poppins', sans-serif;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #475569;
+  color: #cbd5e1;
   padding: 8px 12px;
   border-radius: 8px;
   background: transparent;
@@ -182,14 +236,15 @@ ul {
 .react-navbar .dropdown-trigger:hover,
 .react-navbar .nav-dropdown.open .dropdown-trigger,
 .react-navbar .nav-dropdown.parent-active .dropdown-trigger {
-  color: #4338ca;
-  background: #eef2ff;
+  color: #00d2ff;
+  background: rgba(0, 210, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(0, 210, 255, 0.25);
 }
 
 .react-navbar .caret-icon {
   font-size: 0.72rem;
   transition: transform 0.2s ease;
-  opacity: 0.7;
+  opacity: 0.8;
 }
 
 .react-navbar .nav-dropdown.open .caret-icon {
@@ -201,11 +256,11 @@ ul {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  width: 310px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  width: 320px;
+  background: #0b1329;
+  border: 1px solid rgba(0, 210, 255, 0.25);
   border-radius: 12px;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 210, 255, 0.08);
   padding: 8px;
   display: flex;
   flex-direction: column;
@@ -235,7 +290,7 @@ ul {
 }
 
 .react-navbar .dropdown-item:hover {
-  background: #f8fafc;
+  background: rgba(0, 210, 255, 0.08);
 }
 
 .react-navbar .dropdown-icon {
@@ -252,13 +307,13 @@ ul {
 .react-navbar .dropdown-title {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #1e293b;
+  color: #f8fafc;
   line-height: 1.25;
 }
 
 .react-navbar .dropdown-desc {
   font-size: 0.75rem;
-  color: #64748b;
+  color: #94a3b8;
   margin-top: 2px;
   line-height: 1.3;
 }
@@ -273,23 +328,23 @@ ul {
 
 .react-navbar .user-btn {
   font-family: 'Poppins', sans-serif;
-  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  background: linear-gradient(135deg, #00d2ff 0%, #3b82f6 50%, #8b5cf6 100%);
   color: #ffffff;
-  padding: 8px 18px;
+  padding: 9px 20px;
   border-radius: 8px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.88rem;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 4px 16px rgba(0, 210, 255, 0.35);
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .react-navbar .user-btn:hover {
-  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+  box-shadow: 0 6px 22px rgba(0, 210, 255, 0.55);
   transform: translateY(-1px);
 }
 
@@ -297,8 +352,8 @@ ul {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(0, 210, 255, 0.3);
   padding: 4px 10px 4px 4px;
   border-radius: 25px;
 }
@@ -307,7 +362,7 @@ ul {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #4f46e5;
+  background: linear-gradient(135deg, #00d2ff 0%, #3b82f6 100%);
   color: #fff;
   display: flex;
   align-items: center;
@@ -319,13 +374,13 @@ ul {
 .react-navbar .user-name {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #1e293b;
+  color: #f8fafc;
 }
 
 .react-navbar .logout-btn {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: #94a3b8;
   cursor: pointer;
   padding: 4px 6px;
   font-size: 0.9rem;
@@ -342,7 +397,7 @@ ul {
   border: none;
   font-size: 1.35rem;
   cursor: pointer;
-  color: #1e293b;
+  color: #f8fafc;
   padding: 6px;
 }
 
@@ -350,17 +405,17 @@ ul {
 @media (max-width: 1024px) {
   .react-navbar .nav-links {
     position: fixed;
-    top: 72px;
+    top: 75px;
     left: 0;
     width: 100%;
-    max-height: calc(100vh - 72px);
+    max-height: calc(100vh - 75px);
     overflow-y: auto;
-    background: #ffffff;
+    background: #0b1329;
     flex-direction: column;
     align-items: stretch;
     padding: 20px;
-    border-bottom: 1px solid #e2e8f0;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     display: none;
     gap: 8px;
   }
@@ -379,8 +434,9 @@ ul {
     width: 100%;
     justify-content: space-between;
     padding: 10px 14px;
-    background: #f8fafc;
+    background: rgba(15, 23, 42, 0.6);
     border-radius: 8px;
+    color: #f8fafc;
   }
 
   .react-navbar .dropdown-menu {
@@ -388,7 +444,7 @@ ul {
     width: 100%;
     box-shadow: none;
     border: none;
-    border-left: 2px solid #e2e8f0;
+    border-left: 2px solid rgba(0, 210, 255, 0.3);
     margin-left: 10px;
     padding: 6px 0 6px 10px;
     border-radius: 0;
@@ -396,6 +452,7 @@ ul {
     transform: none;
     opacity: 1;
     visibility: visible;
+    background: transparent;
   }
 
   .react-navbar .nav-dropdown.open .dropdown-menu {

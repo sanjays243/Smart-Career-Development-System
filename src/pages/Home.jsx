@@ -6,8 +6,9 @@ const Home = () => {
     <div className="home-page">
       {/* Hero Section */}
       <section style={{
-        padding: '70px 8%',
-        background: 'linear-gradient(135deg, #d7dde8 0%, #757f9a 100%)',
+        padding: '75px 8%',
+        background: 'linear-gradient(135deg, #070e1e 0%, #0b172a 55%, #151e3f 100%)',
+        borderBottom: '1px solid rgba(0, 210, 255, 0.15)',
         marginBottom: '50px',
         display: 'flex',
         alignItems: 'center',
@@ -17,34 +18,44 @@ const Home = () => {
       }}>
         <div style={{ flex: '1 1 520px', maxWidth: '680px' }}>
           <div style={{
-            display: 'inline-block',
-            background: 'rgba(30, 41, 59, 0.85)',
-            color: '#fff',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            background: 'rgba(0, 210, 255, 0.1)',
+            border: '1px solid rgba(0, 210, 255, 0.35)',
+            color: '#00d2ff',
             padding: '6px 16px',
             borderRadius: '25px',
             fontSize: '0.85rem',
             fontWeight: 700,
-            marginBottom: '15px',
+            marginBottom: '18px',
             letterSpacing: '0.5px'
           }}>
-            🚀 Advanced AI Career Development Platform
+            <span>✨</span> Advanced AI Career Development Platform
           </div>
           <h1 style={{
-            fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif",
-            fontSize: 'clamp(2.8rem, 5.2vw, 4.4rem)',
-            color: '#000000',
-            lineHeight: '1.15',
+            fontFamily: "'Poppins', sans-serif",
+            fontSize: 'clamp(2.6rem, 5vw, 4.2rem)',
+            color: '#ffffff',
+            lineHeight: '1.18',
             fontWeight: 800,
             marginBottom: '20px'
           }}>
-            Accelerate Your Tech Career With AI
+            Accelerate Your Tech Career With{' '}
+            <span style={{
+              background: 'linear-gradient(90deg, #00d2ff 0%, #38bdf8 50%, #a855f7 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              display: 'inline-block'
+            }}>
+              Smart AI Coach
+            </span>
           </h1>
           <p style={{
-            fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif",
-            fontSize: 'clamp(1.2rem, 2vw, 1.55rem)',
-            color: '#000000',
-            lineHeight: '1.55',
-            marginBottom: '30px'
+            fontSize: 'clamp(1.05rem, 1.8vw, 1.35rem)',
+            color: '#cbd5e1',
+            lineHeight: '1.65',
+            marginBottom: '32px'
           }}>
             From semantic ATS resume optimization and voice mock interviews to personalized AI transition roadmaps and 1-click GitHub portfolios — everything you need to break into high-growth tech roles.
           </p>
@@ -53,15 +64,15 @@ const Home = () => {
               to="/career-roadmap"
               className="btn"
               style={{
-                backgroundColor: '#4f46e5',
+                background: 'linear-gradient(135deg, #00d2ff 0%, #3b82f6 50%, #8b5cf6 100%)',
                 color: '#ffffff',
                 padding: '13px 28px',
                 fontSize: '1rem',
-                fontWeight: 600,
+                fontWeight: 700,
                 borderRadius: '8px',
                 textTransform: 'uppercase',
                 letterSpacing: '0.5px',
-                boxShadow: '0 4px 14px rgba(79, 70, 229, 0.35)',
+                boxShadow: '0 4px 18px rgba(0, 210, 255, 0.4)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
@@ -75,15 +86,15 @@ const Home = () => {
               to="/ats-resume"
               className="btn"
               style={{
-                backgroundColor: '#1e293b',
-                color: '#ffffff',
+                background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)',
+                color: '#0f172a',
                 padding: '13px 28px',
                 fontSize: '1rem',
-                fontWeight: 600,
+                fontWeight: 700,
                 borderRadius: '8px',
                 textTransform: 'uppercase',
                 letterSpacing: '0.5px',
-                boxShadow: '0 4px 14px rgba(30, 41, 59, 0.35)',
+                boxShadow: '0 4px 16px rgba(245, 158, 11, 0.35)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
@@ -97,15 +108,16 @@ const Home = () => {
               to="/mock-interview"
               className="btn"
               style={{
-                backgroundColor: '#10b981',
-                color: '#ffffff',
+                background: 'rgba(15, 23, 42, 0.85)',
+                border: '1px solid rgba(0, 210, 255, 0.4)',
+                color: '#38bdf8',
                 padding: '13px 28px',
                 fontSize: '1rem',
-                fontWeight: 600,
+                fontWeight: 700,
                 borderRadius: '8px',
                 textTransform: 'uppercase',
                 letterSpacing: '0.5px',
-                boxShadow: '0 4px 14px rgba(16, 185, 129, 0.35)',
+                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.3)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',

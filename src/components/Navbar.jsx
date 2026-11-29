@@ -52,10 +52,18 @@ const Navbar = () => {
   return (
     <nav className="react-navbar" ref={navRef}>
       <div className="navbar-inner">
-        {/* Brand Logo */}
+        {/* Brand Logo with New Neon Emblem & Typography */}
         <Link to="/" className="logo-container">
-          <img src="/logo.png" alt="Smart Career Coach Logo" className="logo-img" />
-          <span className="logo-text">Smart Career</span>
+          <div className="logo-badge">
+            <img src="/logo.png" alt="Smart Career Coach" className="logo-img" />
+          </div>
+          <div className="logo-brand-block">
+            <div className="logo-text">
+              <span className="logo-smart">Smart</span>
+              <span className="logo-career"> Career Coach</span>
+            </div>
+            <span className="logo-tagline">Advanced AI Career Platform</span>
+          </div>
         </Link>
 
         {/* Navigation Links / Dropdown Menu */}
@@ -80,7 +88,7 @@ const Navbar = () => {
             </button>
             <div className="dropdown-menu">
               <Link to="/ats-resume" className="dropdown-item">
-                <div className="dropdown-icon" style={{ color: '#3b82f6', background: '#eff6ff' }}>
+                <div className="dropdown-icon" style={{ color: '#00d2ff', background: 'rgba(0, 210, 255, 0.15)' }}>
                   <i className="fas fa-file-search"></i>
                 </div>
                 <div>
@@ -89,7 +97,7 @@ const Navbar = () => {
                 </div>
               </Link>
               <Link to="/resume-builder" className="dropdown-item">
-                <div className="dropdown-icon" style={{ color: '#10b981', background: '#ecfdf5' }}>
+                <div className="dropdown-icon" style={{ color: '#10b981', background: 'rgba(16, 185, 129, 0.15)' }}>
                   <i className="fas fa-file-alt"></i>
                 </div>
                 <div>
@@ -116,7 +124,7 @@ const Navbar = () => {
             </button>
             <div className="dropdown-menu">
               <Link to="/mock-interview" className="dropdown-item">
-                <div className="dropdown-icon" style={{ color: '#8b5cf6', background: '#f5f3ff' }}>
+                <div className="dropdown-icon" style={{ color: '#a855f7', background: 'rgba(168, 85, 247, 0.15)' }}>
                   <i className="fas fa-microphone-alt"></i>
                 </div>
                 <div>
@@ -125,7 +133,7 @@ const Navbar = () => {
                 </div>
               </Link>
               <Link to="/self-intro" className="dropdown-item">
-                <div className="dropdown-icon" style={{ color: '#f59e0b', background: '#fffbeb' }}>
+                <div className="dropdown-icon" style={{ color: '#fbbf24', background: 'rgba(251, 191, 36, 0.15)' }}>
                   <i className="fas fa-user-tie"></i>
                 </div>
                 <div>
@@ -152,7 +160,7 @@ const Navbar = () => {
             </button>
             <div className="dropdown-menu">
               <Link to="/career-roadmap" className="dropdown-item">
-                <div className="dropdown-icon" style={{ color: '#4f46e5', background: '#eef2ff' }}>
+                <div className="dropdown-icon" style={{ color: '#00d2ff', background: 'rgba(0, 210, 255, 0.15)' }}>
                   <i className="fas fa-map-signs"></i>
                 </div>
                 <div>
@@ -161,7 +169,7 @@ const Navbar = () => {
                 </div>
               </Link>
               <Link to="/ai-outreach" className="dropdown-item">
-                <div className="dropdown-icon" style={{ color: '#0284c7', background: '#f0f9ff' }}>
+                <div className="dropdown-icon" style={{ color: '#38bdf8', background: 'rgba(56, 189, 248, 0.15)' }}>
                   <i className="fas fa-paper-plane"></i>
                 </div>
                 <div>
@@ -170,7 +178,7 @@ const Navbar = () => {
                 </div>
               </Link>
               <Link to="/portfolio" className="dropdown-item">
-                <div className="dropdown-icon" style={{ color: '#ec4899', background: '#fdf2f8' }}>
+                <div className="dropdown-icon" style={{ color: '#ec4899', background: 'rgba(236, 72, 153, 0.15)' }}>
                   <i className="fas fa-laptop-code"></i>
                 </div>
                 <div>
