@@ -58,14 +58,31 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
     if (isSpeaking) {
       window.speechSynthesis.cancel();
       setIsSpeaking(false);
-    } else {
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    setTimeout(() => {
+      window.speechSynthesis.resume();
       const utterance = new SpeechSynthesisUtterance(generatedPitch);
       utterance.rate = 0.95;
+      utterance.pitch = 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      if (voices && voices.length > 0) {
+        const preferred = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('David') || v.name.includes('Samantha'))) || voices[0];
+        if (preferred) utterance.voice = preferred;
+      }
+
       utterance.onend = () => setIsSpeaking(false);
-      utterance.onerror = () => setIsSpeaking(false);
-      window.speechSynthesis.speak(utterance);
+      utterance.onerror = (e) => {
+        console.warn('Speech error:', e);
+        setIsSpeaking(false);
+      };
+
       setIsSpeaking(true);
-    }
+      window.speechSynthesis.speak(utterance);
+    }, 50);
   };
 
   return (
