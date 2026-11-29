@@ -765,7 +765,7 @@ const MockInterview = () => {
                       cursor: 'pointer'
                     }}
                   >
-                    {showUnblockGuide ? 'Hide Instructions' : '💡 How to Unblock Mic in Chrome'}
+                    {showUnblockGuide ? 'Hide Instructions' : '💡 How to Enable Mic in Browser'}
                   </button>
                   <button
                     type="button"
@@ -787,21 +787,25 @@ const MockInterview = () => {
                 {showUnblockGuide && (
                   <div style={{
                     marginTop: '14px',
-                    padding: '14px 18px',
+                    padding: '16px 20px',
                     background: '#0B172B',
                     borderRadius: '10px',
-                    border: '1px solid rgba(239, 68, 68, 0.3)',
+                    border: '1px solid rgba(55, 213, 255, 0.35)',
                     color: '#e2e8f0',
-                    fontSize: '0.88rem'
+                    fontSize: '0.9rem'
                   }}>
-                    <strong style={{ color: '#37D5FF', display: 'block', marginBottom: '6px' }}>
-                      3 Simple Steps to Enable Your Microphone:
+                    <strong style={{ color: '#37D5FF', display: 'block', fontSize: '1rem', marginBottom: '8px' }}>
+                      👉 How to Enable Microphone in Microsoft Edge / Chrome:
                     </strong>
-                    <ol style={{ margin: 0, paddingLeft: '20px', lineHeight: '1.7' }}>
-                      <li>Look at your browser address bar at the top (next to <code>localhost:3000</code>).</li>
-                      <li>Click the <strong>microphone icon with the red cross</strong> (or the <strong>view site information / lock icon</strong>).</li>
-                      <li>Switch <strong>Microphone</strong> from <em>Blocked</em> to <strong>Allow</strong>, then click <strong>Retry Microphone</strong> above!</li>
+                    <ol style={{ margin: 0, paddingLeft: '22px', lineHeight: '1.8' }}>
+                      <li>In the popup menu you just opened, click <strong>⚙️ Site settings</strong>.</li>
+                      <li>In the settings tab that opens, scroll down to <strong>Microphone</strong>.</li>
+                      <li>Change the dropdown from <span style={{ color: '#f87171' }}>Block</span> to <strong style={{ color: '#34d399' }}>Allow</strong>.</li>
+                      <li>Switch back to this tab and click <strong>🔄 Retry Microphone</strong> (or click <em>Answer with Voice</em>)!</li>
                     </ol>
+                    <p style={{ margin: '12px 0 0 0', fontSize: '0.85rem', color: '#94a3b8' }}>
+                      💡 <em>Tip: You can also click <strong>✨ Fill Sample Answer</strong> below to test immediately without microphone.</em>
+                    </p>
                   </div>
                 )}
               </div>
