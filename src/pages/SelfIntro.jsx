@@ -72,25 +72,26 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
     <div style={{ padding: '40px 5%', maxWidth: '1100px', margin: '0 auto', color: '#f8fafc' }}>
       {/* Header Banner */}
       <div style={{
-        background: 'radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.25) 0%, transparent 60%), linear-gradient(135deg, #0f172a 0%, #451a03 100%)',
+        background: 'radial-gradient(circle at 80% 30%, rgba(22, 139, 255, 0.22) 0%, rgba(55, 213, 255, 0.12) 40%, transparent 65%), linear-gradient(135deg, rgba(82, 106, 137, 0.25) 0%, rgba(23, 40, 63, 0.85) 60%, var(--color-midnight-navy) 100%)',
         color: '#fff',
-        padding: '45px 35px',
+        padding: '50px 35px',
         borderRadius: '24px',
         textAlign: 'center',
         marginBottom: '40px',
-        border: '1px solid rgba(245, 158, 11, 0.35)',
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(245, 158, 11, 0.2)'
+        border: '1px solid rgba(55, 213, 255, 0.25)',
+        boxShadow: '0 10px 30px rgba(11, 23, 43, 0.4), 0 0 25px rgba(22, 139, 255, 0.12)'
       }}>
         <div style={{
           display: 'inline-block',
-          background: 'rgba(245, 158, 11, 0.15)',
-          color: '#fbbf24',
-          border: '1px solid rgba(245, 158, 11, 0.4)',
-          padding: '6px 18px',
+          background: 'rgba(22, 139, 255, 0.15)',
+          color: '#37D5FF',
+          padding: '6px 20px',
           borderRadius: '30px',
           fontSize: '0.85rem',
+          marginBottom: '15px',
           fontWeight: 700,
-          marginBottom: '15px'
+          border: '1px solid rgba(55, 213, 255, 0.35)',
+          boxShadow: '0 0 16px rgba(55, 213, 255, 0.2)'
         }}>
           ⚡ Audio Pitch & 60-Second Interview Opener
         </div>
@@ -103,7 +104,7 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '30px' }}>
         {/* Form Inputs */}
         <div className="dark-card">
-          <h2 style={{ fontSize: '1.4rem', color: '#fbbf24', marginBottom: '20px', fontWeight: 700, borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '10px' }}>
+          <h2 style={{ fontSize: '1.4rem', color: '#37D5FF', marginBottom: '20px', fontWeight: 700, borderBottom: '1px solid rgba(55, 213, 255, 0.15)', paddingBottom: '10px' }}>
             Customize Your Intro Details
           </h2>
 
@@ -156,19 +157,19 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
         {/* Generated Pitch & Audio Player */}
         <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
-            <h2 style={{ fontSize: '1.4rem', color: '#38bdf8', marginBottom: '16px', fontWeight: 700, borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '10px' }}>
+            <h2 style={{ fontSize: '1.4rem', color: '#37D5FF', marginBottom: '16px', fontWeight: 700, borderBottom: '1px solid rgba(55, 213, 255, 0.15)', paddingBottom: '10px' }}>
               Generated Script Preview
             </h2>
             <div style={{
-              background: '#09101f',
-              borderLeft: '4px solid #fbbf24',
+              background: '#0B172B',
+              borderLeft: '4px solid #168BFF',
               padding: '24px',
               borderRadius: '12px',
               fontSize: '1.05rem',
               lineHeight: '1.75',
               color: '#e2e8f0',
               whiteSpace: 'pre-wrap',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              border: '1px solid rgba(55, 213, 255, 0.12)',
               borderLeftWidth: '4px'
             }}>
               {generatedPitch}
@@ -181,12 +182,12 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
               className="btn"
               style={{
                 flex: 1,
-                background: isSpeaking ? '#ef4444' : 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+                background: isSpeaking ? '#ef4444' : 'linear-gradient(135deg, #168BFF 0%, #7655FF 100%)',
                 padding: '14px',
                 fontSize: '1rem',
                 minWidth: '180px',
                 fontWeight: 700,
-                boxShadow: isSpeaking ? '0 0 20px rgba(239, 68, 68, 0.5)' : '0 0 20px rgba(245, 158, 11, 0.4)'
+                boxShadow: isSpeaking ? '0 0 20px rgba(239, 68, 68, 0.5)' : '0 4px 18px rgba(22, 139, 255, 0.45)'
               }}
             >
               <i className={`fas ${isSpeaking ? 'fa-stop' : 'fa-volume-up'}`} style={{ marginRight: '8px' }}></i>
@@ -198,12 +199,12 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
               className="btn"
               style={{
                 flex: 1,
-                background: 'linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)',
+                background: 'linear-gradient(135deg, #168BFF 0%, #7655FF 100%)',
                 padding: '14px',
                 fontSize: '1rem',
                 minWidth: '180px',
                 fontWeight: 700,
-                boxShadow: '0 4px 15px rgba(79, 70, 229, 0.4)'
+                boxShadow: '0 4px 18px rgba(22, 139, 255, 0.45)'
               }}
             >
               {saving ? 'Saving...' : '💾 Save Pitch'}

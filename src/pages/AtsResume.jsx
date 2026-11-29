@@ -109,33 +109,33 @@ const AtsResume = () => {
     <div style={{ padding: '40px 5%', maxWidth: '1240px', margin: '0 auto', color: '#f8fafc' }}>
       {/* Header Banner */}
       <div style={{
-        background: 'radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.2) 0%, transparent 60%), linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
+        background: 'radial-gradient(circle at 80% 30%, rgba(22, 139, 255, 0.22) 0%, rgba(55, 213, 255, 0.12) 40%, transparent 65%), linear-gradient(135deg, rgba(82, 106, 137, 0.25) 0%, rgba(23, 40, 63, 0.85) 60%, var(--color-midnight-navy) 100%)',
         color: '#fff',
         padding: '50px 35px',
         borderRadius: '24px',
         textAlign: 'center',
         marginBottom: '40px',
-        border: '1px solid rgba(56, 189, 248, 0.25)',
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(56, 189, 248, 0.15)'
+        border: '1px solid rgba(55, 213, 255, 0.25)',
+        boxShadow: '0 10px 30px rgba(11, 23, 43, 0.4), 0 0 25px rgba(22, 139, 255, 0.12)'
       }}>
         <div style={{
           display: 'inline-block',
-          background: 'rgba(56, 189, 248, 0.15)',
-          color: '#38bdf8',
-          padding: '6px 18px',
+          background: 'rgba(22, 139, 255, 0.15)',
+          color: '#37D5FF',
+          padding: '6px 20px',
           borderRadius: '30px',
           fontSize: '0.85rem',
           marginBottom: '15px',
           fontWeight: 700,
-          border: '1px solid rgba(56, 189, 248, 0.35)',
-          boxShadow: '0 0 15px rgba(56, 189, 248, 0.2)'
+          border: '1px solid rgba(55, 213, 255, 0.35)',
+          boxShadow: '0 0 16px rgba(55, 213, 255, 0.2)'
         }}>
           🚀 Next-Gen Semantic ATS & STAR Bullet Optimizer
         </div>
         <h1 style={{ fontSize: '2.6rem', marginBottom: '12px', fontWeight: 800 }}>
           AI-Powered ATS Resume Analyzer
         </h1>
-        <p style={{ fontSize: '1.1rem', color: '#94a3b8', maxWidth: '750px', margin: '0 auto', lineHeight: '1.6' }}>
+        <p style={{ fontSize: '1.1rem', color: '#cbd5e1', maxWidth: '750px', margin: '0 auto', lineHeight: '1.6' }}>
           Evaluate your resume against real applicant tracking systems with multi-pillar scoring: keyword density, STAR impact metrics, and readability.
         </p>
       </div>

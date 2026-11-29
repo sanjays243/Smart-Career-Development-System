@@ -65,22 +65,22 @@ const ResumeBuilder = () => {
       <div style={{ textAlign: 'center', marginBottom: '35px' }}>
         <div style={{
           display: 'inline-block',
-          background: 'rgba(56, 189, 248, 0.12)',
-          color: '#38bdf8',
+          background: 'rgba(22, 139, 255, 0.15)',
+          color: '#37D5FF',
           padding: '6px 20px',
           borderRadius: '30px',
           fontSize: '0.85rem',
           fontWeight: 700,
           marginBottom: '15px',
-          border: '1px solid rgba(56, 189, 248, 0.35)',
-          boxShadow: '0 0 16px rgba(56, 189, 248, 0.2)'
+          border: '1px solid rgba(55, 213, 255, 0.35)',
+          boxShadow: '0 0 16px rgba(55, 213, 255, 0.2)'
         }}>
           📄 Professional ATS-Formatted Resume Generator
         </div>
         <h1 style={{ fontSize: '2.6rem', color: '#ffffff', fontWeight: 800, marginBottom: '10px' }}>
           Live Resume Builder
         </h1>
-        <p style={{ color: '#94a3b8', fontSize: '1.1rem', marginBottom: '24px', maxWidth: '650px', margin: '0 auto 24px' }}>
+        <p style={{ color: '#cbd5e1', fontSize: '1.1rem', marginBottom: '24px', maxWidth: '650px', margin: '0 auto 24px' }}>
           Fill in your credentials to generate a real-time, print-ready ATS resume formatted for top tech hiring systems.
         </p>
         

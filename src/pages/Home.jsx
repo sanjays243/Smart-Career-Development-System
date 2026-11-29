@@ -3,11 +3,21 @@ import { Link } from 'react-router-dom';
 
 const Home = () => {
   return (
-    <div className="home-page" style={{ background: '#0a0f1d', color: '#f8fafc' }}>
-      {/* Hero Section matching Image 2 Reference */}
+    <div className="home-page" style={{ color: '#f8fafc' }}>
+      {/* Hero Section matching Exact Reference Palette & Lighting */}
       <section style={{
         padding: '75px 8% 85px',
-        background: 'radial-gradient(circle at 75% 45%, rgba(56, 189, 248, 0.18) 0%, rgba(99, 102, 241, 0.15) 35%, transparent 70%), linear-gradient(135deg, #0a0f1d 0%, #0d1933 45%, #0a0e1c 100%)',
+        background: `
+          radial-gradient(circle 700px at 0% 0%, rgba(170, 187, 211, 0.22) 0%, rgba(132, 155, 184, 0.12) 40%, transparent 70%),
+          radial-gradient(circle 850px at 85% 40%, rgba(22, 139, 255, 0.22) 0%, rgba(55, 213, 255, 0.14) 30%, rgba(118, 85, 255, 0.1) 55%, transparent 75%),
+          radial-gradient(circle 600px at 45% 15%, rgba(55, 213, 255, 0.12) 0%, transparent 60%),
+          linear-gradient(140deg,
+            rgba(132, 155, 184, 0.22) 0%,
+            rgba(82, 106, 137, 0.3) 25%,
+            rgba(23, 40, 63, 0.85) 60%,
+            var(--color-midnight-navy) 100%
+          )
+        `,
         marginBottom: '60px',
         display: 'flex',
         alignItems: 'center',
@@ -15,16 +25,17 @@ const Home = () => {
         flexWrap: 'wrap',
         gap: '40px',
         position: 'relative',
-        overflow: 'hidden'
+        overflow: 'hidden',
+        borderBottom: '1px solid rgba(55, 213, 255, 0.15)'
       }}>
         {/* Subtle background ambient blur blobs */}
         <div style={{
           position: 'absolute',
           top: '-10%',
-          left: '10%',
-          width: '350px',
-          height: '350px',
-          background: 'rgba(56, 189, 248, 0.1)',
+          left: '5%',
+          width: '400px',
+          height: '400px',
+          background: 'radial-gradient(circle, rgba(170, 187, 211, 0.2) 0%, transparent 70%)',
           borderRadius: '50%',
           filter: 'blur(80px)',
           pointerEvents: 'none'
@@ -36,15 +47,15 @@ const Home = () => {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            background: 'rgba(15, 23, 42, 0.75)',
-            color: '#e2e8f0',
-            padding: '7px 20px',
+            background: 'rgba(23, 40, 63, 0.85)',
+            color: '#37D5FF',
+            padding: '7px 22px',
             borderRadius: '30px',
             fontSize: '0.88rem',
-            fontWeight: 600,
+            fontWeight: 700,
             marginBottom: '22px',
-            border: '1px solid rgba(56, 189, 248, 0.35)',
-            boxShadow: '0 0 16px rgba(56, 189, 248, 0.25)',
+            border: '1px solid rgba(55, 213, 255, 0.35)',
+            boxShadow: '0 0 16px rgba(55, 213, 255, 0.25)',
             backdropFilter: 'blur(8px)'
           }}>
             <span>🚀</span> Advanced AI Career Development Platform
@@ -65,7 +76,7 @@ const Home = () => {
           {/* Subtitle */}
           <p style={{
             fontSize: 'clamp(1.05rem, 1.8vw, 1.25rem)',
-            color: '#94a3b8',
+            color: '#cbd5e1',
             lineHeight: '1.65',
             marginBottom: '35px',
             maxWidth: '620px'
@@ -73,12 +84,12 @@ const Home = () => {
             From semantic ATS resume optimization and voice mock interviews to personalized AI transition roadmaps and 1-click GitHub portfolios – everything you need to break into high-growth tech roles.
           </p>
 
-          {/* Action Buttons matching Image 2 */}
+          {/* Action Buttons matching Exact Reference Colors */}
           <div style={{ display: 'flex', gap: '18px', flexWrap: 'wrap', alignItems: 'center' }}>
             <Link
               to="/ats-resume"
               style={{
-                background: 'linear-gradient(135deg, #2563eb 0%, #4338ca 100%)',
+                background: 'linear-gradient(135deg, #168BFF 0%, #7655FF 100%)',
                 color: '#ffffff',
                 padding: '14px 34px',
                 fontSize: '1.05rem',
@@ -88,16 +99,16 @@ const Home = () => {
                 alignItems: 'center',
                 gap: '8px',
                 textDecoration: 'none',
-                boxShadow: '0 0 25px rgba(37, 99, 235, 0.6), 0 4px 15px rgba(0, 0, 0, 0.3)',
+                boxShadow: '0 4px 20px rgba(22, 139, 255, 0.5), 0 0 20px rgba(118, 85, 255, 0.3)',
                 transition: 'all 0.3s ease'
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 0 32px rgba(56, 189, 248, 0.7)';
+                e.currentTarget.style.boxShadow = '0 6px 28px rgba(22, 139, 255, 0.65), 0 0 25px rgba(55, 213, 255, 0.4)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 0 25px rgba(37, 99, 235, 0.6), 0 4px 15px rgba(0, 0, 0, 0.3)';
+                e.currentTarget.style.boxShadow = '0 4px 20px rgba(22, 139, 255, 0.5), 0 0 20px rgba(118, 85, 255, 0.3)';
               }}
             >
               Get Started Free
@@ -106,7 +117,7 @@ const Home = () => {
             <a
               href="#features-suite"
               style={{
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: 'rgba(170, 187, 211, 0.08)',
                 color: '#ffffff',
                 padding: '14px 28px',
                 fontSize: '1rem',
@@ -116,17 +127,19 @@ const Home = () => {
                 alignItems: 'center',
                 gap: '8px',
                 textDecoration: 'none',
-                border: '1px solid rgba(255, 255, 255, 0.22)',
+                border: '1px solid rgba(170, 187, 211, 0.3)',
                 backdropFilter: 'blur(10px)',
                 transition: 'all 0.3s ease'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.12)';
-                e.currentTarget.style.borderColor = 'rgba(99, 102, 241, 0.5)';
+                e.currentTarget.style.background = 'rgba(170, 187, 211, 0.16)';
+                e.currentTarget.style.borderColor = 'rgba(55, 213, 255, 0.5)';
+                e.currentTarget.style.boxShadow = '0 0 20px rgba(55, 213, 255, 0.25)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.22)';
+                e.currentTarget.style.background = 'rgba(170, 187, 211, 0.08)';
+                e.currentTarget.style.borderColor = 'rgba(170, 187, 211, 0.3)';
+                e.currentTarget.style.boxShadow = 'none';
               }}
             >
               <span>▷</span> Watch Demo
@@ -134,9 +147,9 @@ const Home = () => {
           </div>
         </div>
 
-        {/* 3D Glowing Career Artwork on the Right */}
+        {/* 3D Glowing Career Artwork matching the uploaded reference image */}
         <div style={{
-          flex: '1 1 440px',
+          flex: '1 1 480px',
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
@@ -146,9 +159,9 @@ const Home = () => {
           {/* Ambient glow underneath image */}
           <div style={{
             position: 'absolute',
-            width: '80%',
-            height: '80%',
-            background: 'radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(99, 102, 241, 0.2) 50%, transparent 75%)',
+            width: '90%',
+            height: '90%',
+            background: 'radial-gradient(circle, rgba(22, 139, 255, 0.25) 0%, rgba(55, 213, 255, 0.18) 35%, rgba(118, 85, 255, 0.12) 65%, transparent 80%)',
             filter: 'blur(50px)',
             zIndex: 0
           }}></div>
@@ -158,35 +171,36 @@ const Home = () => {
             alt="AI Career Coach 3D Artwork"
             style={{
               maxWidth: '100%',
-              width: '560px',
+              width: '600px',
               height: 'auto',
               objectFit: 'contain',
               position: 'relative',
               zIndex: 1,
-              filter: 'drop-shadow(0 15px 35px rgba(0, 0, 0, 0.6))'
+              borderRadius: '16px',
+              filter: 'drop-shadow(0 20px 40px rgba(11, 23, 43, 0.75)) drop-shadow(0 0 30px rgba(22, 139, 255, 0.25))'
             }}
           />
         </div>
       </section>
 
-      {/* About Section - Dark Cyber Glassmorphism */}
+      {/* About Section - Matching Palette */}
       <section style={{ maxWidth: '1240px', margin: '0 auto 70px', padding: '0 24px' }}>
         <div className="dark-card" style={{
           display: 'flex',
           alignItems: 'center',
           gap: '40px',
           flexWrap: 'wrap',
-          background: 'linear-gradient(135deg, rgba(19, 31, 55, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%)',
-          border: '1px solid rgba(56, 189, 248, 0.2)'
+          background: 'linear-gradient(135deg, rgba(23, 40, 63, 0.88) 0%, rgba(11, 23, 43, 0.92) 100%)',
+          border: '1px solid rgba(55, 213, 255, 0.2)'
         }}>
           <div style={{ flex: '1 1 580px' }}>
-            <span style={{ color: '#38bdf8', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', fontSize: '0.85rem' }}>
+            <span style={{ color: '#37D5FF', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', fontSize: '0.85rem' }}>
               ABOUT PLATFORM
             </span>
             <h2 style={{ fontSize: '2.2rem', color: '#ffffff', margin: '10px 0 18px', fontWeight: 800 }}>
               Smart Career Development System
             </h2>
-            <p style={{ fontSize: '1.05rem', color: '#94a3b8', lineHeight: '1.75' }}>
+            <p style={{ fontSize: '1.05rem', color: '#cbd5e1', lineHeight: '1.75' }}>
               Smart Development System is your all-in-one AI career development ecosystem. Built for developers, students, and engineers looking to level up, our platform unites semantic ATS resume screening, STAR formula bullet enhancement, voice-enabled mock technical interviews, 1-click GitHub developer portfolios, dynamic transition roadmaps, and high-conversion cold outreach generators.
             </p>
           </div>
@@ -197,8 +211,8 @@ const Home = () => {
               style={{
                 maxWidth: '100%',
                 borderRadius: '16px',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
-                boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(56, 189, 248, 0.2)'
+                border: '1px solid rgba(55, 213, 255, 0.25)',
+                boxShadow: '0 10px 30px rgba(11, 23, 43, 0.6), 0 0 20px rgba(22, 139, 255, 0.2)'
               }}
             />
           </div>
@@ -208,7 +222,7 @@ const Home = () => {
       {/* Feature Cards Grid */}
       <section id="features-suite" style={{ maxWidth: '1240px', margin: '0 auto 70px', padding: '0 24px', scrollMarginTop: '100px' }}>
         <div style={{ textAlign: 'center', marginBottom: '45px' }}>
-          <span style={{ color: '#38bdf8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.85rem' }}>
+          <span style={{ color: '#37D5FF', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.85rem' }}>
             NEXT-GENERATION SUITE
           </span>
           <h2 style={{ fontSize: '2.4rem', color: '#ffffff', marginTop: '8px', fontWeight: 800 }}>
@@ -219,17 +233,17 @@ const Home = () => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '30px' }}>
           
           {/* ATS Card */}
-          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #38bdf8' }}>
+          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #37D5FF' }}>
             <div>
-              <span style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+              <span style={{ background: 'rgba(55, 213, 255, 0.15)', color: '#37D5FF', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
                 🔍 Semantic ATS Scanner
               </span>
               <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Resume Analyzer & STAR Enhancer</h3>
-              <p style={{ color: '#94a3b8', lineHeight: '1.65', marginBottom: '22px' }}>
+              <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
                 Test if your resume passes applicant tracking systems. Detect keyword gaps, score STAR impact metrics, and rewrite bullets in 1 click.
               </p>
             </div>
-            <Link to="/ats-resume" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)' }}>
+            <Link to="/ats-resume" className="btn" style={{ textAlign: 'center' }}>
               Try ATS Scanner →
             </Link>
           </div>
@@ -241,75 +255,75 @@ const Home = () => {
                 🎙️ Voice AI Simulator
               </span>
               <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Voice Mock Interviews</h3>
-              <p style={{ color: '#94a3b8', lineHeight: '1.65', marginBottom: '22px' }}>
+              <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
                 Simulate real technical rounds with real-time speech-to-text, audio question readouts, filler word tracking, and dynamic follow-up probes.
               </p>
             </div>
-            <Link to="/mock-interview" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #059669 0%, #047857 100%)' }}>
+            <Link to="/mock-interview" className="btn" style={{ textAlign: 'center' }}>
               Start Voice Practice →
             </Link>
           </div>
 
           {/* AI Roadmap Card */}
-          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #818cf8' }}>
+          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #7655FF' }}>
             <div>
-              <span style={{ background: 'rgba(129, 140, 248, 0.15)', color: '#818cf8', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+              <span style={{ background: 'rgba(118, 85, 255, 0.15)', color: '#a5b4fc', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
                 🗺️ Career Pathway
               </span>
               <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>AI Career Roadmap</h3>
-              <p style={{ color: '#94a3b8', lineHeight: '1.65', marginBottom: '22px' }}>
+              <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
                 Map out step-by-step skill transition milestones from your current background to dream roles like Senior Full Stack or AI Engineer.
               </p>
             </div>
-            <Link to="/career-roadmap" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #4f46e5 0%, #4338ca 100%)' }}>
+            <Link to="/career-roadmap" className="btn" style={{ textAlign: 'center' }}>
               Explore Roadmaps →
             </Link>
           </div>
 
           {/* AI Outreach Card */}
-          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #a855f7' }}>
+          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #168BFF' }}>
             <div>
-              <span style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#c084fc', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+              <span style={{ background: 'rgba(22, 139, 255, 0.15)', color: '#37D5FF', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
                 ✉️ Cold Pitch Suite
               </span>
               <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Outreach & Cover Letters</h3>
-              <p style={{ color: '#94a3b8', lineHeight: '1.65', marginBottom: '22px' }}>
+              <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
                 Draft high-conversion recruiter cold emails, tailored cover letters, and punchy LinkedIn connection notes with proof of work.
               </p>
             </div>
-            <Link to="/ai-outreach" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)' }}>
+            <Link to="/ai-outreach" className="btn" style={{ textAlign: 'center' }}>
               Generate Outreach →
             </Link>
           </div>
 
           {/* Portfolio Card */}
-          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #f43f5e' }}>
+          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #37D5FF' }}>
             <div>
-              <span style={{ background: 'rgba(244, 63, 94, 0.15)', color: '#fb7185', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+              <span style={{ background: 'rgba(55, 213, 255, 0.15)', color: '#37D5FF', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
                 ⚡ GitHub Sync
               </span>
               <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Developer Portfolio</h3>
-              <p style={{ color: '#94a3b8', lineHeight: '1.65', marginBottom: '22px' }}>
+              <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
                 1-click auto-import from public GitHub profiles with repository stars, tech badges, public URL sharing, and recruiter contact forms.
               </p>
             </div>
-            <Link to="/portfolio" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #e11d48 0%, #be123c 100%)' }}>
+            <Link to="/portfolio" className="btn" style={{ textAlign: 'center' }}>
               Create Portfolio →
             </Link>
           </div>
 
           {/* Resume Builder Card */}
-          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #eab308' }}>
+          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #7655FF' }}>
             <div>
-              <span style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#facc15', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+              <span style={{ background: 'rgba(118, 85, 255, 0.15)', color: '#a5b4fc', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
                 📝 Live Editor
               </span>
               <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Resume Builder</h3>
-              <p style={{ color: '#94a3b8', lineHeight: '1.65', marginBottom: '22px' }}>
+              <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
                 Interactive template editor with live preview, cloud storage persistence, and instant PDF/print export options.
               </p>
             </div>
-            <Link to="/resume-builder" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #ca8a04 0%, #a16207 100%)' }}>
+            <Link to="/resume-builder" className="btn" style={{ textAlign: 'center' }}>
               Build My Resume →
             </Link>
           </div>

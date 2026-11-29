@@ -71,10 +71,10 @@ const Login = () => {
       padding: '40px 20px'
     }}>
       <div style={{
-        background: 'rgba(19, 31, 55, 0.95)',
+        background: 'rgba(23, 40, 63, 0.94)',
         borderRadius: '24px',
-        border: '1px solid rgba(56, 189, 248, 0.25)',
-        boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(56, 189, 248, 0.15)',
+        border: '1px solid rgba(55, 213, 255, 0.22)',
+        boxShadow: '0 20px 50px rgba(11, 23, 43, 0.7), 0 0 30px rgba(22, 139, 255, 0.2)',
         width: '820px',
         maxWidth: '100%',
         minHeight: '490px',
@@ -93,7 +93,7 @@ const Login = () => {
           transition: 'all 0.4s ease'
         }}>
           <h2 style={{ fontSize: '2rem', color: '#ffffff', marginBottom: '8px', fontWeight: 800 }}>Sign In</h2>
-          <p style={{ color: '#94a3b8', fontSize: '0.92rem', marginBottom: '25px' }}>Access your Smart Career AI account</p>
+          <p style={{ color: '#cbd5e1', fontSize: '0.92rem', marginBottom: '25px' }}>Access your Smart Career AI account</p>
 
           <form onSubmit={handleLoginSubmit}>
             <div style={{ marginBottom: '16px' }}>
@@ -127,8 +127,8 @@ const Login = () => {
                 padding: '13px',
                 fontSize: '1rem',
                 fontWeight: 700,
-                background: 'linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)',
-                boxShadow: '0 4px 15px rgba(79, 70, 229, 0.4)'
+                background: 'linear-gradient(135deg, #168BFF 0%, #7655FF 100%)',
+                boxShadow: '0 4px 18px rgba(22, 139, 255, 0.45)'
               }}
             >
               {loading ? 'Signing In...' : 'Sign In'}
@@ -139,7 +139,7 @@ const Login = () => {
         {/* Panel Banner */}
         <div style={{
           width: '50%',
-          background: 'linear-gradient(135deg, #09101f 0%, #0d1e3d 100%)',
+          background: 'linear-gradient(135deg, #0B172B 0%, #17283F 100%)',
           color: '#fff',
           padding: '45px',
           display: 'flex',
@@ -147,22 +147,22 @@ const Login = () => {
           justifyContent: 'center',
           alignItems: 'center',
           textAlign: 'center',
-          borderLeft: '1px solid rgba(255, 255, 255, 0.08)'
+          borderLeft: '1px solid rgba(55, 213, 255, 0.12)'
         }}>
-          <img src="/logo.png" alt="Emblem" style={{ width: '65px', height: '65px', marginBottom: '18px', filter: 'drop-shadow(0 0 15px rgba(56, 189, 248, 0.5))' }} />
+          <img src="/logo.png" alt="Emblem" style={{ width: '65px', height: '65px', marginBottom: '18px', filter: 'drop-shadow(0 0 15px rgba(55, 213, 255, 0.4))' }} />
           {!isRightPanelActive ? (
             <>
               <h2 style={{ fontSize: '1.8rem', marginBottom: '10px', color: '#ffffff', fontWeight: 800 }}>New to Platform?</h2>
-              <p style={{ color: '#94a3b8', fontSize: '0.92rem', marginBottom: '25px', lineHeight: '1.6' }}>
+              <p style={{ color: '#cbd5e1', fontSize: '0.92rem', marginBottom: '25px', lineHeight: '1.6' }}>
                 Join to unlock ATS scoring, voice mock interviews, 1-click GitHub portfolio hosting, and cold outreach generators.
               </p>
               <button
                 onClick={() => setIsRightPanelActive(true)}
                 className="btn"
                 style={{
-                  background: 'rgba(56, 189, 248, 0.15)',
-                  border: '1px solid rgba(56, 189, 248, 0.4)',
-                  color: '#38bdf8',
+                  background: 'rgba(55, 213, 255, 0.12)',
+                  border: '1px solid rgba(55, 213, 255, 0.35)',
+                  color: '#37D5FF',
                   padding: '10px 24px',
                   fontWeight: 700
                 }}
@@ -173,16 +173,16 @@ const Login = () => {
           ) : (
             <>
               <h2 style={{ fontSize: '1.8rem', marginBottom: '10px', color: '#ffffff', fontWeight: 800 }}>Welcome Back!</h2>
-              <p style={{ color: '#94a3b8', fontSize: '0.92rem', marginBottom: '25px', lineHeight: '1.6' }}>
+              <p style={{ color: '#cbd5e1', fontSize: '0.92rem', marginBottom: '25px', lineHeight: '1.6' }}>
                 Already registered? Sign in to access your interview scorecards and career roadmap.
               </p>
               <button
                 onClick={() => setIsRightPanelActive(false)}
                 className="btn"
                 style={{
-                  background: 'rgba(56, 189, 248, 0.15)',
-                  border: '1px solid rgba(56, 189, 248, 0.4)',
-                  color: '#38bdf8',
+                  background: 'rgba(55, 213, 255, 0.12)',
+                  border: '1px solid rgba(55, 213, 255, 0.35)',
+                  color: '#37D5FF',
                   padding: '10px 24px',
                   fontWeight: 700
                 }}
@@ -201,7 +201,7 @@ const Login = () => {
             left: 0,
             width: '50%',
             height: '100%',
-            background: 'rgba(19, 31, 55, 0.98)',
+            background: 'rgba(23, 40, 63, 0.98)',
             padding: '45px',
             display: 'flex',
             flexDirection: 'column',
@@ -209,7 +209,7 @@ const Login = () => {
             zIndex: 10
           }}>
             <h2 style={{ fontSize: '2rem', color: '#ffffff', marginBottom: '8px', fontWeight: 800 }}>Create Account</h2>
-            <p style={{ color: '#94a3b8', fontSize: '0.92rem', marginBottom: '25px' }}>Enter your details to register</p>
+            <p style={{ color: '#cbd5e1', fontSize: '0.92rem', marginBottom: '25px' }}>Enter your details to register</p>
 
             <form onSubmit={handleRegisterSubmit}>
               <div style={{ marginBottom: '16px' }}>
@@ -254,8 +254,8 @@ const Login = () => {
                   padding: '13px',
                   fontSize: '1rem',
                   fontWeight: 700,
-                  background: 'linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)',
-                  boxShadow: '0 4px 15px rgba(79, 70, 229, 0.4)'
+                  background: 'linear-gradient(135deg, #168BFF 0%, #7655FF 100%)',
+                  boxShadow: '0 4px 18px rgba(22, 139, 255, 0.45)'
                 }}
               >
                 {loading ? 'Creating Account...' : 'Register'}

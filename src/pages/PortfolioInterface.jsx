@@ -237,32 +237,32 @@ const PortfolioInterface = () => {
     <div style={{ padding: '40px 5%', maxWidth: '1200px', margin: '0 auto', color: '#f8fafc' }}>
       {/* Banner */}
       <div style={{
-        background: 'radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.25) 0%, transparent 60%), linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
+        background: 'radial-gradient(circle at 80% 30%, rgba(22, 139, 255, 0.22) 0%, rgba(55, 213, 255, 0.12) 40%, transparent 65%), linear-gradient(135deg, rgba(82, 106, 137, 0.25) 0%, rgba(23, 40, 63, 0.85) 60%, var(--color-midnight-navy) 100%)',
         color: '#fff',
-        padding: '45px 35px',
+        padding: '50px 35px',
         borderRadius: '24px',
         textAlign: 'center',
         marginBottom: '40px',
-        border: '1px solid rgba(99, 102, 241, 0.35)',
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(99, 102, 241, 0.2)'
+        border: '1px solid rgba(55, 213, 255, 0.25)',
+        boxShadow: '0 10px 30px rgba(11, 23, 43, 0.4), 0 0 25px rgba(22, 139, 255, 0.12)'
       }}>
-        <div style={{ display: 'inline-block', background: 'rgba(99, 102, 241, 0.2)', color: '#a5b4fc', border: '1px solid rgba(99, 102, 241, 0.4)', padding: '6px 18px', borderRadius: '30px', fontSize: '0.85rem', marginBottom: '14px', fontWeight: 700 }}>
+        <div style={{ display: 'inline-block', background: 'rgba(22, 139, 255, 0.15)', color: '#37D5FF', border: '1px solid rgba(55, 213, 255, 0.35)', padding: '6px 20px', borderRadius: '30px', fontSize: '0.85rem', marginBottom: '14px', fontWeight: 700, boxShadow: '0 0 16px rgba(55, 213, 255, 0.2)' }}>
           ⚡ 1-Click GitHub Sync & Live Recruiter Inbox
         </div>
         <h1 style={{ fontSize: '2.6rem', marginBottom: '12px', fontWeight: 800 }}>Dynamic Developer Portfolio Builder</h1>
-        <p style={{ fontSize: '1.1rem', color: '#94a3b8', maxWidth: '750px', margin: '0 auto', lineHeight: '1.6' }}>
+        <p style={{ fontSize: '1.1rem', color: '#cbd5e1', maxWidth: '750px', margin: '0 auto', lineHeight: '1.6' }}>
           Instantly generate, host, and publish a modern web portfolio with public sharing links and automatic GitHub repository imports.
         </p>
       </div>
 
       {/* GitHub 1-Click Sync Card */}
       <div style={{
-        background: 'linear-gradient(135deg, #131f37 0%, #0f172a 100%)',
+        background: 'linear-gradient(135deg, rgba(23, 40, 63, 0.9) 0%, rgba(11, 23, 43, 0.95) 100%)',
         color: '#fff',
         padding: '28px 32px',
         borderRadius: '18px',
         marginBottom: '40px',
-        border: '1px solid rgba(56, 189, 248, 0.25)',
+        border: '1px solid rgba(55, 213, 255, 0.25)',
         boxShadow: '0 8px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(56, 189, 248, 0.1)',
         display: 'flex',
         alignItems: 'center',
