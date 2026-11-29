@@ -100,3 +100,79 @@ export const getPublicPortfolio = async (req, res) => {
     return res.status(500).json({ success: false, message: 'Failed to fetch public portfolio.' });
   }
 };
+
+/**
+ * 1-Click Sync from GitHub Public API
+ */
+export const syncGitHub = async (req, res) => {
+  try {
+    const { githubUsername } = req.params;
+    if (!githubUsername) {
+      return res.status(400).json({ success: false, message: 'GitHub username is required.' });
+    }
+
+    const headers = { 'User-Agent': 'SmartCareer-App' };
+
+    // Fetch user profile
+    const userRes = await fetch(`https://api.github.com/users/${githubUsername}`, { headers });
+    if (!userRes.ok) {
+      return res.status(userRes.status).json({ success: false, message: 'GitHub user not found or rate limited.' });
+    }
+    const userData = await userRes.json();
+
+    // Fetch user public repositories
+    const reposRes = await fetch(`https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=6`, { headers });
+    const reposData = reposRes.ok ? await reposRes.json() : [];
+
+    const projects = reposData.map(repo => ({
+      title: repo.name.replace(/[-_]/g, ' '),
+      description: repo.description || `Open source project developed by ${userData.name || githubUsername}.`,
+      tech: repo.language || 'JavaScript',
+      link: repo.html_url,
+      stars: repo.stargazers_count,
+      forks: repo.forks_count
+    }));
+
+    // Extract unique languages as skills
+    const languages = [...new Set(reposData.map(r => r.language).filter(Boolean))];
+    const detectedSkills = languages.length > 0 ? languages.join(', ') : 'JavaScript, Git, Web Development';
+
+    return res.json({
+      success: true,
+      data: {
+        name: userData.name || githubUsername,
+        title: userData.bio || 'Software Engineer & Open Source Contributor',
+        bio: `${userData.bio || 'Passionate software developer building impactful solutions.'} Based in ${userData.location || 'Remote'}.`,
+        avatar: userData.avatar_url,
+        github: userData.html_url,
+        skills: detectedSkills,
+        projects
+      }
+    });
+  } catch (err) {
+    console.error('GitHub Sync Error:', err);
+    return res.status(500).json({ success: false, message: 'Failed to sync with GitHub API.' });
+  }
+};
+
+/**
+ * Recruiter contact form submission for public portfolios
+ */
+export const submitContactMessage = async (req, res) => {
+  try {
+    const { username } = req.params;
+    const { recruiterName, recruiterEmail, message } = req.body;
+
+    if (!recruiterEmail || !message) {
+      return res.status(400).json({ success: false, message: 'Email and message are required.' });
+    }
+
+    console.log(`📩 Recruiter message for ${username} from ${recruiterName} (${recruiterEmail}): "${message}"`);
+    return res.json({
+      success: true,
+      message: `Thank you! Your message has been forwarded to ${username}'s portfolio inbox.`
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: 'Failed to submit contact message.' });
+  }
+};

@@ -7,6 +7,8 @@ import AtsResume from './pages/AtsResume';
 import ResumeBuilder from './pages/ResumeBuilder';
 import MockInterview from './pages/MockInterview';
 import PortfolioInterface from './pages/PortfolioInterface';
+import CareerRoadmap from './pages/CareerRoadmap';
+import AiOutreach from './pages/AiOutreach';
 import SelfIntro from './pages/SelfIntro';
 import Login from './pages/Login';
 
@@ -23,6 +25,8 @@ function App() {
             <Route path="/mock-interview" element={<MockInterview />} />
             <Route path="/portfolio" element={<PortfolioInterface />} />
             <Route path="/portfolio/:username" element={<PortfolioInterface />} />
+            <Route path="/career-roadmap" element={<CareerRoadmap />} />
+            <Route path="/ai-outreach" element={<AiOutreach />} />
             <Route path="/self-intro" element={<SelfIntro />} />
             <Route path="/login" element={<Login />} />
           </Routes>

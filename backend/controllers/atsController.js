@@ -1,13 +1,6 @@
 import { PDFParse } from 'pdf-parse';
 import { getDB, memoryStore } from '../config/db.js';
-
-// Common technical and professional skill keywords for ATS matching
-const COMMON_SKILLS = [
-  'react', 'node.js', 'nodejs', 'express', 'javascript', 'typescript', 'python', 'java', 'c++', 
-  'html', 'css', 'tailwind', 'bootstrap', 'sql', 'mysql', 'postgresql', 'mongodb', 'redis', 
-  'git', 'github', 'docker', 'kubernetes', 'aws', 'azure', 'ci/cd', 'rest api', 'graphql',
-  'agile', 'scrum', 'unit testing', 'jest', 'communication', 'problem solving', 'leadership'
-];
+import { deepAnalyzeAts, enhanceResumeBullet } from '../services/aiService.js';
 
 export const analyzeResume = async (req, res) => {
   try {
@@ -41,123 +34,55 @@ export const analyzeResume = async (req, res) => {
       });
     }
 
-    const lowerResume = resumeText.toLowerCase();
-    const lowerJobDesc = jobDesc.toLowerCase();
-
-    // 2. Keyword Analysis
-    // Find expected keywords: from job description or common skill library
-    let expectedKeywords = COMMON_SKILLS.filter(skill => lowerJobDesc.includes(skill));
-    if (expectedKeywords.length < 5) {
-      // Default to general tech stack if job description is sparse
-      expectedKeywords = ['react', 'node.js', 'javascript', 'sql', 'git', 'rest api', 'problem solving', 'agile'];
-    }
-
-    const matchedKeywords = [];
-    const missingKeywords = [];
-
-    expectedKeywords.forEach(keyword => {
-      // Check variations (e.g. node.js vs nodejs)
-      const alt = keyword.replace('.', '').replace('/', '');
-      if (lowerResume.includes(keyword) || lowerResume.includes(alt)) {
-        matchedKeywords.push(keyword.toUpperCase());
-      } else {
-        missingKeywords.push(keyword.toUpperCase());
-      }
-    });
-
-    // 3. Section Completeness Check
-    const essentialSections = [
-      { name: 'Professional Summary', patterns: ['summary', 'objective', 'profile', 'about me'] },
-      { name: 'Work Experience', patterns: ['experience', 'employment', 'work history', 'internship'] },
-      { name: 'Education', patterns: ['education', 'university', 'college', 'degree', 'bachelor', 'master'] },
-      { name: 'Technical Skills', patterns: ['skills', 'technologies', 'proficiencies', 'stack'] },
-      { name: 'Projects', patterns: ['projects', 'personal projects', 'portfolio'] },
-      { name: 'Certifications', patterns: ['certifications', 'certificates', 'licenses', 'courses'] }
-    ];
-
-    const presentSections = [];
-    const missingSections = [];
-
-    essentialSections.forEach(sec => {
-      const found = sec.patterns.some(p => lowerResume.includes(p));
-      if (found) {
-        presentSections.push(sec.name);
-      } else {
-        missingSections.push(sec.name);
-      }
-    });
-
-    // 4. Calculate Weighted ATS Score
-    const keywordMatchRate = expectedKeywords.length > 0 ? (matchedKeywords.length / expectedKeywords.length) : 0.8;
-    const sectionRate = presentSections.length / essentialSections.length;
-    
-    // Word count & formatting score
+    // 2. Perform deep multi-dimensional ATS evaluation
+    const analysis = await deepAnalyzeAts(resumeText, jobDesc, targetRole);
     const wordCount = resumeText.trim().split(/\s+/).length;
-    let formatScore = 0.85;
-    if (wordCount < 150) formatScore = 0.5;
-    else if (wordCount > 1000) formatScore = 0.75;
-    else formatScore = 0.95;
 
-    // Combined score out of 100
-    let totalScore = Math.round((keywordMatchRate * 50) + (sectionRate * 35) + (formatScore * 15));
-    totalScore = Math.min(100, Math.max(35, totalScore));
+    // 3. Prepare structured feedback for the client
+    const feedback = {
+      level: analysis.score >= 80 ? 'Excellent' : analysis.score >= 60 ? 'Good' : 'Needs Improvement',
+      color: analysis.score >= 80 ? '#10b981' : analysis.score >= 60 ? '#f59e0b' : '#ef4444',
+      text: analysis.score >= 80 
+        ? 'High ATS compatibility! Strong keyword match, high density of action verbs, and clear structure.'
+        : analysis.score >= 60
+        ? 'Moderate ATS pass rate. Needs more quantifiable metrics (STAR method) and target job keywords.'
+        : 'Low ATS score. Missing crucial technical keywords, metric-driven achievements, or standard ATS sections.',
+      breakdown: analysis.breakdown,
+      matchedKeywords: analysis.matchedKeywords,
+      missingKeywords: analysis.missingKeywords,
+      metricsDetectedCount: analysis.metricsDetectedCount,
+      actionVerbsDetected: analysis.actionVerbsDetected,
+      strengths: analysis.strengths,
+      improvements: analysis.improvements,
+      tips: analysis.actionableTips
+    };
 
-    // Feedback generation
-    let feedback = {};
-    if (totalScore >= 85) {
-      feedback = {
-        level: 'Excellent',
-        color: '#10b981',
-        text: 'Your resume performs exceptionally well! It includes essential headings, readable formatting, and high keyword overlap.',
-        missingSections,
-        missingKeywords: missingKeywords.slice(0, 5),
-        matchedKeywords,
-        tips: 'Ensure your accomplishment statements use strong action verbs and measurable metrics (e.g. "Increased speed by 30%").'
-      };
-    } else if (totalScore >= 70) {
-      feedback = {
-        level: 'Good',
-        color: '#f59e0b',
-        text: 'Your resume is fairly ATS-friendly, but requires optimization to pass through strict enterprise applicant filters.',
-        missingSections,
-        missingKeywords: missingKeywords.slice(0, 5),
-        matchedKeywords,
-        tips: 'Integrate missing job-related skills naturally into your project bullet points and experience summaries.'
-      };
-    } else {
-      feedback = {
-        level: 'Needs Improvement',
-        color: '#ef4444',
-        text: 'Your resume lacks critical keywords and formatting elements required by modern ATS scanners.',
-        missingSections,
-        missingKeywords: missingKeywords.slice(0, 6),
-        matchedKeywords,
-        tips: 'Use standard section headings (Education, Experience, Skills) and avoid tables, columns, or graphic icons.'
-      };
-    }
-
-    // 5. Persist to DB if connected
+    // 4. Save to DB or in-memory
     const userId = req.user?.id || null;
     const { pool, isConnected } = getDB();
 
     if (isConnected && pool) {
-      await pool.query(
-        'INSERT INTO ats_scans (user_id, score, target_role, feedback_level, missing_keywords, matched_keywords, tips) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        [
-          userId,
-          totalScore,
-          targetRole,
-          feedback.level,
-          JSON.stringify(feedback.missingKeywords),
-          JSON.stringify(matchedKeywords),
-          feedback.tips
-        ]
-      );
+      try {
+        await pool.query(
+          'INSERT INTO ats_scans (user_id, score, target_role, feedback_level, missing_keywords, matched_keywords, tips) VALUES (?, ?, ?, ?, ?, ?, ?)',
+          [
+            userId,
+            analysis.score,
+            targetRole,
+            feedback.level,
+            JSON.stringify(feedback.missingKeywords),
+            JSON.stringify(feedback.matchedKeywords),
+            feedback.tips.join(' | ')
+          ]
+        );
+      } catch (dbErr) {
+        console.warn('DB ATS Scan Insert Warning:', dbErr.message);
+      }
     } else {
       memoryStore.ats_scans.push({
         id: memoryStore.ats_scans.length + 1,
         user_id: userId,
-        score: totalScore,
+        score: analysis.score,
         target_role: targetRole,
         feedback,
         created_at: new Date()
@@ -166,13 +91,31 @@ export const analyzeResume = async (req, res) => {
 
     return res.json({
       success: true,
-      score: totalScore,
+      score: analysis.score,
       wordCount,
       feedback
     });
   } catch (err) {
     console.error('ATS Analysis Error:', err);
     return res.status(500).json({ success: false, message: 'Failed to process resume analysis.' });
+  }
+};
+
+/**
+ * AI-powered Bullet Point Rewriter endpoint
+ */
+export const enhanceBullet = async (req, res) => {
+  try {
+    const { bullet, targetRole } = req.body;
+    if (!bullet) {
+      return res.status(400).json({ success: false, message: 'Bullet text is required.' });
+    }
+
+    const result = await enhanceResumeBullet(bullet, targetRole || 'Software Engineer');
+    return res.json({ success: true, ...result });
+  } catch (err) {
+    console.error('Enhance Bullet Error:', err);
+    return res.status(500).json({ success: false, message: 'Failed to enhance bullet point.' });
   }
 };
 

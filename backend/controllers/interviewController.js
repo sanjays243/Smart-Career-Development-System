@@ -1,4 +1,5 @@
 import { getDB, memoryStore } from '../config/db.js';
+import { evaluateAnswerAndFollowUp } from '../services/aiService.js';
 
 const COMPREHENSIVE_QUESTIONS = {
   frontend: [
@@ -73,6 +74,20 @@ const COMPREHENSIVE_QUESTIONS = {
       hint: "Browser security mechanism, Access-Control-Allow-Origin header, preflight OPTIONS requests."
     }
   ],
+  ai_cloud: [
+    {
+      id: 1,
+      q: "What is the difference between supervised, unsupervised, and reinforcement learning?",
+      keywords: ["labeled", "unlabeled", "clustering", "reward", "agent", "classification", "regression"],
+      hint: "Supervised uses labeled data, unsupervised discovers patterns/clusters, RL uses agents & rewards."
+    },
+    {
+      id: 2,
+      q: "Explain what Docker containerization is and how it differs from a Virtual Machine.",
+      keywords: ["kernel", "isolation", "hypervisor", "lightweight", "image", "host os", "resource"],
+      hint: "Containers share the host OS kernel and are lightweight, while VMs virtualize entire hardware with hypervisor."
+    }
+  ],
   hr: [
     {
       id: 1,
@@ -93,6 +108,44 @@ export const getQuestions = (req, res) => {
   const domain = (req.query.domain || 'fullstack').toLowerCase();
   const list = COMPREHENSIVE_QUESTIONS[domain] || COMPREHENSIVE_QUESTIONS.fullstack;
   return res.json({ success: true, domain, total: list.length, questions: list });
+};
+
+/**
+ * Real-time step evaluator: analyzes single answer and returns dynamic follow-up probe
+ */
+export const evaluateStep = async (req, res) => {
+  try {
+    const { question, answer, domain } = req.body;
+    if (!question || !answer) {
+      return res.status(400).json({ success: false, message: 'Question and answer are required.' });
+    }
+
+    // Filler word & pacing analysis
+    const fillers = ['um', 'uh', 'like', 'actually', 'basically', 'you know', 'sort of'];
+    const lowerAns = answer.toLowerCase();
+    const words = lowerAns.split(/\s+/).filter(Boolean);
+    const fillerCount = fillers.reduce((acc, f) => {
+      const reg = new RegExp(`\\b${f}\\b`, 'g');
+      const matches = lowerAns.match(reg);
+      return acc + (matches ? matches.length : 0);
+    }, 0);
+
+    const evaluation = await evaluateAnswerAndFollowUp(question, answer, domain || 'fullstack');
+
+    return res.json({
+      success: true,
+      ...evaluation,
+      speechAnalytics: {
+        wordCount: words.length,
+        fillerCount,
+        clarityScore: Math.max(40, 100 - (fillerCount * 12)),
+        fillerSummary: fillerCount === 0 ? 'Clean, confident delivery without filler words!' : `Detected ${fillerCount} filler word(s) (${fillers.filter(f => lowerAns.includes(f)).join(', ')})`
+      }
+    });
+  } catch (err) {
+    console.error('Evaluate Step Error:', err);
+    return res.status(500).json({ success: false, message: 'Failed to evaluate answer.' });
+  }
 };
 
 export const evaluateInterview = async (req, res) => {
@@ -123,15 +176,14 @@ export const evaluateInterview = async (req, res) => {
         }
       });
 
-      // Score per question (out of 100)
       const wordCount = userText.trim().split(/\s+/).filter(Boolean).length;
       let qScore = 0;
 
       if (wordCount < 10) {
-        qScore = 30; // Very brief
+        qScore = 30;
       } else {
         const keywordRatio = targetKeywords.length > 0 ? (matchedCount / targetKeywords.length) : 0.7;
-        const lengthFactor = Math.min(1.0, wordCount / 50); // expects ~50 words for good answer
+        const lengthFactor = Math.min(1.0, wordCount / 50);
         qScore = Math.round((keywordRatio * 70) + (lengthFactor * 30));
         qScore = Math.max(35, Math.min(100, qScore));
       }
@@ -168,10 +220,14 @@ export const evaluateInterview = async (req, res) => {
     const { pool, isConnected } = getDB();
 
     if (isConnected && pool) {
-      await pool.query(
-        'INSERT INTO interview_sessions (user_id, domain, total_questions, score, answers, feedback) VALUES (?, ?, ?, ?, ?, ?)',
-        [userId, domain || 'fullstack', answers.length, overallScore, JSON.stringify(evaluatedAnswers), summary]
-      );
+      try {
+        await pool.query(
+          'INSERT INTO interview_sessions (user_id, domain, total_questions, score, answers, feedback) VALUES (?, ?, ?, ?, ?, ?)',
+          [userId, domain || 'fullstack', answers.length, overallScore, JSON.stringify(evaluatedAnswers), summary]
+        );
+      } catch (dbErr) {
+        console.warn('DB Interview Insert Warning:', dbErr.message);
+      }
     } else {
       memoryStore.interview_sessions.push({
         id: memoryStore.interview_sessions.length + 1,
