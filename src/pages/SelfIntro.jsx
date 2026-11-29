@@ -69,92 +69,107 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
   };
 
   return (
-    <div style={{ padding: '40px 5%', maxWidth: '1100px', margin: '0 auto' }}>
+    <div style={{ padding: '40px 5%', maxWidth: '1100px', margin: '0 auto', color: '#f8fafc' }}>
       {/* Header Banner */}
       <div style={{
-        background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+        background: 'radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.25) 0%, transparent 60%), linear-gradient(135deg, #0f172a 0%, #451a03 100%)',
         color: '#fff',
-        padding: '35px',
-        borderRadius: '20px',
+        padding: '45px 35px',
+        borderRadius: '24px',
         textAlign: 'center',
         marginBottom: '40px',
-        boxShadow: '0 10px 25px rgba(245, 158, 11, 0.2)'
+        border: '1px solid rgba(245, 158, 11, 0.35)',
+        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(245, 158, 11, 0.2)'
       }}>
-        <h1 style={{ fontSize: '2.5rem', marginBottom: '10px' }}>Elevator Pitch & Self Introduction Generator</h1>
-        <p style={{ fontSize: '1.1rem', color: '#fffbe8' }}>
-          Craft a powerful 60-second self-introduction for interviews, networking, and hiring events.
+        <div style={{
+          display: 'inline-block',
+          background: 'rgba(245, 158, 11, 0.15)',
+          color: '#fbbf24',
+          border: '1px solid rgba(245, 158, 11, 0.4)',
+          padding: '6px 18px',
+          borderRadius: '30px',
+          fontSize: '0.85rem',
+          fontWeight: 700,
+          marginBottom: '15px'
+        }}>
+          ⚡ Audio Pitch & 60-Second Interview Opener
+        </div>
+        <h1 style={{ fontSize: '2.6rem', marginBottom: '12px', fontWeight: 800 }}>Elevator Pitch & Self Introduction</h1>
+        <p style={{ fontSize: '1.1rem', color: '#cbd5e1', maxWidth: '720px', margin: '0 auto', lineHeight: '1.6' }}>
+          Craft a powerful 60-second self-introduction for interviews, networking, and hiring events with instant audio playback.
         </p>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '30px' }}>
         {/* Form Inputs */}
-        <div style={{ background: '#fff', padding: '30px', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
-          <h2 style={{ fontSize: '1.4rem', color: '#1e293b', marginBottom: '20px' }}>Customize Your Intro Details</h2>
+        <div className="dark-card">
+          <h2 style={{ fontSize: '1.4rem', color: '#fbbf24', marginBottom: '20px', fontWeight: 700, borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '10px' }}>
+            Customize Your Intro Details
+          </h2>
 
-          <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Your Name</label>
+          <div style={{ marginBottom: '16px' }}>
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Your Name</label>
             <input
               type="text"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
             />
           </div>
 
-          <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Target Role / Designation</label>
+          <div style={{ marginBottom: '16px' }}>
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Target Role / Designation</label>
             <input
               type="text"
               value={formData.role}
               onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
             />
           </div>
 
-          <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Years of Experience</label>
+          <div style={{ marginBottom: '16px' }}>
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Years of Experience</label>
             <input
               type="text"
               value={formData.experienceYears}
               onChange={(e) => setFormData({ ...formData, experienceYears: e.target.value })}
-              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
             />
           </div>
 
-          <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Key Technical Skills</label>
+          <div style={{ marginBottom: '16px' }}>
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Key Technical Skills</label>
             <input
               type="text"
               value={formData.skills}
               onChange={(e) => setFormData({ ...formData, skills: e.target.value })}
-              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
             />
           </div>
 
           <div style={{ marginBottom: '20px' }}>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Main Achievement / Specialization</label>
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Main Achievement / Specialization</label>
             <input
               type="text"
               value={formData.highlight}
               onChange={(e) => setFormData({ ...formData, highlight: e.target.value })}
-              style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
             />
           </div>
         </div>
 
         {/* Generated Pitch & Audio Player */}
-        <div style={{ background: '#fff', padding: '30px', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.06)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
-            <h2 style={{ fontSize: '1.4rem', color: '#1e293b', marginBottom: '15px' }}>Generated Script</h2>
+            <h2 style={{ fontSize: '1.4rem', color: '#38bdf8', marginBottom: '16px', fontWeight: 700, borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '10px' }}>
+              Generated Script Preview
+            </h2>
             <div style={{
-              background: '#f8fafc',
-              borderLeft: '4px solid #f59e0b',
-              padding: '20px',
-              borderRadius: '8px',
+              background: '#09101f',
+              borderLeft: '4px solid #fbbf24',
+              padding: '24px',
+              borderRadius: '12px',
               fontSize: '1.05rem',
-              lineHeight: '1.7',
-              color: '#334155',
-              whiteSpace: 'pre-wrap'
+              lineHeight: '1.75',
+              color: '#e2e8f0',
+              whiteSpace: 'pre-wrap',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              borderLeftWidth: '4px'
             }}>
               {generatedPitch}
             </div>
@@ -164,16 +179,32 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
             <button
               onClick={handleSpeak}
               className="btn"
-              style={{ flex: 1, background: isSpeaking ? '#ef4444' : '#f59e0b', padding: '12px', fontSize: '1rem', minWidth: '180px' }}
+              style={{
+                flex: 1,
+                background: isSpeaking ? '#ef4444' : 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+                padding: '14px',
+                fontSize: '1rem',
+                minWidth: '180px',
+                fontWeight: 700,
+                boxShadow: isSpeaking ? '0 0 20px rgba(239, 68, 68, 0.5)' : '0 0 20px rgba(245, 158, 11, 0.4)'
+              }}
             >
               <i className={`fas ${isSpeaking ? 'fa-stop' : 'fa-volume-up'}`} style={{ marginRight: '8px' }}></i>
-              {isSpeaking ? 'Stop Audio Pitch' : 'Listen to Audio Pitch'}
+              {isSpeaking ? 'Stop Audio Pitch' : '🔊 Listen to Audio Pitch'}
             </button>
             <button
               onClick={handleSavePitch}
               disabled={saving}
               className="btn"
-              style={{ flex: 1, background: '#3b82f6', padding: '12px', fontSize: '1rem', minWidth: '180px' }}
+              style={{
+                flex: 1,
+                background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+                padding: '14px',
+                fontSize: '1rem',
+                minWidth: '180px',
+                fontWeight: 700,
+                boxShadow: '0 0 20px rgba(37, 99, 235, 0.4)'
+              }}
             >
               {saving ? 'Saving...' : '💾 Save Pitch'}
             </button>

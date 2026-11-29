@@ -114,22 +114,36 @@ const AiOutreach = () => {
   };
 
   return (
-    <div style={{ padding: '40px 5%', maxWidth: '1100px', margin: '0 auto' }}>
+    <div style={{ padding: '40px 5%', maxWidth: '1150px', margin: '0 auto', color: '#f8fafc' }}>
       {/* Banner */}
       <div style={{
-        background: 'linear-gradient(135deg, #1e293b 0%, #0284c7 100%)',
+        background: 'radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.2) 0%, transparent 60%), linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
         color: '#fff',
-        padding: '45px 30px',
-        borderRadius: '20px',
+        padding: '50px 35px',
+        borderRadius: '24px',
         textAlign: 'center',
         marginBottom: '40px',
-        boxShadow: '0 10px 25px rgba(2, 132, 199, 0.25)'
+        border: '1px solid rgba(56, 189, 248, 0.25)',
+        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(56, 189, 248, 0.15)'
       }}>
-        <div style={{ display: 'inline-block', background: 'rgba(255,255,255,0.15)', padding: '5px 15px', borderRadius: '30px', fontSize: '0.85rem', marginBottom: '12px', fontWeight: 600 }}>
+        <div style={{
+          display: 'inline-block',
+          background: 'rgba(56, 189, 248, 0.15)',
+          color: '#38bdf8',
+          padding: '6px 18px',
+          borderRadius: '30px',
+          fontSize: '0.85rem',
+          marginBottom: '15px',
+          fontWeight: 700,
+          border: '1px solid rgba(56, 189, 248, 0.35)',
+          boxShadow: '0 0 15px rgba(56, 189, 248, 0.2)'
+        }}>
           ✉️ High-Conversion Recruiter Outreach Suite
         </div>
-        <h1 style={{ fontSize: '2.5rem', marginBottom: '10px' }}>AI Cover Letter & Cold Outreach Generator</h1>
-        <p style={{ fontSize: '1.1rem', color: '#e0f2fe', maxWidth: '750px', margin: '0 auto' }}>
+        <h1 style={{ fontSize: '2.6rem', marginBottom: '12px', fontWeight: 800 }}>
+          AI Cover Letter & Cold Outreach Generator
+        </h1>
+        <p style={{ fontSize: '1.1rem', color: '#94a3b8', maxWidth: '750px', margin: '0 auto', lineHeight: '1.6' }}>
           Craft tailored cold emails, high-acceptance LinkedIn connection requests, and professional cover letters in seconds.
         </p>
       </div>
@@ -137,9 +151,9 @@ const AiOutreach = () => {
       {/* Type Selector Tabs */}
       <div style={{ display: 'flex', gap: '15px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '35px' }}>
         {[
-          { id: 'cold_email', label: '✉️ Cold Email to Hiring Manager', desc: 'Direct, value-driven email pitch' },
-          { id: 'linkedin', label: '💼 LinkedIn Connection Pitch', desc: 'Under 300 chars, high acceptance' },
-          { id: 'cover_letter', label: '📄 Tailored Cover Letter', desc: '1-page formal application' }
+          { id: 'cold_email', label: '✉️ Cold Email to Hiring Manager' },
+          { id: 'linkedin', label: '💼 LinkedIn Connection Pitch' },
+          { id: 'cover_letter', label: '📄 Tailored Cover Letter' }
         ].map((t) => (
           <button
             key={t.id}
@@ -149,15 +163,15 @@ const AiOutreach = () => {
               handleGenerate(t.id);
             }}
             style={{
-              padding: '14px 24px',
-              borderRadius: '12px',
-              border: outreachType === t.id ? '2px solid #0284c7' : '1px solid #cbd5e1',
-              background: outreachType === t.id ? '#f0f9ff' : '#fff',
-              color: outreachType === t.id ? '#0369a1' : '#475569',
+              padding: '13px 26px',
+              borderRadius: '25px',
+              border: outreachType === t.id ? '2px solid #38bdf8' : '1px solid rgba(255, 255, 255, 0.12)',
+              background: outreachType === t.id ? 'rgba(56, 189, 248, 0.18)' : '#131f37',
+              color: outreachType === t.id ? '#38bdf8' : '#94a3b8',
               fontWeight: 700,
               fontSize: '0.95rem',
               cursor: 'pointer',
-              boxShadow: '0 2px 10px rgba(0,0,0,0.03)',
+              boxShadow: outreachType === t.id ? '0 0 20px rgba(56, 189, 248, 0.35)' : 'none',
               transition: 'all 0.2s ease'
             }}
           >
@@ -167,39 +181,33 @@ const AiOutreach = () => {
       </div>
 
       {/* Input Parameters Form */}
-      <div style={{
-        background: '#fff',
-        borderRadius: '16px',
-        padding: '35px',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
-        marginBottom: '40px'
-      }}>
-        <h3 style={{ fontSize: '1.3rem', color: '#1e293b', marginBottom: '20px' }}>
+      <div className="dark-card" style={{ marginBottom: '40px' }}>
+        <h3 style={{ fontSize: '1.4rem', color: '#ffffff', marginBottom: '22px', fontWeight: 700 }}>
           Candidate & Target Role Information
         </h3>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '20px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '22px' }}>
           <div>
-            <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>Your Name</label>
-            <input type="text" name="candidateName" value={formData.candidateName} onChange={handleChange} style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
+            <label style={{ display: 'block', fontWeight: 600, color: '#cbd5e1', marginBottom: '8px' }}>Your Name</label>
+            <input type="text" name="candidateName" value={formData.candidateName} onChange={handleChange} style={{ width: '100%', padding: '13px' }} />
           </div>
           <div>
-            <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>Target Role</label>
-            <input type="text" name="role" value={formData.role} onChange={handleChange} style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
+            <label style={{ display: 'block', fontWeight: 600, color: '#cbd5e1', marginBottom: '8px' }}>Target Role</label>
+            <input type="text" name="role" value={formData.role} onChange={handleChange} style={{ width: '100%', padding: '13px' }} />
           </div>
           <div>
-            <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>Target Company</label>
-            <input type="text" name="company" value={formData.company} onChange={handleChange} style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
+            <label style={{ display: 'block', fontWeight: 600, color: '#cbd5e1', marginBottom: '8px' }}>Target Company</label>
+            <input type="text" name="company" value={formData.company} onChange={handleChange} style={{ width: '100%', padding: '13px' }} />
           </div>
         </div>
 
-        <div style={{ marginBottom: '20px' }}>
-          <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>Core Relevant Skills</label>
-          <input type="text" name="skills" value={formData.skills} onChange={handleChange} style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
+        <div style={{ marginBottom: '22px' }}>
+          <label style={{ display: 'block', fontWeight: 600, color: '#cbd5e1', marginBottom: '8px' }}>Core Relevant Skills</label>
+          <input type="text" name="skills" value={formData.skills} onChange={handleChange} style={{ width: '100%', padding: '13px' }} />
         </div>
 
-        <div style={{ marginBottom: '25px' }}>
-          <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
+        <div style={{ marginBottom: '28px' }}>
+          <label style={{ display: 'block', fontWeight: 600, color: '#cbd5e1', marginBottom: '8px' }}>
             Key Milestone / Portfolio Project Highlight (Proof of Competence)
           </label>
           <input
@@ -208,7 +216,7 @@ const AiOutreach = () => {
             value={formData.highlights}
             onChange={handleChange}
             placeholder="e.g. architected a responsive career portal reducing ATS resume screening time by 40%"
-            style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+            style={{ width: '100%', padding: '13px' }}
           />
         </div>
 
@@ -217,7 +225,7 @@ const AiOutreach = () => {
           onClick={() => handleGenerate()}
           disabled={loading}
           className="btn"
-          style={{ width: '100%', padding: '14px', fontSize: '1.05rem', fontWeight: 700, background: '#0284c7' }}
+          style={{ width: '100%', padding: '16px', fontSize: '1.05rem', fontWeight: 700 }}
         >
           {loading ? '⚡ Drafting with AI...' : `Generate ${outreachType === 'linkedin' ? 'LinkedIn Note' : outreachType === 'cold_email' ? 'Cold Email Pitch' : 'Cover Letter'}`}
         </button>
@@ -225,18 +233,12 @@ const AiOutreach = () => {
 
       {/* Generated Result Output */}
       {result && (
-        <div style={{
-          background: '#fff',
-          borderRadius: '16px',
-          padding: '35px',
-          boxShadow: '0 6px 30px rgba(0,0,0,0.06)',
-          border: '1px solid #e2e8f0'
-        }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '15px' }}>
-            <span style={{ background: '#e0f2fe', color: '#0369a1', padding: '6px 16px', borderRadius: '20px', fontWeight: 700, fontSize: '0.85rem' }}>
+        <div className="dark-card" style={{ border: '1px solid rgba(56, 189, 248, 0.35)', boxShadow: '0 10px 35px rgba(0, 0, 0, 0.4), 0 0 25px rgba(56, 189, 248, 0.15)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '22px', flexWrap: 'wrap', gap: '15px' }}>
+            <span style={{ background: 'rgba(56, 189, 248, 0.2)', color: '#38bdf8', padding: '6px 18px', borderRadius: '20px', fontWeight: 700, fontSize: '0.85rem', border: '1px solid rgba(56, 189, 248, 0.4)' }}>
               ✓ Ready to Send
             </span>
-            <span style={{ fontSize: '0.88rem', color: '#64748b' }}>
+            <span style={{ fontSize: '0.9rem', color: '#94a3b8' }}>
               {result.content.length} characters • ~{result.content.split(/\s+/).filter(Boolean).length} words
             </span>
           </div>
@@ -244,20 +246,20 @@ const AiOutreach = () => {
           {/* Subject Line */}
           {result.subject && (
             <div style={{
-              background: '#f8fafc',
-              padding: '16px 20px',
-              borderRadius: '10px',
-              border: '1px solid #e2e8f0',
-              marginBottom: '20px',
+              background: '#09101f',
+              padding: '18px 22px',
+              borderRadius: '12px',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              marginBottom: '22px',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
               flexWrap: 'wrap',
-              gap: '10px'
+              gap: '12px'
             }}>
               <div>
-                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>SUBJECT LINE:</span>
-                <div style={{ fontSize: '1rem', fontWeight: 700, color: '#1e293b', marginTop: '3px' }}>
+                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase' }}>SUBJECT LINE:</span>
+                <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#f8fafc', marginTop: '4px' }}>
                   {result.subject}
                 </div>
               </div>
@@ -265,11 +267,11 @@ const AiOutreach = () => {
                 type="button"
                 onClick={() => copyText(result.subject, true)}
                 style={{
-                  background: copiedSubject ? '#10b981' : '#334155',
+                  background: copiedSubject ? '#10b981' : 'rgba(255, 255, 255, 0.1)',
                   color: '#fff',
-                  border: 'none',
-                  padding: '6px 14px',
-                  borderRadius: '6px',
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  padding: '7px 16px',
+                  borderRadius: '8px',
                   fontSize: '0.85rem',
                   fontWeight: 600,
                   cursor: 'pointer'
@@ -282,10 +284,10 @@ const AiOutreach = () => {
 
           {/* Message Content */}
           <div style={{
-            background: '#f8fafc',
-            padding: '25px',
-            borderRadius: '12px',
-            border: '1px solid #e2e8f0',
+            background: '#09101f',
+            padding: '28px',
+            borderRadius: '14px',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
             marginBottom: '25px',
             position: 'relative'
           }}>
@@ -294,16 +296,17 @@ const AiOutreach = () => {
               onClick={() => copyText(result.content, false)}
               style={{
                 position: 'absolute',
-                top: '15px',
-                right: '15px',
-                background: copiedBody ? '#10b981' : '#0284c7',
+                top: '16px',
+                right: '16px',
+                background: copiedBody ? '#10b981' : '#2563eb',
                 color: '#fff',
                 border: 'none',
-                padding: '8px 16px',
-                borderRadius: '6px',
-                fontSize: '0.85rem',
+                padding: '9px 18px',
+                borderRadius: '8px',
+                fontSize: '0.88rem',
                 fontWeight: 700,
-                cursor: 'pointer'
+                cursor: 'pointer',
+                boxShadow: '0 0 15px rgba(37, 99, 235, 0.4)'
               }}
             >
               {copiedBody ? '✓ Copied Entire Body!' : '📋 Copy Message'}
@@ -312,11 +315,11 @@ const AiOutreach = () => {
             <pre style={{
               fontFamily: 'inherit',
               fontSize: '1rem',
-              color: '#1e293b',
-              lineHeight: '1.7',
+              color: '#f8fafc',
+              lineHeight: '1.75',
               whiteSpace: 'pre-wrap',
               wordBreak: 'break-word',
-              margin: '30px 0 0 0'
+              margin: '35px 0 0 0'
             }}>
               {result.content}
             </pre>
@@ -324,11 +327,11 @@ const AiOutreach = () => {
 
           {/* Pro Tips */}
           {result.tips?.length > 0 && (
-            <div style={{ background: '#f0fdf4', borderLeft: '4px solid #10b981', padding: '18px', borderRadius: '8px' }}>
-              <strong style={{ color: '#15803d', fontSize: '0.9rem', display: 'block', marginBottom: '6px' }}>
+            <div style={{ background: 'rgba(16, 185, 129, 0.12)', borderLeft: '4px solid #10b981', padding: '20px', borderRadius: '10px' }}>
+              <strong style={{ color: '#34d399', fontSize: '0.92rem', display: 'block', marginBottom: '8px' }}>
                 💡 Recruiter Best-Practice Tips:
               </strong>
-              <ul style={{ margin: 0, paddingLeft: '20px', color: '#166534', fontSize: '0.88rem', lineHeight: '1.6' }}>
+              <ul style={{ margin: 0, paddingLeft: '20px', color: '#a7f3d0', fontSize: '0.9rem', lineHeight: '1.65' }}>
                 {result.tips.map((tip, i) => (
                   <li key={i}>{tip}</li>
                 ))}

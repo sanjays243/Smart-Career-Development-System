@@ -140,65 +140,69 @@ const CareerRoadmap = () => {
   };
 
   return (
-    <div style={{ padding: '40px 5%', maxWidth: '1200px', margin: '0 auto' }}>
+    <div style={{ padding: '40px 5%', maxWidth: '1240px', margin: '0 auto', color: '#f8fafc' }}>
       {/* Header Banner */}
       <div style={{
-        background: 'linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%)',
+        background: 'radial-gradient(circle at 80% 30%, rgba(99, 102, 241, 0.25) 0%, transparent 60%), linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
         color: '#fff',
-        padding: '45px 30px',
-        borderRadius: '20px',
+        padding: '50px 35px',
+        borderRadius: '24px',
         textAlign: 'center',
         marginBottom: '40px',
-        boxShadow: '0 10px 25px rgba(67, 56, 202, 0.25)'
+        border: '1px solid rgba(99, 102, 241, 0.35)',
+        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(99, 102, 241, 0.2)'
       }}>
-        <div style={{ display: 'inline-block', background: 'rgba(255,255,255,0.15)', padding: '5px 15px', borderRadius: '30px', fontSize: '0.85rem', marginBottom: '12px', fontWeight: 600 }}>
+        <div style={{
+          display: 'inline-block',
+          background: 'rgba(99, 102, 241, 0.18)',
+          color: '#818cf8',
+          padding: '6px 18px',
+          borderRadius: '30px',
+          fontSize: '0.85rem',
+          marginBottom: '15px',
+          fontWeight: 700,
+          border: '1px solid rgba(99, 102, 241, 0.4)'
+        }}>
           🗺️ AI Skill Gap Analyzer & Career Pathway
         </div>
-        <h1 style={{ fontSize: '2.5rem', marginBottom: '10px' }}>Interactive AI Career Roadmap</h1>
-        <p style={{ fontSize: '1.1rem', color: '#c7d2fe', maxWidth: '750px', margin: '0 auto' }}>
+        <h1 style={{ fontSize: '2.6rem', marginBottom: '12px', fontWeight: 800 }}>
+          Interactive AI Career Roadmap
+        </h1>
+        <p style={{ fontSize: '1.1rem', color: '#94a3b8', maxWidth: '750px', margin: '0 auto', lineHeight: '1.6' }}>
           Discover exactly what skills, projects, and milestones you need to transition from your current role to your dream engineering position.
         </p>
       </div>
 
       {/* Preset Pathways */}
-      <div style={{ marginBottom: '35px' }}>
-        <h3 style={{ fontSize: '1.25rem', color: '#1e293b', marginBottom: '15px' }}>
+      <div style={{ marginBottom: '40px' }}>
+        <h3 style={{ fontSize: '1.3rem', color: '#ffffff', marginBottom: '18px', fontWeight: 700 }}>
           Popular Transition Tracks:
         </h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '15px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '18px' }}>
           {presets.map((p, i) => (
             <div
               key={i}
               onClick={() => handleSelectPreset(p)}
+              className="dark-card"
               style={{
-                background: '#fff',
-                padding: '18px 20px',
-                borderRadius: '12px',
-                border: '1px solid #e2e8f0',
+                padding: '22px',
                 cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                boxShadow: '0 2px 10px rgba(0,0,0,0.03)'
+                borderRadius: '16px'
               }}
             >
-              <div style={{ fontSize: '1.5rem', marginBottom: '8px' }}>{p.icon}</div>
-              <h4 style={{ margin: '0 0 6px 0', fontSize: '1rem', color: '#1e293b' }}>{p.title}</h4>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b', lineHeight: '1.4' }}>{p.description}</p>
+              <div style={{ fontSize: '1.8rem', marginBottom: '10px' }}>{p.icon}</div>
+              <h4 style={{ margin: '0 0 8px 0', fontSize: '1.05rem', color: '#ffffff', fontWeight: 700 }}>{p.title}</h4>
+              <p style={{ margin: 0, fontSize: '0.85rem', color: '#94a3b8', lineHeight: '1.5' }}>{p.description}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Input Form */}
-      <div style={{
-        background: '#fff',
-        borderRadius: '16px',
-        padding: '30px',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
-        marginBottom: '40px'
-      }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', marginBottom: '20px' }}>
+      <div className="dark-card" style={{ marginBottom: '45px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', marginBottom: '22px' }}>
           <div>
-            <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '8px' }}>
+            <label style={{ display: 'block', fontWeight: 600, color: '#cbd5e1', marginBottom: '8px' }}>
               Current Role or Status
             </label>
             <input
@@ -206,12 +210,12 @@ const CareerRoadmap = () => {
               value={currentRole}
               onChange={(e) => setCurrentRole(e.target.value)}
               placeholder="e.g. Junior Frontend Developer, BCA Student"
-              style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.95rem' }}
+              style={{ width: '100%', padding: '13px 16px', fontSize: '0.95rem' }}
             />
           </div>
 
           <div>
-            <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '8px' }}>
+            <label style={{ display: 'block', fontWeight: 600, color: '#cbd5e1', marginBottom: '8px' }}>
               Target Dream Role
             </label>
             <input
@@ -219,7 +223,7 @@ const CareerRoadmap = () => {
               value={targetRole}
               onChange={(e) => setTargetRole(e.target.value)}
               placeholder="e.g. Senior Full Stack Engineer, AI Engineer"
-              style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.95rem' }}
+              style={{ width: '100%', padding: '13px 16px', fontSize: '0.95rem' }}
             />
           </div>
         </div>
@@ -229,7 +233,7 @@ const CareerRoadmap = () => {
           onClick={() => handleGenerate()}
           disabled={loading}
           className="btn"
-          style={{ width: '100%', padding: '14px', fontSize: '1.05rem', fontWeight: 600, background: 'linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)' }}
+          style={{ width: '100%', padding: '16px', fontSize: '1.05rem', fontWeight: 700 }}
         >
           {loading ? '⚡ Generating Step-by-Step AI Pathway...' : '🚀 Generate Personalized Career Roadmap'}
         </button>
@@ -237,12 +241,10 @@ const CareerRoadmap = () => {
 
       {/* Roadmap Output */}
       {roadmapData && (
-        <div style={{
-          background: '#fff',
-          borderRadius: '20px',
-          padding: '40px',
-          boxShadow: '0 6px 30px rgba(0,0,0,0.06)',
-          border: '1px solid #e2e8f0'
+        <div className="dark-card" style={{
+          border: '1px solid rgba(99, 102, 241, 0.35)',
+          boxShadow: '0 12px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(99, 102, 241, 0.15)',
+          padding: '40px'
         }}>
           {/* Overview Header */}
           <div style={{
@@ -251,68 +253,67 @@ const CareerRoadmap = () => {
             alignItems: 'center',
             flexWrap: 'wrap',
             gap: '20px',
-            borderBottom: '2px solid #f1f5f9',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
             paddingBottom: '25px',
             marginBottom: '35px'
           }}>
             <div>
-              <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#6366f1', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 TRANSITION PATHWAY
               </span>
-              <h2 style={{ fontSize: '1.8rem', color: '#1e293b', margin: '6px 0 8px' }}>
-                {currentRole} <span style={{ color: '#4f46e5' }}>→</span> {targetRole}
+              <h2 style={{ fontSize: '2rem', color: '#ffffff', margin: '6px 0 8px', fontWeight: 800 }}>
+                {currentRole} <span style={{ color: '#38bdf8' }}>→</span> {targetRole}
               </h2>
-              <p style={{ margin: 0, color: '#64748b', fontSize: '0.95rem', maxWidth: '700px', lineHeight: '1.6' }}>
+              <p style={{ margin: 0, color: '#94a3b8', fontSize: '1rem', maxWidth: '700px', lineHeight: '1.65' }}>
                 {roadmapData.summary}
               </p>
             </div>
 
             <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
-              <div style={{ background: '#e0e7ff', color: '#3730a3', padding: '8px 18px', borderRadius: '20px', fontWeight: 700, fontSize: '0.9rem' }}>
+              <div style={{ background: 'rgba(99, 102, 241, 0.2)', color: '#818cf8', border: '1px solid rgba(99, 102, 241, 0.4)', padding: '8px 20px', borderRadius: '25px', fontWeight: 700, fontSize: '0.9rem' }}>
                 ⏱️ Est. Time: {roadmapData.estimatedTimeMonths} Months
               </div>
-              <div style={{ background: '#fef3c7', color: '#92400e', padding: '8px 18px', borderRadius: '20px', fontWeight: 700, fontSize: '0.9rem' }}>
+              <div style={{ background: 'rgba(245, 158, 11, 0.2)', color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.4)', padding: '8px 20px', borderRadius: '25px', fontWeight: 700, fontSize: '0.9rem' }}>
                 🎯 Difficulty: {roadmapData.difficulty}
               </div>
             </div>
           </div>
 
           {/* Phased Pathway Timeline */}
-          <h3 style={{ fontSize: '1.4rem', color: '#1e293b', marginBottom: '25px' }}>
+          <h3 style={{ fontSize: '1.5rem', color: '#ffffff', marginBottom: '25px', fontWeight: 700 }}>
             Milestone Progression Phases
           </h3>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '30px', position: 'relative', marginBottom: '40px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '25px', marginBottom: '40px' }}>
             {(roadmapData.phases || []).map((phase, pIdx) => (
               <div
                 key={pIdx}
                 style={{
-                  background: '#f8fafc',
+                  background: '#09101f',
                   borderLeft: '5px solid #4f46e5',
                   borderRadius: '14px',
                   padding: '28px',
-                  border: '1px solid #e2e8f0',
-                  borderLeftWidth: '5px',
-                  boxShadow: '0 4px 15px rgba(0,0,0,0.03)'
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  borderLeftWidth: '5px'
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
-                  <h4 style={{ margin: 0, fontSize: '1.25rem', color: '#1e293b' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
+                  <h4 style={{ margin: 0, fontSize: '1.3rem', color: '#ffffff', fontWeight: 700 }}>
                     {phase.phase}
                   </h4>
-                  <span style={{ background: '#e0e7ff', color: '#4338ca', padding: '4px 12px', borderRadius: '15px', fontSize: '0.8rem', fontWeight: 700 }}>
+                  <span style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', padding: '5px 14px', borderRadius: '15px', fontSize: '0.82rem', fontWeight: 700, border: '1px solid rgba(56, 189, 248, 0.3)' }}>
                     📅 {phase.duration}
                   </span>
                 </div>
 
                 {/* Skills to Master */}
-                <div style={{ marginBottom: '16px' }}>
-                  <strong style={{ fontSize: '0.88rem', color: '#475569', display: 'block', marginBottom: '8px' }}>
+                <div style={{ marginBottom: '18px' }}>
+                  <strong style={{ fontSize: '0.88rem', color: '#94a3b8', display: 'block', marginBottom: '8px' }}>
                     Core Skills to Master:
                   </strong>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                     {phase.skillsToMaster.map((sk, sIdx) => (
-                      <span key={sIdx} style={{ background: '#ede9fe', color: '#5b21b6', padding: '4px 12px', borderRadius: '20px', fontSize: '0.82rem', fontWeight: 600 }}>
+                      <span key={sIdx} style={{ background: 'rgba(99, 102, 241, 0.2)', color: '#a5b4fc', border: '1px solid rgba(99, 102, 241, 0.35)', padding: '5px 14px', borderRadius: '20px', fontSize: '0.82rem', fontWeight: 600 }}>
                         {sk}
                       </span>
                     ))}
@@ -320,11 +321,11 @@ const CareerRoadmap = () => {
                 </div>
 
                 {/* Action Items Checklist */}
-                <div style={{ marginBottom: '16px' }}>
-                  <strong style={{ fontSize: '0.88rem', color: '#475569', display: 'block', marginBottom: '8px' }}>
+                <div style={{ marginBottom: '18px' }}>
+                  <strong style={{ fontSize: '0.88rem', color: '#94a3b8', display: 'block', marginBottom: '8px' }}>
                     Action Items & Deliverables (Click to check off):
                   </strong>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                     {phase.actionItems.map((item, aIdx) => {
                       const checkId = `p${pIdx}-a${aIdx}`;
                       const isDone = !!completedItems[checkId];
@@ -335,14 +336,15 @@ const CareerRoadmap = () => {
                           style={{
                             display: 'flex',
                             alignItems: 'center',
-                            gap: '10px',
+                            gap: '12px',
                             cursor: 'pointer',
-                            fontSize: '0.92rem',
-                            color: isDone ? '#94a3b8' : '#334155',
-                            textDecoration: isDone ? 'line-through' : 'none'
+                            fontSize: '0.95rem',
+                            color: isDone ? '#64748b' : '#e2e8f0',
+                            textDecoration: isDone ? 'line-through' : 'none',
+                            transition: 'color 0.2s ease'
                           }}
                         >
-                          <span style={{ fontSize: '1.1rem' }}>{isDone ? '✅' : '⬜'}</span>
+                          <span style={{ fontSize: '1.2rem' }}>{isDone ? '✅' : '⬜'}</span>
                           <span>{item}</span>
                         </div>
                       );
@@ -352,11 +354,11 @@ const CareerRoadmap = () => {
 
                 {/* Recommended Project */}
                 {phase.recommendedProject && (
-                  <div style={{ background: '#fff', padding: '14px 18px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#059669', textTransform: 'uppercase' }}>
+                  <div style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '16px 20px', borderRadius: '10px', border: '1px solid rgba(16, 185, 129, 0.25)' }}>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#34d399', textTransform: 'uppercase' }}>
                       🏆 Recommended Capstone Project:
                     </span>
-                    <p style={{ margin: '4px 0 0 0', fontSize: '0.92rem', color: '#1e293b', fontWeight: 600 }}>
+                    <p style={{ margin: '5px 0 0 0', fontSize: '0.95rem', color: '#f8fafc', fontWeight: 600 }}>
                       {phase.recommendedProject}
                     </p>
                   </div>
@@ -367,22 +369,22 @@ const CareerRoadmap = () => {
 
           {/* Certifications & Free Resources */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '25px' }}>
-            <div style={{ background: '#f8fafc', padding: '25px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-              <h4 style={{ margin: '0 0 12px 0', color: '#1e293b', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ background: '#09101f', padding: '28px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <h4 style={{ margin: '0 0 14px 0', color: '#ffffff', fontSize: '1.15rem', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700 }}>
                 <span>📜</span> Target Industry Certifications
               </h4>
-              <ul style={{ margin: 0, paddingLeft: '20px', color: '#475569', fontSize: '0.9rem', lineHeight: '1.7' }}>
+              <ul style={{ margin: 0, paddingLeft: '20px', color: '#94a3b8', fontSize: '0.92rem', lineHeight: '1.75' }}>
                 {(roadmapData.certifications || []).map((c, i) => (
                   <li key={i}>{c}</li>
                 ))}
               </ul>
             </div>
 
-            <div style={{ background: '#f8fafc', padding: '25px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-              <h4 style={{ margin: '0 0 12px 0', color: '#1e293b', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ background: '#09101f', padding: '28px', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <h4 style={{ margin: '0 0 14px 0', color: '#ffffff', fontSize: '1.15rem', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700 }}>
                 <span>📚</span> Curated Free Study Materials
               </h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {(roadmapData.freeResources || []).map((r, i) => (
                   <a
                     key={i}
@@ -390,17 +392,18 @@ const CareerRoadmap = () => {
                     target="_blank"
                     rel="noreferrer"
                     style={{
-                      background: '#fff',
-                      padding: '10px 14px',
-                      borderRadius: '6px',
-                      border: '1px solid #e2e8f0',
+                      background: 'rgba(255, 255, 255, 0.05)',
+                      padding: '12px 16px',
+                      borderRadius: '8px',
+                      border: '1px solid rgba(255, 255, 255, 0.1)',
                       textDecoration: 'none',
-                      color: '#4f46e5',
+                      color: '#38bdf8',
                       fontWeight: 600,
-                      fontSize: '0.88rem',
+                      fontSize: '0.9rem',
                       display: 'flex',
                       justifyContent: 'space-between',
-                      alignItems: 'center'
+                      alignItems: 'center',
+                      transition: 'all 0.2s ease'
                     }}
                   >
                     <span>{r.title} ({r.type})</span>

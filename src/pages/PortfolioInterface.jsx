@@ -234,34 +234,36 @@ const PortfolioInterface = () => {
   };
 
   return (
-    <div style={{ padding: '40px 5%', maxWidth: '1200px', margin: '0 auto' }}>
+    <div style={{ padding: '40px 5%', maxWidth: '1200px', margin: '0 auto', color: '#f8fafc' }}>
       {/* Banner */}
       <div style={{
-        background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
+        background: 'radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.25) 0%, transparent 60%), linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
         color: '#fff',
-        padding: '40px 30px',
-        borderRadius: '20px',
+        padding: '45px 35px',
+        borderRadius: '24px',
         textAlign: 'center',
         marginBottom: '40px',
-        boxShadow: '0 10px 25px rgba(15, 23, 42, 0.25)'
+        border: '1px solid rgba(99, 102, 241, 0.35)',
+        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(99, 102, 241, 0.2)'
       }}>
-        <div style={{ display: 'inline-block', background: 'rgba(255,255,255,0.15)', padding: '5px 15px', borderRadius: '30px', fontSize: '0.85rem', marginBottom: '12px', fontWeight: 600 }}>
+        <div style={{ display: 'inline-block', background: 'rgba(99, 102, 241, 0.2)', color: '#a5b4fc', border: '1px solid rgba(99, 102, 241, 0.4)', padding: '6px 18px', borderRadius: '30px', fontSize: '0.85rem', marginBottom: '14px', fontWeight: 700 }}>
           ⚡ 1-Click GitHub Sync & Live Recruiter Inbox
         </div>
-        <h1 style={{ fontSize: '2.5rem', marginBottom: '10px' }}>Dynamic Developer Portfolio Builder</h1>
-        <p style={{ fontSize: '1.1rem', color: '#94a3b8', maxWidth: '750px', margin: '0 auto' }}>
+        <h1 style={{ fontSize: '2.6rem', marginBottom: '12px', fontWeight: 800 }}>Dynamic Developer Portfolio Builder</h1>
+        <p style={{ fontSize: '1.1rem', color: '#94a3b8', maxWidth: '750px', margin: '0 auto', lineHeight: '1.6' }}>
           Instantly generate, host, and publish a modern web portfolio with public sharing links and automatic GitHub repository imports.
         </p>
       </div>
 
       {/* GitHub 1-Click Sync Card */}
       <div style={{
-        background: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)',
+        background: 'linear-gradient(135deg, #131f37 0%, #0f172a 100%)',
         color: '#fff',
-        padding: '25px 30px',
-        borderRadius: '16px',
+        padding: '28px 32px',
+        borderRadius: '18px',
         marginBottom: '40px',
-        boxShadow: '0 4px 20px rgba(49, 46, 129, 0.25)',
+        border: '1px solid rgba(56, 189, 248, 0.25)',
+        boxShadow: '0 8px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(56, 189, 248, 0.1)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -269,11 +271,11 @@ const PortfolioInterface = () => {
         gap: '20px'
       }}>
         <div>
-          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#a5b4fc', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
             ⚡ Instant Profile Auto-Fill
           </span>
-          <h3 style={{ margin: '5px 0 8px 0', fontSize: '1.4rem' }}>Sync with Your Public GitHub Profile</h3>
-          <p style={{ margin: 0, color: '#c7d2fe', fontSize: '0.9rem', maxWidth: '600px' }}>
+          <h3 style={{ margin: '6px 0 8px 0', fontSize: '1.45rem', fontWeight: 700, color: '#ffffff' }}>Sync with Your Public GitHub Profile</h3>
+          <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.92rem', maxWidth: '600px', lineHeight: '1.5' }}>
             Enter your GitHub username to automatically import your bio, avatar, top repositories, star counts, and tech stack in 1 click!
           </p>
         </div>
@@ -286,24 +288,27 @@ const PortfolioInterface = () => {
             style={{
               padding: '12px 18px',
               borderRadius: '8px',
-              border: 'none',
+              border: '1px solid rgba(255, 255, 255, 0.15)',
+              background: '#09101f',
+              color: '#ffffff',
               fontSize: '0.95rem',
               outline: 'none',
-              width: '200px'
+              width: '210px'
             }}
           />
           <button
             type="submit"
             disabled={syncingGithub}
             style={{
-              background: '#4f46e5',
+              background: 'linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)',
               color: '#fff',
               border: 'none',
-              padding: '12px 22px',
+              padding: '12px 24px',
               borderRadius: '8px',
               fontWeight: 700,
               fontSize: '0.95rem',
-              cursor: 'pointer'
+              cursor: 'pointer',
+              boxShadow: '0 0 15px rgba(79, 70, 229, 0.4)'
             }}
           >
             {syncingGithub ? 'Syncing...' : '⚡ Import GitHub'}
@@ -312,7 +317,7 @@ const PortfolioInterface = () => {
       </div>
 
       {/* Template Selection Grid */}
-      <h2 style={{ fontSize: '1.8rem', color: '#1e293b', marginBottom: '20px', fontWeight: 700 }}>
+      <h2 style={{ fontSize: '1.8rem', color: '#ffffff', marginBottom: '20px', fontWeight: 700 }}>
         1. Select Portfolio Style Theme
       </h2>
 
@@ -324,10 +329,11 @@ const PortfolioInterface = () => {
               key={tmpl.id}
               onClick={() => handleSelectTemplate(tmpl)}
               style={{
-                background: '#fff',
+                background: '#131f37',
                 borderRadius: '16px',
                 overflow: 'hidden',
-                boxShadow: isSelected ? `0 0 0 4px ${tmpl.accentColor}, 0 10px 25px rgba(0,0,0,0.12)` : '0 4px 15px rgba(0,0,0,0.05)',
+                border: isSelected ? `2px solid ${tmpl.accentColor}` : '1px solid rgba(255, 255, 255, 0.08)',
+                boxShadow: isSelected ? `0 0 25px ${tmpl.accentColor}44, 0 10px 25px rgba(0,0,0,0.3)` : '0 4px 15px rgba(0,0,0,0.2)',
                 cursor: 'pointer',
                 transition: 'all 0.3s ease',
                 display: 'flex',
@@ -335,7 +341,7 @@ const PortfolioInterface = () => {
                 justifyContent: 'space-between'
               }}
             >
-              <div style={{ height: '180px', overflow: 'hidden', background: '#f1f5f9', position: 'relative' }}>
+              <div style={{ height: '180px', overflow: 'hidden', background: '#09101f', position: 'relative' }}>
                 <img src={tmpl.img} alt={tmpl.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 {isSelected && (
                   <span style={{
@@ -348,9 +354,9 @@ const PortfolioInterface = () => {
                     borderRadius: '20px',
                     fontSize: '0.85rem',
                     fontWeight: 700,
-                    boxShadow: '0 4px 10px rgba(0,0,0,0.2)'
+                    boxShadow: '0 4px 10px rgba(0,0,0,0.4)'
                   }}>
-                    Active Theme
+                    ✓ Active Theme
                   </span>
                 )}
               </div>
@@ -358,16 +364,16 @@ const PortfolioInterface = () => {
                 <span style={{ color: tmpl.accentColor, fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
                   Theme Style
                 </span>
-                <h3 style={{ fontSize: '1.25rem', color: '#1e293b', margin: '4px 0 8px' }}>{tmpl.name}</h3>
-                <p style={{ color: '#64748b', fontSize: '0.88rem', lineHeight: '1.5', marginBottom: '16px' }}>{tmpl.desc}</p>
+                <h3 style={{ fontSize: '1.25rem', color: '#ffffff', margin: '4px 0 8px', fontWeight: 700 }}>{tmpl.name}</h3>
+                <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: '1.5', marginBottom: '16px' }}>{tmpl.desc}</p>
                 <button
                   type="button"
                   onClick={() => handleSelectTemplate(tmpl)}
                   style={{
                     width: '100%',
-                    background: isSelected ? tmpl.accentColor : '#334155',
+                    background: isSelected ? tmpl.accentColor : 'rgba(255, 255, 255, 0.08)',
                     color: '#fff',
-                    border: 'none',
+                    border: '1px solid rgba(255, 255, 255, 0.12)',
                     padding: '10px',
                     borderRadius: '8px',
                     fontWeight: 600,
@@ -383,59 +389,59 @@ const PortfolioInterface = () => {
       </div>
 
       {/* Customizer Form */}
-      <h2 style={{ fontSize: '1.8rem', color: '#1e293b', marginBottom: '20px', fontWeight: 700 }}>
+      <h2 style={{ fontSize: '1.8rem', color: '#ffffff', marginBottom: '20px', fontWeight: 700 }}>
         2. Customize Your Details
       </h2>
 
-      <div style={{ background: '#fff', padding: '35px', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.06)', marginBottom: '50px' }}>
+      <div className="dark-card" style={{ marginBottom: '50px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '20px' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Full Name</label>
-            <input type="text" name="name" value={profile.name} onChange={handleChange} style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Full Name</label>
+            <input type="text" name="name" value={profile.name} onChange={handleChange} />
           </div>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Headline / Title</label>
-            <input type="text" name="title" value={profile.title} onChange={handleChange} style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Headline / Title</label>
+            <input type="text" name="title" value={profile.title} onChange={handleChange} />
           </div>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Email</label>
-            <input type="email" name="email" value={profile.email} onChange={handleChange} style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Email</label>
+            <input type="email" name="email" value={profile.email} onChange={handleChange} />
           </div>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '20px' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>GitHub Profile URL</label>
-            <input type="text" name="github" value={profile.github} onChange={handleChange} style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>GitHub Profile URL</label>
+            <input type="text" name="github" value={profile.github} onChange={handleChange} />
           </div>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>LinkedIn Profile URL</label>
-            <input type="text" name="linkedin" value={profile.linkedin} onChange={handleChange} style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>LinkedIn Profile URL</label>
+            <input type="text" name="linkedin" value={profile.linkedin} onChange={handleChange} />
           </div>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Avatar Image URL (Optional)</label>
-            <input type="text" name="avatar" value={profile.avatar} onChange={handleChange} placeholder="https://..." style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Avatar Image URL (Optional)</label>
+            <input type="text" name="avatar" value={profile.avatar} onChange={handleChange} placeholder="https://..." />
           </div>
         </div>
 
         <div style={{ marginBottom: '20px' }}>
-          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Bio / Elevator Pitch</label>
-          <textarea name="bio" rows="3" value={profile.bio} onChange={handleChange} style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1', resize: 'vertical' }}></textarea>
+          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Bio / Elevator Pitch</label>
+          <textarea name="bio" rows="3" value={profile.bio} onChange={handleChange} style={{ resize: 'vertical' }}></textarea>
         </div>
 
         <div style={{ marginBottom: '25px' }}>
-          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>Technical Skills (Comma separated)</label>
-          <input type="text" name="skills" value={profile.skills} onChange={handleChange} style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Technical Skills (Comma separated)</label>
+          <input type="text" name="skills" value={profile.skills} onChange={handleChange} />
         </div>
 
         {/* Dynamic Project Cards */}
         <div style={{ marginBottom: '25px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-            <h4 style={{ margin: 0, color: '#1e293b' }}>Showcase Projects ({profile.projects?.length || 0})</h4>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+            <h4 style={{ margin: 0, color: '#ffffff', fontSize: '1.1rem', fontWeight: 700 }}>Showcase Projects ({profile.projects?.length || 0})</h4>
             <button
               type="button"
               onClick={handleAddProject}
-              style={{ background: '#f1f5f9', color: '#334155', border: '1px solid #cbd5e1', padding: '6px 14px', borderRadius: '6px', fontSize: '0.85rem', cursor: 'pointer', fontWeight: 600 }}
+              style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.35)', padding: '6px 16px', borderRadius: '8px', fontSize: '0.85rem', cursor: 'pointer', fontWeight: 600 }}
             >
               + Add Another Project
             </button>
@@ -443,20 +449,20 @@ const PortfolioInterface = () => {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
             {(profile.projects || []).map((proj, idx) => (
-              <div key={idx} style={{ background: '#f8fafc', padding: '18px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+              <div key={idx} style={{ background: '#09101f', padding: '20px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                 <input
                   type="text"
                   value={proj.title}
                   onChange={(e) => handleProjectChange(idx, 'title', e.target.value)}
                   placeholder="Project Title"
-                  style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1', fontWeight: 600, marginBottom: '8px' }}
+                  style={{ width: '100%', padding: '10px', borderRadius: '6px', fontWeight: 600, marginBottom: '8px' }}
                 />
                 <textarea
                   rows="2"
                   value={proj.description}
                   onChange={(e) => handleProjectChange(idx, 'description', e.target.value)}
                   placeholder="Project description / outcome"
-                  style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.85rem', marginBottom: '8px', resize: 'vertical' }}
+                  style={{ width: '100%', padding: '10px', borderRadius: '6px', fontSize: '0.88rem', marginBottom: '8px', resize: 'vertical' }}
                 ></textarea>
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <input
@@ -464,14 +470,14 @@ const PortfolioInterface = () => {
                     value={proj.tech}
                     onChange={(e) => handleProjectChange(idx, 'tech', e.target.value)}
                     placeholder="Tech Stack (e.g. React, Node.js)"
-                    style={{ flex: 1, padding: '6px 8px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.8rem' }}
+                    style={{ flex: 1, padding: '8px', borderRadius: '6px', fontSize: '0.82rem' }}
                   />
                   <input
                     type="text"
                     value={proj.link || ''}
                     onChange={(e) => handleProjectChange(idx, 'link', e.target.value)}
                     placeholder="Project URL"
-                    style={{ flex: 1, padding: '6px 8px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.8rem' }}
+                    style={{ flex: 1, padding: '8px', borderRadius: '6px', fontSize: '0.82rem' }}
                   />
                 </div>
               </div>
@@ -487,7 +493,7 @@ const PortfolioInterface = () => {
               previewRef.current?.scrollIntoView({ behavior: 'smooth' });
             }}
             className="btn"
-            style={{ background: selectedTemplate.accentColor }}
+            style={{ background: selectedTemplate.accentColor, boxShadow: `0 0 20px ${selectedTemplate.accentColor}55` }}
           >
             🚀 View Live Preview
           </button>
@@ -495,7 +501,7 @@ const PortfolioInterface = () => {
             onClick={handleSavePortfolio}
             disabled={saving}
             className="btn"
-            style={{ background: '#3b82f6' }}
+            style={{ background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)', boxShadow: '0 0 20px rgba(37, 99, 235, 0.4)' }}
           >
             {saving ? 'Publishing...' : '💾 Publish to Cloud & Generate Link'}
           </button>
@@ -505,10 +511,10 @@ const PortfolioInterface = () => {
         {publishedUrl && (
           <div style={{
             marginTop: '25px',
-            background: '#ecfdf5',
-            border: '1px solid #6ee7b7',
-            padding: '16px 20px',
-            borderRadius: '10px',
+            background: 'rgba(16, 185, 129, 0.15)',
+            border: '1px solid rgba(16, 185, 129, 0.4)',
+            padding: '18px 22px',
+            borderRadius: '12px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -516,8 +522,8 @@ const PortfolioInterface = () => {
             gap: '15px'
           }}>
             <div>
-              <strong style={{ color: '#065f46', fontSize: '0.9rem' }}>🎉 Your portfolio is LIVE and public:</strong>
-              <div style={{ fontSize: '1rem', color: '#047857', fontWeight: 600, wordBreak: 'break-all', marginTop: '4px' }}>
+              <strong style={{ color: '#34d399', fontSize: '0.9rem' }}>🎉 Your portfolio is LIVE and public:</strong>
+              <div style={{ fontSize: '1.05rem', color: '#ffffff', fontWeight: 600, wordBreak: 'break-all', marginTop: '4px' }}>
                 {publishedUrl}
               </div>
             </div>
@@ -528,10 +534,11 @@ const PortfolioInterface = () => {
                 background: copiedLink ? '#059669' : '#10b981',
                 color: '#fff',
                 border: 'none',
-                padding: '8px 18px',
-                borderRadius: '6px',
-                fontWeight: 600,
-                cursor: 'pointer'
+                padding: '10px 20px',
+                borderRadius: '8px',
+                fontWeight: 700,
+                cursor: 'pointer',
+                boxShadow: '0 0 15px rgba(16, 185, 129, 0.4)'
               }}
             >
               {copiedLink ? '✓ Copied!' : '📋 Copy Link'}
@@ -542,7 +549,7 @@ const PortfolioInterface = () => {
 
       {/* Generated Live Portfolio Preview Section */}
       <div ref={previewRef} style={{ scrollMarginTop: '100px' }}>
-        <h2 style={{ fontSize: '1.8rem', color: '#1e293b', marginBottom: '20px', fontWeight: 700 }}>
+        <h2 style={{ fontSize: '1.8rem', color: '#ffffff', marginBottom: '20px', fontWeight: 700 }}>
           3. Live Portfolio Rendering
         </h2>
 
