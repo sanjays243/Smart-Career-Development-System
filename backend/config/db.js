@@ -13,7 +13,9 @@ export const memoryStore = {
   ats_scans: [],
   interview_sessions: [],
   portfolios: [],
-  self_intros: []
+  portfolio_messages: [],
+  self_intros: [],
+  job_applications: []
 };
 
 export async function initDB() {
@@ -133,13 +135,42 @@ async function createTables() {
     );
   `;
 
+  const portfolioMessagesTable = `
+    CREATE TABLE IF NOT EXISTS portfolio_messages (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      portfolio_username VARCHAR(100) NOT NULL,
+      recruiter_name VARCHAR(150),
+      recruiter_email VARCHAR(150) NOT NULL,
+      message TEXT NOT NULL,
+      is_read BOOLEAN DEFAULT FALSE,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+  `;
+
+  const jobApplicationsTable = `
+    CREATE TABLE IF NOT EXISTS job_applications (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      user_id INT NOT NULL,
+      company VARCHAR(150) NOT NULL,
+      role VARCHAR(150) NOT NULL,
+      status VARCHAR(50) DEFAULT 'Applied',
+      salary VARCHAR(80),
+      job_url VARCHAR(500),
+      notes TEXT,
+      applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    );
+  `;
+
   await pool.query(usersTable);
   await pool.query(resumesTable);
   await pool.query(atsTable);
   await pool.query(interviewTable);
   await pool.query(portfoliosTable);
   await pool.query(selfIntrosTable);
-  console.log('✅ Database schema verified & tables ready');
+  await pool.query(portfolioMessagesTable);
+  await pool.query(jobApplicationsTable);
+  console.log('✅ Database schema verified & tables ready (8 tables)');
 }
 
 export function getDB() {

@@ -102,6 +102,29 @@ const MockInterview = () => {
   const [isCompleted, setIsCompleted] = useState(false);
   const [evaluating, setEvaluating] = useState(false);
   const [evaluationResult, setEvaluationResult] = useState(null);
+  const [interviewHistory, setInterviewHistory] = useState([]);
+
+  const loadInterviewHistory = async () => {
+    try {
+      const token = localStorage.getItem('token');
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      const res = await fetch('/api/interview/history', { headers });
+      const data = await res.json();
+      if (res.ok && data.success && Array.isArray(data.history)) {
+        setInterviewHistory(data.history);
+        localStorage.setItem('sc_interview_history', JSON.stringify(data.history.slice(0, 10)));
+        return;
+      }
+      throw new Error('Fallback to local cache');
+    } catch {
+      const cached = JSON.parse(localStorage.getItem('sc_interview_history') || '[]');
+      setInterviewHistory(cached);
+    }
+  };
+
+  useEffect(() => {
+    loadInterviewHistory();
+  }, []);
 
   // Advanced Voice AI State
   const [isListening, setIsListening] = useState(false);
@@ -518,6 +541,16 @@ const MockInterview = () => {
       const data = await res.json();
       if (data.success) {
         setEvaluationResult(data);
+        const entry = {
+          id: Date.now(),
+          domain,
+          total_questions: finalAnswers.length,
+          score: data.overallScore,
+          completed_at: new Date().toISOString()
+        };
+        const existing = JSON.parse(localStorage.getItem('sc_interview_history') || '[]');
+        localStorage.setItem('sc_interview_history', JSON.stringify([entry, ...existing].slice(0, 10)));
+        loadInterviewHistory();
         return;
       }
       throw new Error(data.message || 'Evaluation API failed');
@@ -532,14 +565,25 @@ const MockInterview = () => {
         matchedKeywords: ['architecture', 'performance', 'scalability', 'data integrity', 'resilience']
       }));
       const overall = Math.round(results.reduce((acc, r) => acc + r.score, 0) / results.length);
-      setEvaluationResult({
+      const fallbackData = {
         success: true,
         overallScore: overall,
         summary: overall >= 75
           ? 'Exceptional technical depth and articulate delivery. Ready for Senior Tier engineering rounds.'
           : 'Solid core foundation. Focus on expanding edge-case trade-offs and latency impact.',
         results
-      });
+      };
+      setEvaluationResult(fallbackData);
+      const entry = {
+        id: Date.now(),
+        domain,
+        total_questions: finalAnswers.length,
+        score: overall,
+        completed_at: new Date().toISOString()
+      };
+      const existing = JSON.parse(localStorage.getItem('sc_interview_history') || '[]');
+      localStorage.setItem('sc_interview_history', JSON.stringify([entry, ...existing].slice(0, 10)));
+      loadInterviewHistory();
     } finally {
       setEvaluating(false);
     }
@@ -645,6 +689,35 @@ const MockInterview = () => {
           >
             🚀 Launch Interview Simulation
           </button>
+
+          {interviewHistory.length > 0 && (
+            <div style={{ marginTop: '35px', textAlign: 'left', borderTop: '1px solid rgba(55, 213, 255, 0.15)', paddingTop: '24px' }}>
+              <h4 style={{ margin: '0 0 14px 0', color: '#34d399', fontSize: '1.05rem', fontWeight: 700 }}>
+                📊 Recent Practice Sessions ({interviewHistory.length})
+              </h4>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
+                {interviewHistory.slice(0, 4).map((s, idx) => (
+                  <div key={s.id || idx} style={{
+                    background: '#0B172B',
+                    padding: '14px 16px',
+                    borderRadius: '12px',
+                    border: '1px solid rgba(16, 185, 129, 0.25)',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center'
+                  }}>
+                    <div>
+                      <div style={{ fontWeight: 700, color: '#ffffff', textTransform: 'uppercase', fontSize: '0.88rem' }}>{s.domain}</div>
+                      <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>{s.total_questions || 3} question(s)</div>
+                    </div>
+                    <span style={{ fontWeight: 800, fontSize: '1.2rem', color: (s.score || s.overallScore) >= 75 ? '#34d399' : '#fbbf24' }}>
+                      {s.score || s.overallScore}%
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 

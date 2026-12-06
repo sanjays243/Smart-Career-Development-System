@@ -121,20 +121,18 @@ export const enhanceBullet = async (req, res) => {
 
 export const getScanHistory = async (req, res) => {
   try {
-    const userId = req.user?.id;
-    if (!userId) {
-      return res.status(401).json({ success: false, message: 'Authentication required for history.' });
-    }
-
+    const userId = req.user?.id || null;
     const { pool, isConnected } = getDB();
     if (isConnected && pool) {
-      const [rows] = await pool.query(
-        'SELECT * FROM ats_scans WHERE user_id = ? ORDER BY created_at DESC LIMIT 10',
-        [userId]
-      );
+      const [rows] = userId
+        ? await pool.query('SELECT * FROM ats_scans WHERE user_id = ? ORDER BY created_at DESC LIMIT 12', [userId])
+        : await pool.query('SELECT * FROM ats_scans WHERE user_id IS NULL ORDER BY created_at DESC LIMIT 12');
       return res.json({ success: true, history: rows });
     } else {
-      const list = memoryStore.ats_scans.filter(s => s.user_id === userId);
+      const list = memoryStore.ats_scans
+        .filter(s => (userId ? s.user_id === userId : !s.user_id))
+        .slice(-12)
+        .reverse();
       return res.json({ success: true, history: list });
     }
   } catch (err) {

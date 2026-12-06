@@ -13,6 +13,9 @@ import portfolioRoutes from './backend/routes/portfolioRoutes.js';
 import selfIntroRoutes from './backend/routes/selfIntroRoutes.js';
 import roadmapRoutes from './backend/routes/roadmapRoutes.js';
 import outreachRoutes from './backend/routes/outreachRoutes.js';
+import dashboardRoutes from './backend/routes/dashboardRoutes.js';
+import copilotRoutes from './backend/routes/copilotRoutes.js';
+import { getAiEngineStatus } from './backend/services/aiService.js';
 
 // Load environment variables
 dotenv.config();
@@ -51,6 +54,8 @@ app.use('/api/portfolio', portfolioRoutes);
 app.use('/api/self-intro', selfIntroRoutes);
 app.use('/api/roadmap', roadmapRoutes);
 app.use('/api/outreach', outreachRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/copilot', copilotRoutes);
 
 // Legacy backward-compatibility routes for existing frontend auth
 import { login, register } from './backend/controllers/authController.js';
@@ -64,17 +69,25 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date(),
     service: 'Smart Career Backend API (Advanced AI Edition)',
     database: 'Ready (MySQL / In-Memory resilient mode)',
+    aiEngine: getAiEngineStatus(),
     endpoints: [
       '/api/ats/analyze',
       '/api/ats/enhance-bullet',
+      '/api/ats/history',
       '/api/interview/questions',
       '/api/interview/evaluate',
       '/api/interview/evaluate-step',
+      '/api/interview/history',
       '/api/portfolio/save',
       '/api/portfolio/sync-github/:username',
+      '/api/portfolio/messages',
       '/api/roadmap/generate',
       '/api/roadmap/presets',
-      '/api/outreach/generate'
+      '/api/outreach/generate',
+      '/api/dashboard/summary',
+      '/api/dashboard/jobs',
+      '/api/copilot/chat',
+      '/api/copilot/status'
     ]
   });
 });

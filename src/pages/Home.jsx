@@ -344,6 +344,22 @@ const Home = () => {
             </Link>
           </div>
 
+          {/* Career Analytics & Job Tracker Card */}
+          <div className="dark-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: '4px solid #37D5FF' }}>
+            <div>
+              <span style={{ background: 'rgba(55, 213, 255, 0.18)', color: '#37D5FF', border: '1px solid rgba(55, 213, 255, 0.35)', padding: '5px 14px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 700 }}>
+                📊 Career Command Center
+              </span>
+              <h3 style={{ fontSize: '1.5rem', margin: '18px 0 10px', color: '#ffffff' }}>Analytics & Job Tracker</h3>
+              <p style={{ color: '#cbd5e1', lineHeight: '1.65', marginBottom: '22px' }}>
+                Track job applications from Wishlist to Offer, monitor ATS and voice interview score trends, and view your Career Readiness score.
+              </p>
+            </div>
+            <Link to="/dashboard" className="btn" style={{ textAlign: 'center', background: 'linear-gradient(135deg, #168BFF 0%, #37D5FF 100%)', boxShadow: '0 4px 18px rgba(22, 139, 255, 0.45)' }}>
+              Open Dashboard →
+            </Link>
+          </div>
+
         </div>
       </section>
     </div>

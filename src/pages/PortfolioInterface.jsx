@@ -52,6 +52,10 @@ const PortfolioInterface = () => {
   const [sendingMsg, setSendingMsg] = useState(false);
   const [msgSent, setMsgSent] = useState(false);
 
+  // Live Recruiter Inbox state
+  const [inboxMessages, setInboxMessages] = useState([]);
+  const [loadingInbox, setLoadingInbox] = useState(false);
+
   // Portfolio user data state
   const [profile, setProfile] = useState({
     name: 'Sanjay S',
@@ -81,6 +85,43 @@ const PortfolioInterface = () => {
   });
 
   const previewRef = useRef(null);
+
+  const loadInbox = async () => {
+    setLoadingInbox(true);
+    try {
+      const token = localStorage.getItem('token');
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      const res = await fetch('/api/portfolio/messages', { headers });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setInboxMessages(data.messages || []);
+      }
+    } catch {} finally {
+      setLoadingInbox(false);
+    }
+  };
+
+  useEffect(() => {
+    loadInbox();
+  }, []);
+
+  const handleMarkRead = async (id) => {
+    setInboxMessages(prev => prev.map(m => (m.id === id ? { ...m, is_read: true } : m)));
+    try {
+      const token = localStorage.getItem('token');
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      await fetch(`/api/portfolio/messages/${id}/read`, { method: 'PATCH', headers });
+    } catch {}
+  };
+
+  const handleDeleteInboxMsg = async (id) => {
+    setInboxMessages(prev => prev.filter(m => m.id !== id));
+    try {
+      const token = localStorage.getItem('token');
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      await fetch(`/api/portfolio/messages/${id}`, { method: 'DELETE', headers });
+    } catch {}
+  };
 
   useEffect(() => {
     if (username) {
@@ -216,6 +257,7 @@ const PortfolioInterface = () => {
         setRecruiterName('');
         setRecruiterEmail('');
         setContactMsg('');
+        loadInbox();
       } else {
         alert(data.message || 'Failed to send message.');
       }
@@ -750,6 +792,112 @@ const PortfolioInterface = () => {
             )}
           </div>
         </div>
+      </div>
+      {/* Live Recruiter Inbox Panel */}
+      <div className="dark-card" style={{ marginTop: '40px', borderTop: '4px solid #6366f1' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '20px' }}>
+          <div>
+            <h3 style={{ fontSize: '1.45rem', color: '#ffffff', margin: 0, fontWeight: 800 }}>
+              📬 Live Recruiter Inbox
+              {inboxMessages.filter(m => !m.is_read).length > 0 && (
+                <span style={{
+                  marginLeft: '12px',
+                  background: '#ef4444',
+                  color: '#fff',
+                  fontSize: '0.78rem',
+                  padding: '3px 10px',
+                  borderRadius: '20px',
+                  verticalAlign: 'middle'
+                }}>
+                  {inboxMessages.filter(m => !m.is_read).length} New
+                </span>
+              )}
+            </h3>
+            <p style={{ color: '#94a3b8', fontSize: '0.9rem', margin: '5px 0 0' }}>
+              Messages submitted through your public portfolio contact form appear here in real time.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={loadInbox}
+            className="btn btn-secondary"
+            style={{ padding: '8px 18px', fontSize: '0.88rem' }}
+          >
+            {loadingInbox ? 'Refreshing...' : '🔄 Refresh Inbox'}
+          </button>
+        </div>
+
+        {inboxMessages.length === 0 ? (
+          <div style={{ background: '#0B172B', padding: '26px', borderRadius: '12px', textAlign: 'center', color: '#94a3b8', border: '1px solid rgba(99, 102, 241, 0.2)' }}>
+            No recruiter inquiries yet. Test the contact form above to see a live message arrive here!
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            {inboxMessages.map(msg => (
+              <div key={msg.id} style={{
+                background: '#0B172B',
+                padding: '18px 20px',
+                borderRadius: '12px',
+                border: msg.is_read ? '1px solid rgba(82, 106, 137, 0.25)' : '1px solid rgba(99, 102, 241, 0.55)',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'flex-start',
+                flexWrap: 'wrap',
+                gap: '14px'
+              }}>
+                <div style={{ flex: '1 1 320px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '6px' }}>
+                    <strong style={{ color: '#ffffff', fontSize: '1rem' }}>{msg.recruiter_name || 'Recruiter'}</strong>
+                    <span style={{ color: '#818cf8', fontSize: '0.88rem' }}>({msg.recruiter_email})</span>
+                    {!msg.is_read && (
+                      <span style={{ background: 'rgba(99, 102, 241, 0.2)', color: '#a5b4fc', padding: '2px 8px', borderRadius: '10px', fontSize: '0.72rem', fontWeight: 700 }}>
+                        UNREAD
+                      </span>
+                    )}
+                  </div>
+                  <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.94rem', lineHeight: '1.6' }}>{msg.message}</p>
+                </div>
+
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  {!msg.is_read && (
+                    <button
+                      type="button"
+                      onClick={() => handleMarkRead(msg.id)}
+                      style={{
+                        background: 'rgba(16, 185, 129, 0.18)',
+                        color: '#34d399',
+                        border: '1px solid rgba(16, 185, 129, 0.35)',
+                        padding: '6px 12px',
+                        borderRadius: '8px',
+                        fontSize: '0.82rem',
+                        fontWeight: 600,
+                        cursor: 'pointer'
+                      }}
+                    >
+                      ✓ Mark Read
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteInboxMsg(msg.id)}
+                    style={{
+                      background: 'rgba(239, 68, 68, 0.15)',
+                      color: '#f87171',
+                      border: '1px solid rgba(239, 68, 68, 0.3)',
+                      padding: '6px 12px',
+                      borderRadius: '8px',
+                      fontSize: '0.82rem',
+                      fontWeight: 600,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

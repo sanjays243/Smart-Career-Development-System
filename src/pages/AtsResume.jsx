@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 const AtsResume = () => {
@@ -9,6 +9,29 @@ const AtsResume = () => {
   const [targetRole, setTargetRole] = useState('Full Stack Developer');
   const [analyzing, setAnalyzing] = useState(false);
   const [scoreResult, setScoreResult] = useState(null);
+  const [scanHistory, setScanHistory] = useState([]);
+
+  const loadScanHistory = async () => {
+    try {
+      const token = localStorage.getItem('token');
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      const res = await fetch('/api/ats/history', { headers });
+      const data = await res.json();
+      if (res.ok && data.success && Array.isArray(data.history)) {
+        setScanHistory(data.history);
+        localStorage.setItem('sc_ats_history', JSON.stringify(data.history.slice(0, 10)));
+        return;
+      }
+      throw new Error('Fallback to local cache');
+    } catch {
+      const cached = JSON.parse(localStorage.getItem('sc_ats_history') || '[]');
+      setScanHistory(cached);
+    }
+  };
+
+  useEffect(() => {
+    loadScanHistory();
+  }, []);
 
   // AI Bullet Point Enhancer State
   const [rawBullet, setRawBullet] = useState('');
@@ -49,6 +72,16 @@ const AtsResume = () => {
       const data = await res.json();
       if (res.ok && data.success) {
         setScoreResult({ score: data.score, wordCount: data.wordCount, feedback: data.feedback });
+        const newEntry = {
+          id: Date.now(),
+          score: data.score,
+          target_role: targetRole,
+          feedback_level: data.feedback?.level || 'Evaluated',
+          created_at: new Date().toISOString()
+        };
+        const existing = JSON.parse(localStorage.getItem('sc_ats_history') || '[]');
+        localStorage.setItem('sc_ats_history', JSON.stringify([newEntry, ...existing].slice(0, 10)));
+        loadScanHistory();
       } else {
         alert(data.message || 'ATS Analysis failed.');
       }
@@ -485,6 +518,49 @@ const AtsResume = () => {
           </div>
         )}
       </div>
+
+      {/* Recent ATS Scan History */}
+      {scanHistory.length > 0 && (
+        <div className="dark-card" style={{ borderTop: '4px solid #2563eb' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '10px' }}>
+            <h3 style={{ margin: 0, fontSize: '1.35rem', color: '#ffffff', fontWeight: 700 }}>
+              🕒 Recent ATS Scan History
+            </h3>
+            <Link to="/dashboard" style={{ fontSize: '0.88rem', color: '#60a5fa', fontWeight: 700 }}>
+              Open Full Career Analytics →
+            </Link>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
+            {scanHistory.slice(0, 6).map((item, idx) => (
+              <div key={item.id || idx} style={{
+                background: '#0B172B',
+                padding: '16px',
+                borderRadius: '12px',
+                border: '1px solid rgba(55, 213, 255, 0.14)',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center'
+              }}>
+                <div>
+                  <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.95rem' }}>
+                    {item.target_role || item.targetRole || 'Software Developer'}
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: '#849BB8', marginTop: '3px' }}>
+                    {item.feedback_level || item.feedback?.level || 'Scanned'}
+                  </div>
+                </div>
+                <span style={{
+                  fontWeight: 800,
+                  fontSize: '1.25rem',
+                  color: item.score >= 80 ? '#34d399' : item.score >= 60 ? '#fbbf24' : '#f87171'
+                }}>
+                  {item.score}%
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

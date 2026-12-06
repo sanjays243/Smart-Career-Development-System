@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import CareerCopilot from './components/CareerCopilot';
 import Home from './pages/Home';
 import AtsResume from './pages/AtsResume';
 import ResumeBuilder from './pages/ResumeBuilder';
@@ -10,6 +11,7 @@ import PortfolioInterface from './pages/PortfolioInterface';
 import CareerRoadmap from './pages/CareerRoadmap';
 import AiOutreach from './pages/AiOutreach';
 import SelfIntro from './pages/SelfIntro';
+import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 
 function App() {
@@ -28,10 +30,12 @@ function App() {
             <Route path="/career-roadmap" element={<CareerRoadmap />} />
             <Route path="/ai-outreach" element={<AiOutreach />} />
             <Route path="/self-intro" element={<SelfIntro />} />
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/login" element={<Login />} />
           </Routes>
         </main>
         <Footer />
+        <CareerCopilot />
       </div>
     </Router>
   );

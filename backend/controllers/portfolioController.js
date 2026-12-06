@@ -156,7 +156,7 @@ export const syncGitHub = async (req, res) => {
 };
 
 /**
- * Recruiter contact form submission for public portfolios
+ * Recruiter contact form submission for public portfolios (persisted to Live Inbox)
  */
 export const submitContactMessage = async (req, res) => {
   try {
@@ -167,12 +167,110 @@ export const submitContactMessage = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Email and message are required.' });
     }
 
-    console.log(`📩 Recruiter message for ${username} from ${recruiterName} (${recruiterEmail}): "${message}"`);
-    return res.json({
-      success: true,
-      message: `Thank you! Your message has been forwarded to ${username}'s portfolio inbox.`
-    });
+    const cleanUsername = (username || 'user').toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'user';
+    const senderName = recruiterName?.trim() || 'Recruiter';
+    const { pool, isConnected } = getDB();
+
+    if (isConnected && pool) {
+      const [result] = await pool.query(
+        'INSERT INTO portfolio_messages (portfolio_username, recruiter_name, recruiter_email, message) VALUES (?, ?, ?, ?)',
+        [cleanUsername, senderName, recruiterEmail.trim(), message.trim()]
+      );
+      return res.status(201).json({
+        success: true,
+        id: result.insertId,
+        message: `Thank you! Your message has been delivered to ${cleanUsername}'s Live Recruiter Inbox.`
+      });
+    } else {
+      const entry = {
+        id: memoryStore.portfolio_messages.length + 1,
+        portfolio_username: cleanUsername,
+        recruiter_name: senderName,
+        recruiter_email: recruiterEmail.trim(),
+        message: message.trim(),
+        is_read: false,
+        created_at: new Date()
+      };
+      memoryStore.portfolio_messages.unshift(entry);
+      return res.status(201).json({
+        success: true,
+        id: entry.id,
+        message: `Thank you! Your message has been delivered to ${cleanUsername}'s Live Recruiter Inbox.`
+      });
+    }
   } catch (err) {
+    console.error('Submit Contact Error:', err);
     return res.status(500).json({ success: false, message: 'Failed to submit contact message.' });
+  }
+};
+
+/**
+ * Retrieve Live Recruiter Inbox messages for candidate
+ */
+export const getRecruiterMessages = async (req, res) => {
+  try {
+    const { username } = req.query;
+    const userId = req.user?.id || 1;
+    const { pool, isConnected } = getDB();
+
+    if (isConnected && pool) {
+      let targetUsername = username ? username.toLowerCase().replace(/[^a-z0-9_-]/g, '') : null;
+      if (!targetUsername) {
+        const [pRows] = await pool.query('SELECT username FROM portfolios WHERE user_id = ? LIMIT 1', [userId]);
+        targetUsername = pRows[0]?.username || null;
+      }
+
+      const [rows] = targetUsername
+        ? await pool.query('SELECT * FROM portfolio_messages WHERE portfolio_username = ? ORDER BY created_at DESC LIMIT 30', [targetUsername])
+        : await pool.query('SELECT * FROM portfolio_messages ORDER BY created_at DESC LIMIT 30');
+
+      return res.json({ success: true, messages: rows });
+    } else {
+      const list = username
+        ? memoryStore.portfolio_messages.filter(m => m.portfolio_username === username.toLowerCase())
+        : memoryStore.portfolio_messages;
+      return res.json({ success: true, messages: list });
+    }
+  } catch (err) {
+    return res.status(500).json({ success: false, message: 'Failed to load recruiter inbox.' });
+  }
+};
+
+/**
+ * Mark recruiter inbox message as read
+ */
+export const markMessageRead = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { pool, isConnected } = getDB();
+
+    if (isConnected && pool) {
+      await pool.query('UPDATE portfolio_messages SET is_read = TRUE WHERE id = ?', [id]);
+    } else {
+      const msg = memoryStore.portfolio_messages.find(m => m.id === parseInt(id));
+      if (msg) msg.is_read = true;
+    }
+    return res.json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: 'Failed to update message status.' });
+  }
+};
+
+/**
+ * Delete a recruiter inbox message
+ */
+export const deleteRecruiterMessage = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { pool, isConnected } = getDB();
+
+    if (isConnected && pool) {
+      await pool.query('DELETE FROM portfolio_messages WHERE id = ?', [id]);
+    } else {
+      memoryStore.portfolio_messages = memoryStore.portfolio_messages.filter(m => m.id !== parseInt(id));
+    }
+    return res.json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: 'Failed to delete message.' });
   }
 };

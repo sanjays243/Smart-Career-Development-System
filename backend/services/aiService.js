@@ -2,48 +2,65 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
+const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+
+export function isGeminiConfigured() {
+  return Boolean(GEMINI_API_KEY && !GEMINI_API_KEY.includes('your_gemini_api_key'));
+}
+
+export function getAiEngineStatus() {
+  const active = isGeminiConfigured();
+  return {
+    provider: active ? 'Google Gemini LLM' : 'Built-in NLP Heuristics Engine',
+    model: active ? GEMINI_MODELS[0] : 'deterministic-nlp-v2',
+    geminiConfigured: active
+  };
+}
 
 /**
- * Helper to call Google Gemini API if key is present
+ * Helper to call Google Gemini API if a valid key is present
  */
 export async function callGemini(prompt, systemInstruction = '') {
-  if (!GEMINI_API_KEY) {
+  if (!isGeminiConfigured()) {
     return null;
   }
 
-  try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
-    const payload = {
-      contents: [
-        {
-          role: 'user',
-          parts: [{ text: (systemInstruction ? systemInstruction + '\n\n' : '') + prompt }]
-        }
-      ],
-      generationConfig: {
-        temperature: 0.7,
-        maxOutputTokens: 1024
+  const payload = {
+    contents: [
+      {
+        role: 'user',
+        parts: [{ text: (systemInstruction ? systemInstruction + '\n\n' : '') + prompt }]
       }
-    };
-
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-
-    if (!res.ok) {
-      console.warn(`Gemini API returned status ${res.status}`);
-      return null;
+    ],
+    generationConfig: {
+      temperature: 0.7,
+      maxOutputTokens: 1024
     }
+  };
 
-    const data = await res.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    return text ? text.trim() : null;
-  } catch (err) {
-    console.warn('Gemini API call failed, falling back to local NLP engine:', err.message);
-    return null;
+  for (const model of GEMINI_MODELS) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        console.warn(`Gemini API (${model}) returned status ${res.status}`);
+        continue;
+      }
+
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) return text.trim();
+    } catch (err) {
+      console.warn(`Gemini API (${model}) call failed, trying next or falling back:`, err.message);
+    }
   }
+
+  return null;
 }
 
 /**
@@ -443,4 +460,91 @@ ${name}`,
       ]
     };
   }
+}
+
+/**
+ * 6. Interactive AI Career Copilot Chat
+ */
+export async function chatCareerCopilot(message, pageContext = 'general', history = []) {
+  const engine = getAiEngineStatus();
+  const cleanMsg = (message || '').trim();
+  if (!cleanMsg) {
+    return {
+      reply: 'Ask me anything about ATS resume optimization, technical interview answers, GitHub portfolios, or salary negotiation!',
+      engine
+    };
+  }
+
+  const recentHistory = (history || [])
+    .slice(-4)
+    .map(m => `${m.role === 'user' ? 'Candidate' : 'Coach'}: ${m.text}`)
+    .join('\n');
+
+  const prompt = `Context Page: ${pageContext}
+Recent Conversation:
+${recentHistory || 'None'}
+
+Candidate Question: "${cleanMsg}"
+
+Respond concisely (3-5 bullet points or 2 short paragraphs) with actionable, senior-engineer-level career coaching advice.`;
+
+  const geminiReply = await callGemini(
+    prompt,
+    'You are Smart Career Coach AI, an encouraging Silicon Valley technical recruiter and staff engineer mentor.'
+  );
+
+  if (geminiReply) {
+    return { reply: geminiReply, engine };
+  }
+
+  // Context-aware deterministic NLP Coach fallback
+  const lower = cleanMsg.toLowerCase();
+  let reply = '';
+
+  if (lower.includes('ats') || lower.includes('resume') || lower.includes('bullet') || lower.includes('cv')) {
+    reply = [
+      '🎯 **ATS & Resume Optimization Strategy:**',
+      '• **Google XYZ Formula:** Rewrite duties as *"Accomplished [X] as measured by [Y], by doing [Z]"* (e.g., *"Reduced API p95 latency by 42% by adding Redis caching and MySQL composite indexes"*).',
+      '• **Keyword Density:** Mirror exact nouns and stack names from the target JD across your Skills and top 2 project bullets.',
+      '• **Next Step:** Open **ATS Scanner** (`/ats-resume`) to score your PDF and rewrite weak bullets in 1 click.'
+    ].join('\n');
+  } else if (lower.includes('interview') || lower.includes('system design') || lower.includes('question') || lower.includes('voice')) {
+    reply = [
+      '🎙️ **Technical & Behavioral Interview Playbook:**',
+      '• **Structure Every Answer:** Lead with a 15-second executive summary, walk through trade-offs (latency vs consistency, SQL vs NoSQL), then finish with a real production metric.',
+      '• **Behavioral Rounds (STAR):** Keep *Situation + Task* under 25% of your time, and spend 75% on *Action + Measurable Result*.',
+      '• **Next Step:** Launch **Voice Mock Interview** (`/mock-interview`) to measure filler words and test live AI follow-up probes.'
+    ].join('\n');
+  } else if (lower.includes('salary') || lower.includes('offer') || lower.includes('negotiat')) {
+    reply = [
+      '💼 **Offer & Compensation Negotiation Tips:**',
+      '• **Anchor on Total Comp:** Compare base salary, performance bonus, equity/RSUs, and learning/relocation allowances rather than base alone.',
+      '• **Use Data, Not Emotion:** Cite market bands and competing interviews/timelines: *"I am very excited about the team; based on my full-stack production experience and current market bands, is there flexibility around $X?"*',
+      '• **Follow Up in Writing:** Always send a concise, enthusiastic thank-you email via **AI Outreach** (`/ai-outreach`).'
+    ].join('\n');
+  } else if (lower.includes('portfolio') || lower.includes('github') || lower.includes('project')) {
+    reply = [
+      '⚡ **High-Impact Developer Portfolio Blueprint:**',
+      '• **Lead with Proof:** Pin 3 flagship projects with live demo URLs, architecture diagrams, and quantified metrics (e.g., users, latency, test coverage).',
+      '• **1-Click Sync:** Go to **Developer Portfolio** (`/portfolio`), enter your GitHub username to auto-import repos & languages, and publish a shareable link with a live Recruiter Inbox.'
+    ].join('\n');
+  } else if (lower.includes('roadmap') || lower.includes('learn') || lower.includes('skill') || lower.includes('job')) {
+    reply = [
+      '🗺️ **Career Acceleration Plan:**',
+      '• **Track Applications:** Log target companies in **Career Dashboard** (`/dashboard`) so you stay consistent with weekly follow-ups.',
+      '• **Close Skill Gaps:** Use **AI Career Roadmap** (`/career-roadmap`) to turn your target role into a concrete 3-phase build checklist.',
+      '• **Warm Outreach:** Pair every application with a <300-character LinkedIn note generated in **AI Outreach** (`/ai-outreach`).'
+    ].join('\n');
+  } else {
+    reply = [
+      `🤖 **Smart Career Coach (${pageContext} mode):**`,
+      '• **1. Optimize Proof:** Run your resume through **ATS Scanner** to verify keyword coverage & metrics.',
+      '• **2. Practice Out Loud:** Complete a 3-question round in **Voice Mock Interview** to sharpen clarity.',
+      '• **3. Apply Strategically:** Track applications in **Dashboard** (`/dashboard`) and send tailored outreach in **AI Outreach**.',
+      '',
+      'Ask me specifically about *resume bullets*, *interview prep*, *system design*, *portfolios*, or *salary negotiation*!'
+    ].join('\n');
+  }
+
+  return { reply, engine };
 }

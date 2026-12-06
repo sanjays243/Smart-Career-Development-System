@@ -87,8 +87,17 @@ const CareerRoadmap = () => {
   const [targetRole, setTargetRole] = useState('Senior Full Stack Engineer');
   const [presets, setPresets] = useState(DEFAULT_PRESETS);
   const [loading, setLoading] = useState(false);
-  const [roadmapData, setRoadmapData] = useState(null);
-  const [completedItems, setCompletedItems] = useState({});
+  const [roadmapData, setRoadmapData] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sc_roadmap_last');
+      return saved ? JSON.parse(saved) : null;
+    } catch { return null; }
+  });
+  const [completedItems, setCompletedItems] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('sc_roadmap_checks') || '{}');
+    } catch { return {}; }
+  });
 
   useEffect(() => {
     fetch('/api/roadmap/presets')
@@ -117,13 +126,16 @@ const CareerRoadmap = () => {
       const data = await res.json();
       if (res.ok && data.success && data.roadmap) {
         setRoadmapData(data.roadmap);
+        localStorage.setItem('sc_roadmap_last', JSON.stringify(data.roadmap));
         return;
       }
       throw new Error(data.message || 'Server error');
     } catch (err) {
       console.warn('Roadmap fallback engaged:', err.message);
       // Instant fallback generation
-      setRoadmapData(FALLBACK_ROADMAP(curr, targ));
+      const fb = FALLBACK_ROADMAP(curr, targ);
+      setRoadmapData(fb);
+      localStorage.setItem('sc_roadmap_last', JSON.stringify(fb));
     } finally {
       setLoading(false);
     }
@@ -136,7 +148,11 @@ const CareerRoadmap = () => {
   };
 
   const toggleCheck = (id) => {
-    setCompletedItems(prev => ({ ...prev, [id]: !prev[id] }));
+    setCompletedItems(prev => {
+      const next = { ...prev, [id]: !prev[id] };
+      localStorage.setItem('sc_roadmap_checks', JSON.stringify(next));
+      return next;
+    });
   };
 
   return (
@@ -281,6 +297,25 @@ const CareerRoadmap = () => {
           </div>
 
           {/* Phased Pathway Timeline */}
+          {(() => {
+            const totalActions = (roadmapData.phases || []).reduce((acc, ph) => acc + (ph.actionItems?.length || 0), 0);
+            const doneCount = (roadmapData.phases || []).reduce((acc, ph, pIdx) => (
+              acc + (ph.actionItems || []).filter((_, aIdx) => completedItems[`p${pIdx}-a${aIdx}`]).length
+            ), 0);
+            const pct = totalActions > 0 ? Math.round((doneCount / totalActions) * 100) : 0;
+            return (
+              <div style={{ marginBottom: '26px', background: '#0B172B', padding: '18px 22px', borderRadius: '14px', border: '1px solid rgba(139, 92, 246, 0.3)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '0.9rem', fontWeight: 700 }}>
+                  <span style={{ color: '#e9d5ff' }}>📈 Milestone Mastery Progress</span>
+                  <span style={{ color: '#c084fc' }}>{doneCount} / {totalActions} completed ({pct}%)</span>
+                </div>
+                <div style={{ height: '8px', background: '#17283F', borderRadius: '4px', overflow: 'hidden' }}>
+                  <div style={{ width: `${pct}%`, height: '100%', background: 'linear-gradient(90deg, #8b5cf6 0%, #37D5FF 100%)', transition: 'width 0.3s ease' }}></div>
+                </div>
+              </div>
+            );
+          })()}
+
           <h3 style={{ fontSize: '1.5rem', color: '#ffffff', marginBottom: '25px', fontWeight: 700 }}>
             Milestone Progression Phases
           </h3>

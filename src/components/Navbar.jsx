@@ -42,7 +42,7 @@ const Navbar = () => {
 
   const isResumeActive = ['/ats-resume', '/resume-builder'].includes(location.pathname);
   const isInterviewActive = ['/mock-interview', '/self-intro'].includes(location.pathname);
-  const isCareerActive = ['/career-roadmap', '/portfolio', '/ai-outreach'].includes(location.pathname);
+  const isCareerActive = ['/career-roadmap', '/portfolio', '/ai-outreach', '/dashboard'].includes(location.pathname);
   const isHomeActive = location.pathname === '/';
 
   const toggleDropdown = (menuName) => {
@@ -192,6 +192,16 @@ const Navbar = () => {
                 <div className="dropdown-content">
                   <span className="dropdown-title">AI Cover Letter & Outreach</span>
                   <span className="dropdown-desc">High-impact emails & LinkedIn messages</span>
+                </div>
+              </NavLink>
+
+              <NavLink to="/dashboard" className="dropdown-link">
+                <div className="dropdown-icon-box">
+                  <i className="fas fa-chart-line"></i>
+                </div>
+                <div className="dropdown-content">
+                  <span className="dropdown-title">Career Analytics & Job Tracker</span>
+                  <span className="dropdown-desc">Track applications, ATS trends & readiness</span>
                 </div>
               </NavLink>
             </div>

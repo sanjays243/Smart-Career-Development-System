@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const SelfIntro = () => {
+  const [templateStyle, setTemplateStyle] = useState('standard');
   const [formData, setFormData] = useState({
     name: 'Sanjay',
     role: 'Full Stack Developer',
@@ -10,14 +11,42 @@ const SelfIntro = () => {
   });
 
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [savedPitches, setSavedPitches] = useState([]);
+  const [customScript, setCustomScript] = useState(null);
 
-  const generatedPitch = `Hello! My name is ${formData.name}. I am a passionate ${formData.role} with ${formData.experienceYears} years of experience in the tech industry. 
+  const buildPitch = () => {
+    if (customScript !== null) return customScript;
+    if (templateStyle === 'fresher') {
+      return `Hello! My name is ${formData.name}. As an aspiring ${formData.role}, I have dedicated my efforts to mastering ${formData.skills}. A key milestone in my journey was ${formData.highlight}. I am passionate about writing clean, maintainable code and excited to contribute value to a high-performing engineering team.`;
+    }
+    if (templateStyle === 'elevator-30s') {
+      return `Hi! I'm ${formData.name}, a ${formData.role} specializing in ${formData.skills}. I excel at ${formData.highlight}. I'm always looking to connect with teams solving impactful, high-scale engineering challenges.`;
+    }
+    return `Hello! My name is ${formData.name}. I am a passionate ${formData.role} with ${formData.experienceYears} years of experience in the tech industry. 
 
 My core expertise includes ${formData.skills}. I specialize in ${formData.highlight}. 
 
 I am excited to bring my technical skills, problem-solving mindset, and dedication to high-quality code to a forward-thinking team. Thank you for this opportunity!`;
+  };
 
+  const generatedPitch = buildPitch();
   const [saving, setSaving] = useState(false);
+
+  const loadSavedPitches = async () => {
+    try {
+      const token = localStorage.getItem('token');
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      const res = await fetch('/api/self-intro/saved', { headers });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setSavedPitches(data.pitches || []);
+      }
+    } catch {}
+  };
+
+  useEffect(() => {
+    loadSavedPitches();
+  }, []);
 
   const handleSavePitch = async () => {
     setSaving(true);
@@ -39,6 +68,7 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
       const data = await res.json();
       if (res.ok && data.success) {
         alert('✅ Self-introduction pitch saved successfully!');
+        loadSavedPitches();
       } else {
         alert(data.message || 'Failed to save pitch.');
       }
@@ -125,12 +155,38 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
             Customize Your Intro Details
           </h2>
 
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '18px' }}>
+            {[
+              { id: 'standard', label: '💼 Standard (60s)' },
+              { id: 'fresher', label: '🎓 New Graduate' },
+              { id: 'elevator-30s', label: '⚡ Quick 30s Pitch' }
+            ].map(t => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => { setCustomScript(null); setTemplateStyle(t.id); }}
+                style={{
+                  padding: '7px 14px',
+                  borderRadius: '20px',
+                  border: templateStyle === t.id && customScript === null ? '1px solid #fbbf24' : '1px solid rgba(255, 255, 255, 0.14)',
+                  background: templateStyle === t.id && customScript === null ? 'rgba(245, 158, 11, 0.22)' : '#0B172B',
+                  color: templateStyle === t.id && customScript === null ? '#fbbf24' : '#cbd5e1',
+                  fontSize: '0.82rem',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Your Name</label>
             <input
               type="text"
               value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              onChange={(e) => { setCustomScript(null); setFormData({ ...formData, name: e.target.value }); }}
             />
           </div>
 
@@ -139,7 +195,7 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
             <input
               type="text"
               value={formData.role}
-              onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+              onChange={(e) => { setCustomScript(null); setFormData({ ...formData, role: e.target.value }); }}
             />
           </div>
 
@@ -148,7 +204,7 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
             <input
               type="text"
               value={formData.experienceYears}
-              onChange={(e) => setFormData({ ...formData, experienceYears: e.target.value })}
+              onChange={(e) => { setCustomScript(null); setFormData({ ...formData, experienceYears: e.target.value }); }}
             />
           </div>
 
@@ -157,7 +213,7 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
             <input
               type="text"
               value={formData.skills}
-              onChange={(e) => setFormData({ ...formData, skills: e.target.value })}
+              onChange={(e) => { setCustomScript(null); setFormData({ ...formData, skills: e.target.value }); }}
             />
           </div>
 
@@ -166,7 +222,7 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
             <input
               type="text"
               value={formData.highlight}
-              onChange={(e) => setFormData({ ...formData, highlight: e.target.value })}
+              onChange={(e) => { setCustomScript(null); setFormData({ ...formData, highlight: e.target.value }); }}
             />
           </div>
         </div>
@@ -230,6 +286,36 @@ I am excited to bring my technical skills, problem-solving mindset, and dedicati
           </div>
         </div>
       </div>
+
+      {/* Saved Pitches Library */}
+      {savedPitches.length > 0 && (
+        <div className="dark-card" style={{ marginTop: '30px', borderTop: '4px solid #f59e0b' }}>
+          <h3 style={{ margin: '0 0 16px 0', fontSize: '1.25rem', color: '#fbbf24', fontWeight: 700 }}>
+            📚 Saved Introduction Scripts ({savedPitches.length})
+          </h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
+            {savedPitches.map(p => (
+              <div
+                key={p.id}
+                onClick={() => setCustomScript(p.script)}
+                style={{
+                  background: '#0B172B',
+                  padding: '16px',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(245, 158, 11, 0.25)',
+                  cursor: 'pointer'
+                }}
+              >
+                <div style={{ fontWeight: 700, color: '#ffffff', fontSize: '0.95rem' }}>{p.title}</div>
+                <div style={{ fontSize: '0.8rem', color: '#fbbf24', marginBottom: '8px' }}>{p.role_title}</div>
+                <p style={{ margin: 0, fontSize: '0.84rem', color: '#94a3b8', lineHeight: '1.5' }}>
+                  {(p.script || '').slice(0, 110)}...
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

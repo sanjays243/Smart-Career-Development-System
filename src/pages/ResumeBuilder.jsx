@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const ResumeBuilder = () => {
   const [formData, setFormData] = useState({
@@ -26,6 +26,24 @@ const ResumeBuilder = () => {
   };
 
   const [saving, setSaving] = useState(false);
+  const [savedResumes, setSavedResumes] = useState([]);
+  const [editingId, setEditingId] = useState(null);
+
+  const loadSavedResumes = async () => {
+    try {
+      const token = localStorage.getItem('token');
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      const res = await fetch('/api/resumes', { headers });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setSavedResumes(data.resumes || []);
+      }
+    } catch {}
+  };
+
+  useEffect(() => {
+    loadSavedResumes();
+  }, []);
 
   const handleSaveResume = async () => {
     setSaving(true);
@@ -34,8 +52,12 @@ const ResumeBuilder = () => {
       const headers = { 'Content-Type': 'application/json' };
       if (token) headers['Authorization'] = `Bearer ${token}`;
 
-      const res = await fetch('/api/resumes', {
-        method: 'POST',
+      const isUpdate = Boolean(editingId);
+      const url = isUpdate ? `/api/resumes/${editingId}` : '/api/resumes';
+      const method = isUpdate ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method,
         headers,
         body: JSON.stringify({
           title: `${formData.firstname} ${formData.lastname} - ${formData.designation}`,
@@ -45,7 +67,8 @@ const ResumeBuilder = () => {
 
       const data = await res.json();
       if (res.ok && data.success) {
-        alert('✅ Resume saved to database successfully!');
+        alert(isUpdate ? '✅ Resume updated successfully!' : '✅ Resume saved to database successfully!');
+        loadSavedResumes();
       } else {
         alert(data.message || 'Failed to save resume.');
       }
@@ -54,6 +77,26 @@ const ResumeBuilder = () => {
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleLoadResume = (item) => {
+    const parsed = typeof item.resume_data === 'string' ? JSON.parse(item.resume_data) : item.resume_data;
+    if (parsed) {
+      setFormData(parsed);
+      setEditingId(item.id);
+    }
+  };
+
+  const handleDeleteResume = async (id) => {
+    try {
+      const token = localStorage.getItem('token');
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      const res = await fetch(`/api/resumes/${id}`, { method: 'DELETE', headers });
+      if (res.ok) {
+        if (editingId === id) setEditingId(null);
+        loadSavedResumes();
+      }
+    } catch {}
   };
 
   const handlePrint = () => {
@@ -108,8 +151,18 @@ const ResumeBuilder = () => {
               boxShadow: '0 4px 18px rgba(225, 29, 72, 0.45)'
             }}
           >
-            {saving ? 'Saving...' : '💾 Save Resume to Database'}
+            {saving ? 'Saving...' : editingId ? '💾 Update Saved Resume' : '💾 Save Resume to Database'}
           </button>
+          {editingId && (
+            <button
+              type="button"
+              onClick={() => setEditingId(null)}
+              className="btn btn-secondary"
+              style={{ padding: '12px 22px', fontSize: '0.92rem' }}
+            >
+              + Save as New Copy
+            </button>
+          )}
           <button
             onClick={handlePrint}
             className="btn"
@@ -126,6 +179,62 @@ const ResumeBuilder = () => {
           </button>
         </div>
       </div>
+
+      {/* Saved Resumes Library */}
+      {savedResumes.length > 0 && (
+        <div className="dark-card" style={{ marginBottom: '30px', padding: '24px', borderTop: '4px solid #e11d48' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
+            <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#ffffff', fontWeight: 700 }}>
+              📚 Saved Resumes ({savedResumes.length})
+            </h3>
+            <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>Click any saved resume to load & edit</span>
+          </div>
+          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            {savedResumes.map(item => (
+              <div key={item.id} style={{
+                background: '#0B172B',
+                border: editingId === item.id ? '1px solid #fb7185' : '1px solid rgba(255, 255, 255, 0.12)',
+                borderRadius: '10px',
+                padding: '10px 14px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px'
+              }}>
+                <button
+                  type="button"
+                  onClick={() => handleLoadResume(item)}
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: editingId === item.id ? '#fb7185' : '#f8fafc',
+                    fontWeight: 600,
+                    fontSize: '0.88rem',
+                    cursor: 'pointer'
+                  }}
+                >
+                  📄 {item.title}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteResume(item.id)}
+                  title="Delete resume"
+                  style={{
+                    background: 'rgba(239, 68, 68, 0.15)',
+                    color: '#f87171',
+                    border: 'none',
+                    borderRadius: '6px',
+                    padding: '3px 8px',
+                    fontSize: '0.78rem',
+                    cursor: 'pointer'
+                  }}
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(460px, 1fr))', gap: '30px', alignItems: 'start' }}>
         {/* Form Inputs in Dark Card */}
