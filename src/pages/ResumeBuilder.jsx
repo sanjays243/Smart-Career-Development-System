@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { FileText, Save, Printer, FolderOpen, Trash2, Plus, Mail, Phone, MapPin } from 'lucide-react';
 
 const ResumeBuilder = () => {
   const [formData, setFormData] = useState({
@@ -104,98 +105,66 @@ const ResumeBuilder = () => {
   };
 
   return (
-    <div style={{ padding: '40px 5%', maxWidth: '1400px', margin: '0 auto', color: '#f8fafc' }}>
-      {/* Header Banner - Ruby Rose Theme */}
-      <div style={{
-        background: 'linear-gradient(135deg, #3b071e 0%, #831843 45%, #be123c 85%, #e11d48 100%)',
-        color: '#fff',
-        padding: '50px 35px',
-        borderRadius: '24px',
-        textAlign: 'center',
-        marginBottom: '40px',
-        border: '1px solid rgba(225, 29, 72, 0.45)',
-        boxShadow: '0 14px 40px rgba(59, 7, 30, 0.6), 0 0 30px rgba(225, 29, 72, 0.25)'
-      }}>
-        <div style={{
-          display: 'inline-block',
-          background: 'rgba(225, 29, 72, 0.2)',
-          color: '#fb7185',
-          padding: '6px 20px',
-          borderRadius: '30px',
-          fontSize: '0.85rem',
-          fontWeight: 700,
-          marginBottom: '15px',
-          border: '1px solid rgba(251, 113, 133, 0.45)',
-          boxShadow: '0 0 16px rgba(225, 29, 72, 0.3)'
-        }}>
-          📄 Professional ATS-Formatted Resume Generator
+    <div style={{ padding: '40px 5%', maxWidth: '1400px', margin: '0 auto', color: '#F8FAFC' }}>
+      {/* Unified Professional Header */}
+      <div className="pro-banner">
+        <div className="pro-badge">
+          <FileText size={15} />
+          <span>ATS-Formatted Resume Generator</span>
         </div>
-        <h1 style={{ fontSize: '2.6rem', color: '#ffffff', fontWeight: 800, marginBottom: '10px' }}>
+        <h1 style={{ fontSize: '2.45rem', color: '#F8FAFC', fontWeight: 800, marginBottom: '10px' }}>
           Live Resume Builder
         </h1>
-        <p style={{ color: '#ffe4e6', fontSize: '1.1rem', marginBottom: '24px', maxWidth: '650px', margin: '0 auto 24px' }}>
-          Fill in your credentials to generate a real-time, print-ready ATS resume formatted for top tech hiring systems.
+        <p style={{ color: '#CBD5E1', fontSize: '1.05rem', marginBottom: '24px', maxWidth: '680px', margin: '0 auto 24px', lineHeight: '1.6' }}>
+          Fill in your credentials to generate a real-time, print-ready ATS resume formatted for engineering hiring systems.
         </p>
-        
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '15px', flexWrap: 'wrap' }}>
+
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
           <button
             onClick={handleSaveResume}
             disabled={saving}
             className="btn"
-            style={{
-              padding: '12px 28px',
-              fontSize: '0.95rem',
-              fontWeight: 700,
-              background: 'linear-gradient(135deg, #be123c 0%, #e11d48 100%)',
-              border: 'none',
-              boxShadow: '0 4px 18px rgba(225, 29, 72, 0.45)'
-            }}
           >
-            {saving ? 'Saving...' : editingId ? '💾 Update Saved Resume' : '💾 Save Resume to Database'}
+            <Save size={16} />
+            <span>{saving ? 'Saving...' : editingId ? 'Update Saved Resume' : 'Save Resume to Profile'}</span>
           </button>
           {editingId && (
             <button
               type="button"
               onClick={() => setEditingId(null)}
               className="btn btn-secondary"
-              style={{ padding: '12px 22px', fontSize: '0.92rem' }}
             >
-              + Save as New Copy
+              <Plus size={16} />
+              <span>Save as New Copy</span>
             </button>
           )}
           <button
             onClick={handlePrint}
-            className="btn"
-            style={{
-              padding: '12px 28px',
-              fontSize: '0.95rem',
-              fontWeight: 700,
-              background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-              border: 'none',
-              boxShadow: '0 0 20px rgba(16, 185, 129, 0.4)'
-            }}
+            className="btn btn-secondary"
           >
-            🖨️ Print / Download PDF
+            <Printer size={16} />
+            <span>Print / Download PDF</span>
           </button>
         </div>
       </div>
 
       {/* Saved Resumes Library */}
       {savedResumes.length > 0 && (
-        <div className="dark-card" style={{ marginBottom: '30px', padding: '24px', borderTop: '4px solid #e11d48' }}>
+        <div className="dark-card" style={{ marginBottom: '30px', padding: '24px', borderTop: '3px solid #2563EB' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
-            <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#ffffff', fontWeight: 700 }}>
-              📚 Saved Resumes ({savedResumes.length})
+            <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#F8FAFC', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <FolderOpen size={18} color="#38BDF8" />
+              <span>Saved Resumes ({savedResumes.length})</span>
             </h3>
-            <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>Click any saved resume to load & edit</span>
+            <span style={{ fontSize: '0.82rem', color: '#94A3B8' }}>Click any saved resume to load & edit</span>
           </div>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             {savedResumes.map(item => (
               <div key={item.id} style={{
                 background: '#0B172B',
-                border: editingId === item.id ? '1px solid #fb7185' : '1px solid rgba(255, 255, 255, 0.12)',
+                border: editingId === item.id ? '1px solid #38BDF8' : '1px solid rgba(148, 163, 184, 0.2)',
                 borderRadius: '10px',
-                padding: '10px 14px',
+                padding: '9px 14px',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px'
@@ -206,29 +175,34 @@ const ResumeBuilder = () => {
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: editingId === item.id ? '#fb7185' : '#f8fafc',
+                    color: editingId === item.id ? '#38BDF8' : '#F8FAFC',
                     fontWeight: 600,
                     fontSize: '0.88rem',
-                    cursor: 'pointer'
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px'
                   }}
                 >
-                  📄 {item.title}
+                  <FileText size={14} color="#38BDF8" />
+                  <span>{item.title}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDeleteResume(item.id)}
                   title="Delete resume"
                   style={{
-                    background: 'rgba(239, 68, 68, 0.15)',
-                    color: '#f87171',
+                    background: 'rgba(148, 163, 184, 0.14)',
+                    color: '#CBD5E1',
                     border: 'none',
                     borderRadius: '6px',
-                    padding: '3px 8px',
-                    fontSize: '0.78rem',
-                    cursor: 'pointer'
+                    padding: '4px 6px',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center'
                   }}
                 >
-                  ✕
+                  <Trash2 size={13} />
                 </button>
               </div>
             ))}
@@ -318,34 +292,29 @@ const ResumeBuilder = () => {
           <button
             onClick={handlePrint}
             className="btn"
-            style={{
-              width: '100%',
-              padding: '14px',
-              fontSize: '1rem',
-              fontWeight: 700,
-              background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-              boxShadow: '0 0 20px rgba(16, 185, 129, 0.4)'
-            }}
+            style={{ width: '100%', padding: '14px', fontSize: '1rem' }}
           >
-            <i className="fas fa-print" style={{ marginRight: '8px' }}></i> Print / Download PDF
+            <Printer size={17} />
+            <span>Print / Download PDF</span>
           </button>
         </div>
 
         {/* Live Resume Preview Card */}
         <div style={{
-          background: '#ffffff',
-          color: '#1e293b',
+          background: '#FFFFFF',
+          color: '#1E293B',
           padding: '40px',
           borderRadius: '16px',
-          boxShadow: '0 12px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.2)',
+          boxShadow: '0 12px 40px rgba(0, 0, 0, 0.35)',
           position: 'sticky',
           top: '100px'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-            <span style={{ background: '#e0f2fe', color: '#0369a1', padding: '4px 12px', borderRadius: '12px', fontSize: '0.75rem', fontWeight: 700 }}>
-              📄 ATS-OPTIMIZED DOCUMENT PREVIEW
+            <span style={{ background: '#EFF6FF', color: '#2563EB', padding: '4px 12px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <FileText size={13} />
+              ATS-OPTIMIZED DOCUMENT PREVIEW
             </span>
-            <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Ready for PDF Export</span>
+            <span style={{ fontSize: '0.75rem', color: '#64748B' }}>Ready for PDF Export</span>
           </div>
           <div style={{ borderBottom: '2px solid #2563eb', paddingBottom: '20px', marginBottom: '25px' }}>
             <h1 style={{ fontSize: '2.2rem', color: '#1e293b', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 800 }}>

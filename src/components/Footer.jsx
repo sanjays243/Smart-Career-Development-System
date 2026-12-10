@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -7,8 +8,8 @@ const Footer = () => {
       <div className="footer-grid">
         <div>
           <h3>Smart Career Coach</h3>
-          <p style={{ fontSize: '0.9rem', color: '#94a3b8', lineHeight: '1.6' }}>
-            Empowering job seekers with AI-driven tools, ATS resume scanning, interactive resume building, and mock interview practice.
+          <p style={{ fontSize: '0.9rem', color: '#94A3B8', lineHeight: '1.65' }}>
+            Empowering job seekers and software engineers with ATS resume analysis, live resume building, voice mock interviews, and portfolio hosting.
           </p>
         </div>
 
@@ -20,26 +21,36 @@ const Footer = () => {
             <li><Link to="/resume-builder">Resume Builder</Link></li>
             <li><Link to="/mock-interview">Mock Interview</Link></li>
             <li><Link to="/portfolio">Portfolio Generator</Link></li>
-            <li><Link to="/self-intro">Self Introduction</Link></li>
+            <li><Link to="/dashboard">Career Dashboard</Link></li>
           </ul>
         </div>
 
         <div>
-          <h3>Services</h3>
+          <h3>Platform Modules</h3>
           <ul>
-            <li><a href="#services">ATS Keyword Optimization</a></li>
-            <li><a href="#services">Mock Interview Practice</a></li>
-            <li><a href="#services">Portfolio Creation</a></li>
-            <li><a href="#services">Career Guidance</a></li>
+            <li><Link to="/ats-resume">ATS Keyword Optimization</Link></li>
+            <li><Link to="/mock-interview">Voice Interview Practice</Link></li>
+            <li><Link to="/career-roadmap">Career Roadmaps</Link></li>
+            <li><Link to="/ai-outreach">Outreach & Cover Letters</Link></li>
+            <li><Link to="/self-intro">Self-Introduction Scripts</Link></li>
           </ul>
         </div>
 
         <div>
-          <h3>Contact Us</h3>
+          <h3>Contact</h3>
           <ul>
-            <li><i className="fas fa-envelope"></i> support@smartcareer.com</li>
-            <li><i className="fas fa-phone"></i> +1 (800) 555-SMART</li>
-            <li><i className="fas fa-map-marker-alt"></i> Tech Park, Innovation Hub</li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Mail size={15} color="#38BDF8" />
+              <span>support@smartcareer.com</span>
+            </li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Phone size={15} color="#38BDF8" />
+              <span>+1 (800) 555-SMART</span>
+            </li>
+            <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <MapPin size={15} color="#38BDF8" />
+              <span>Tech Park, Innovation Hub</span>
+            </li>
           </ul>
         </div>
       </div>

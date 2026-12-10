@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { MessageSquare, X, Send, Sparkles } from 'lucide-react';
 
 const QUICK_PROMPTS = [
   'How do I rewrite a weak resume bullet?',
@@ -12,11 +13,11 @@ const CareerCopilot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [engineLabel, setEngineLabel] = useState('AI Coach');
+  const [engineLabel, setEngineLabel] = useState('Career Assistant');
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: 'Hi! I am your **Smart Career Copilot**. Ask me for ATS bullet rewrites, interview prep tips, GitHub portfolio ideas, or offer negotiation scripts!'
+      text: 'Hello. I am your Career Assistant. Ask for ATS bullet rewrites, interview prep tips, GitHub portfolio ideas, or offer negotiation advice.'
     }
   ]);
   const location = useLocation();
@@ -48,7 +49,7 @@ const CareerCopilot = () => {
       const data = await res.json();
       if (res.ok && data.success && data.reply) {
         if (data.engine?.provider) {
-          setEngineLabel(data.engine.geminiConfigured ? 'Gemini LLM' : 'NLP Coach');
+          setEngineLabel(data.engine.geminiConfigured ? 'Gemini LLM' : 'NLP Assistant');
         }
         setMessages(prev => [...prev, { role: 'assistant', text: data.reply }]);
         return;
@@ -56,10 +57,10 @@ const CareerCopilot = () => {
       throw new Error('Copilot endpoint failed');
     } catch {
       const fallback = trimmed.toLowerCase().includes('resume') || trimmed.toLowerCase().includes('bullet')
-        ? 'Tip: Use the Google XYZ formula — "Accomplished [X] as measured by [Y], by doing [Z]". Visit ATS Scanner (/ats-resume) to auto-rewrite any bullet!'
+        ? 'Use the Google XYZ formula: "Accomplished [X] as measured by [Y], by doing [Z]". Visit ATS Scanner (/ats-resume) to rewrite bullets directly.'
         : trimmed.toLowerCase().includes('salary') || trimmed.toLowerCase().includes('offer')
-        ? 'Tip: Always negotiate total compensation (base + bonus + equity) after getting a written offer, anchored on market bands and project impact.'
-        : 'Great question! Use Voice Mock Interview (/mock-interview) for spoken technical drills, ATS Scanner (/ats-resume) for keyword scoring, and Dashboard (/dashboard) to track applications.';
+        ? 'Always negotiate total compensation (base + bonus + equity) after receiving a written offer, anchored on market bands and measurable impact.'
+        : 'Use Mock Interview (/mock-interview) for spoken practice, ATS Scanner (/ats-resume) for keyword scoring, and Dashboard (/dashboard) to track applications.';
       setMessages(prev => [...prev, { role: 'assistant', text: fallback }]);
     } finally {
       setLoading(false);
@@ -72,48 +73,63 @@ const CareerCopilot = () => {
         <div style={{
           width: '360px',
           maxWidth: 'calc(100vw - 32px)',
-          height: '490px',
+          height: '485px',
           background: '#0B172B',
-          border: '1px solid rgba(55, 213, 255, 0.45)',
-          borderRadius: '20px',
-          boxShadow: '0 20px 50px rgba(0, 0, 0, 0.65), 0 0 30px rgba(22, 139, 255, 0.25)',
+          border: '1px solid rgba(148, 163, 184, 0.28)',
+          borderRadius: '16px',
+          boxShadow: '0 20px 48px rgba(5, 11, 24, 0.7)',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
-          marginBottom: '14px'
+          marginBottom: '12px'
         }}>
-          {/* Header */}
           <div style={{
-            background: 'linear-gradient(135deg, #168BFF 0%, #7655FF 100%)',
+            background: '#132238',
+            borderBottom: '1px solid rgba(148, 163, 184, 0.18)',
             padding: '14px 18px',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            color: '#fff'
+            color: '#F8FAFC'
           }}>
-            <div>
-              <div style={{ fontWeight: 800, fontSize: '0.98rem' }}>🤖 AI Career Copilot</div>
-              <div style={{ fontSize: '0.72rem', opacity: 0.9 }}>Engine: {engineLabel}</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '8px',
+                background: 'rgba(37, 99, 235, 0.2)',
+                color: '#38BDF8',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}>
+                <Sparkles size={16} />
+              </div>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Career Assistant</div>
+                <div style={{ fontSize: '0.72rem', color: '#94A3B8' }}>{engineLabel}</div>
+              </div>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
               style={{
-                background: 'rgba(255, 255, 255, 0.2)',
+                background: 'rgba(148, 163, 184, 0.14)',
                 border: 'none',
-                color: '#fff',
+                color: '#CBD5E1',
                 width: '28px',
                 height: '28px',
-                borderRadius: '50%',
+                borderRadius: '8px',
                 cursor: 'pointer',
-                fontWeight: 700
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
               }}
             >
-              ✕
+              <X size={15} />
             </button>
           </div>
 
-          {/* Messages */}
           <div style={{ flex: 1, overflowY: 'auto', padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {messages.map((m, idx) => (
               <div
@@ -121,13 +137,11 @@ const CareerCopilot = () => {
                 style={{
                   alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start',
                   maxWidth: '86%',
-                  background: m.role === 'user'
-                    ? 'linear-gradient(135deg, #168BFF 0%, #4f46e5 100%)'
-                    : 'rgba(23, 40, 63, 0.95)',
-                  color: '#f8fafc',
-                  border: m.role === 'user' ? 'none' : '1px solid rgba(55, 213, 255, 0.22)',
+                  background: m.role === 'user' ? '#2563EB' : '#132238',
+                  color: '#F8FAFC',
+                  border: m.role === 'user' ? 'none' : '1px solid rgba(148, 163, 184, 0.2)',
                   padding: '10px 14px',
-                  borderRadius: m.role === 'user' ? '14px 14px 4px 14px' : '14px 14px 14px 4px',
+                  borderRadius: m.role === 'user' ? '12px 12px 2px 12px' : '12px 12px 12px 2px',
                   fontSize: '0.86rem',
                   lineHeight: '1.5',
                   whiteSpace: 'pre-wrap'
@@ -137,15 +151,14 @@ const CareerCopilot = () => {
               </div>
             ))}
             {loading && (
-              <div style={{ alignSelf: 'flex-start', color: '#37D5FF', fontSize: '0.82rem', padding: '6px 10px' }}>
-                ⚡ Thinking...
+              <div style={{ alignSelf: 'flex-start', color: '#38BDF8', fontSize: '0.82rem', padding: '6px 10px' }}>
+                Generating response...
               </div>
             )}
             <div ref={bottomRef} />
           </div>
 
-          {/* Quick Prompt Chips */}
-          <div style={{ padding: '6px 12px', display: 'flex', gap: '6px', overflowX: 'auto', borderTop: '1px solid rgba(82, 106, 137, 0.2)' }}>
+          <div style={{ padding: '8px 12px', display: 'flex', gap: '6px', overflowX: 'auto', borderTop: '1px solid rgba(148, 163, 184, 0.14)' }}>
             {QUICK_PROMPTS.map((q, i) => (
               <button
                 key={i}
@@ -153,9 +166,9 @@ const CareerCopilot = () => {
                 onClick={() => sendMessage(q)}
                 style={{
                   whiteSpace: 'nowrap',
-                  background: 'rgba(22, 139, 255, 0.14)',
-                  color: '#37D5FF',
-                  border: '1px solid rgba(55, 213, 255, 0.3)',
+                  background: 'rgba(37, 99, 235, 0.14)',
+                  color: '#38BDF8',
+                  border: '1px solid rgba(56, 189, 248, 0.25)',
                   borderRadius: '14px',
                   padding: '4px 10px',
                   fontSize: '0.73rem',
@@ -167,62 +180,57 @@ const CareerCopilot = () => {
             ))}
           </div>
 
-          {/* Input Bar */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               sendMessage();
             }}
-            style={{ padding: '10px 12px', display: 'flex', gap: '8px', background: '#091324', borderTop: '1px solid rgba(82, 106, 137, 0.25)' }}
+            style={{ padding: '10px 12px', display: 'flex', gap: '8px', background: '#0F1D32', borderTop: '1px solid rgba(148, 163, 184, 0.16)' }}
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask career AI anything..."
+              placeholder="Ask a career question..."
               style={{ height: '40px', padding: '8px 12px', fontSize: '0.86rem' }}
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               style={{
-                background: 'linear-gradient(135deg, #168BFF 0%, #7655FF 100%)',
-                color: '#fff',
+                background: '#2563EB',
+                color: '#FFFFFF',
                 border: 'none',
                 borderRadius: '10px',
-                padding: '0 16px',
-                fontWeight: 700,
-                cursor: 'pointer'
+                padding: '0 14px',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
               }}
             >
-              Send
+              <Send size={16} />
             </button>
           </form>
         </div>
       )}
 
-      {/* Floating Toggle Button */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        title="Open AI Career Copilot"
+        title="Open Career Assistant"
+        className="btn"
         style={{
-          background: 'linear-gradient(135deg, #168BFF 0%, #7655FF 100%)',
-          color: '#fff',
-          border: '1px solid rgba(55, 213, 255, 0.45)',
-          borderRadius: '30px',
-          padding: '12px 20px',
-          fontWeight: 700,
-          fontSize: '0.92rem',
-          cursor: 'pointer',
-          boxShadow: '0 8px 25px rgba(22, 139, 255, 0.5)',
+          borderRadius: '12px',
+          padding: '11px 18px',
+          marginLeft: 'auto',
           display: 'flex',
           alignItems: 'center',
-          gap: '8px',
-          marginLeft: 'auto'
+          gap: '8px'
         }}
       >
-        <span>{isOpen ? '✕ Close Copilot' : '🤖 AI Career Copilot'}</span>
+        {isOpen ? <X size={17} /> : <MessageSquare size={17} />}
+        <span>{isOpen ? 'Close Assistant' : 'Career Assistant'}</span>
       </button>
     </div>
   );

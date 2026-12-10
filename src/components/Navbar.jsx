@@ -1,5 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
+import {
+  ChevronDown,
+  FileSearch,
+  FileText,
+  Mic,
+  Volume2,
+  Map,
+  Briefcase,
+  Send,
+  BarChart3,
+  ArrowRight,
+  LogOut,
+  Menu,
+  X
+} from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,18 +26,14 @@ const Navbar = () => {
 
   useEffect(() => {
     const user = localStorage.getItem('username');
-    if (user) {
-      setUsername(user);
-    }
+    if (user) setUsername(user);
   }, []);
 
-  // Close mobile drawer and dropdowns on route change
   useEffect(() => {
     setIsOpen(false);
     setOpenDropdown(null);
   }, [location.pathname]);
 
-  // Click outside listener to close dropdowns
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (navRef.current && !navRef.current.contains(event.target)) {
@@ -43,7 +54,6 @@ const Navbar = () => {
   const isResumeActive = ['/ats-resume', '/resume-builder'].includes(location.pathname);
   const isInterviewActive = ['/mock-interview', '/self-intro'].includes(location.pathname);
   const isCareerActive = ['/career-roadmap', '/portfolio', '/ai-outreach', '/dashboard'].includes(location.pathname);
-  const isHomeActive = location.pathname === '/';
 
   const toggleDropdown = (menuName) => {
     setOpenDropdown(openDropdown === menuName ? null : menuName);
@@ -52,20 +62,15 @@ const Navbar = () => {
   return (
     <nav className="react-navbar" ref={navRef}>
       <div className="navbar-inner">
-        {/* Brand Logo & Title */}
         <Link to="/" className="logo-container">
           <img src="/logo.png" alt="Smart Career Coach Logo" className="logo-img" />
           <span className="logo-text">Smart Career Coach</span>
         </Link>
 
-        {/* Navigation Links matching Image 1 */}
         <div className={`nav-links ${isOpen ? 'open' : ''}`}>
-          {/* Home */}
           <NavLink
             to="/"
-            className={({ isActive }) =>
-              `nav-link-item ${isActive ? 'nav-item-active' : ''}`
-            }
+            className={({ isActive }) => `nav-link-item ${isActive ? 'nav-item-active' : ''}`}
           >
             Home
           </NavLink>
@@ -83,14 +88,12 @@ const Navbar = () => {
               aria-expanded={openDropdown === 'resume'}
             >
               <span>Resume Suite</span>
-              <i className={`fas fa-chevron-down dropdown-arrow ${openDropdown === 'resume' ? 'arrow-rotate' : ''}`}></i>
+              <ChevronDown size={15} className={`dropdown-arrow ${openDropdown === 'resume' ? 'arrow-rotate' : ''}`} />
             </button>
 
             <div className={`nav-dropdown-menu ${openDropdown === 'resume' ? 'show-menu' : ''}`}>
               <NavLink to="/ats-resume" className="dropdown-link">
-                <div className="dropdown-icon-box">
-                  <i className="fas fa-file-shield"></i>
-                </div>
+                <div className="dropdown-icon-box"><FileSearch size={18} /></div>
                 <div className="dropdown-content">
                   <span className="dropdown-title">ATS Scanner</span>
                   <span className="dropdown-desc">Analyze score & STAR bullet optimization</span>
@@ -98,9 +101,7 @@ const Navbar = () => {
               </NavLink>
 
               <NavLink to="/resume-builder" className="dropdown-link">
-                <div className="dropdown-icon-box">
-                  <i className="fas fa-file-signature"></i>
-                </div>
+                <div className="dropdown-icon-box"><FileText size={18} /></div>
                 <div className="dropdown-content">
                   <span className="dropdown-title">Resume Builder</span>
                   <span className="dropdown-desc">Live generator with print-ready PDF export</span>
@@ -122,24 +123,20 @@ const Navbar = () => {
               aria-expanded={openDropdown === 'interview'}
             >
               <span>Interview Prep</span>
-              <i className={`fas fa-chevron-down dropdown-arrow ${openDropdown === 'interview' ? 'arrow-rotate' : ''}`}></i>
+              <ChevronDown size={15} className={`dropdown-arrow ${openDropdown === 'interview' ? 'arrow-rotate' : ''}`} />
             </button>
 
             <div className={`nav-dropdown-menu ${openDropdown === 'interview' ? 'show-menu' : ''}`}>
               <NavLink to="/mock-interview" className="dropdown-link">
-                <div className="dropdown-icon-box">
-                  <i className="fas fa-microphone"></i>
-                </div>
+                <div className="dropdown-icon-box"><Mic size={18} /></div>
                 <div className="dropdown-content">
                   <span className="dropdown-title">Voice Mock Interview</span>
-                  <span className="dropdown-desc">Simulated technical rounds with speech AI</span>
+                  <span className="dropdown-desc">Simulated technical rounds with speech input</span>
                 </div>
               </NavLink>
 
               <NavLink to="/self-intro" className="dropdown-link">
-                <div className="dropdown-icon-box">
-                  <i className="fas fa-bullhorn"></i>
-                </div>
+                <div className="dropdown-icon-box"><Volume2 size={18} /></div>
                 <div className="dropdown-content">
                   <span className="dropdown-title">Self-Introduction & Pitch</span>
                   <span className="dropdown-desc">60-second elevator speech with audio reader</span>
@@ -161,80 +158,68 @@ const Navbar = () => {
               aria-expanded={openDropdown === 'growth'}
             >
               <span>Career Growth</span>
-              <i className={`fas fa-chevron-down dropdown-arrow ${openDropdown === 'growth' ? 'arrow-rotate' : ''}`}></i>
+              <ChevronDown size={15} className={`dropdown-arrow ${openDropdown === 'growth' ? 'arrow-rotate' : ''}`} />
             </button>
 
             <div className={`nav-dropdown-menu ${openDropdown === 'growth' ? 'show-menu' : ''}`}>
               <NavLink to="/career-roadmap" className="dropdown-link">
-                <div className="dropdown-icon-box">
-                  <i className="fas fa-map-signs"></i>
-                </div>
+                <div className="dropdown-icon-box"><Map size={18} /></div>
                 <div className="dropdown-content">
-                  <span className="dropdown-title">AI Career Roadmap</span>
-                  <span className="dropdown-desc">Personalized milestone progression planner</span>
+                  <span className="dropdown-title">Career Roadmap</span>
+                  <span className="dropdown-desc">Milestone progression planner</span>
                 </div>
               </NavLink>
 
               <NavLink to="/portfolio" className="dropdown-link">
-                <div className="dropdown-icon-box">
-                  <i className="fas fa-briefcase"></i>
-                </div>
+                <div className="dropdown-icon-box"><Briefcase size={18} /></div>
                 <div className="dropdown-content">
                   <span className="dropdown-title">Developer Portfolio</span>
-                  <span className="dropdown-desc">1-click GitHub sync & public hosting</span>
+                  <span className="dropdown-desc">GitHub sync & recruiter inbox</span>
                 </div>
               </NavLink>
 
               <NavLink to="/ai-outreach" className="dropdown-link">
-                <div className="dropdown-icon-box">
-                  <i className="fas fa-paper-plane"></i>
-                </div>
+                <div className="dropdown-icon-box"><Send size={18} /></div>
                 <div className="dropdown-content">
-                  <span className="dropdown-title">AI Cover Letter & Outreach</span>
-                  <span className="dropdown-desc">High-impact emails & LinkedIn messages</span>
+                  <span className="dropdown-title">Cover Letter & Outreach</span>
+                  <span className="dropdown-desc">Cold emails & LinkedIn messages</span>
                 </div>
               </NavLink>
 
               <NavLink to="/dashboard" className="dropdown-link">
-                <div className="dropdown-icon-box">
-                  <i className="fas fa-chart-line"></i>
-                </div>
+                <div className="dropdown-icon-box"><BarChart3 size={18} /></div>
                 <div className="dropdown-content">
-                  <span className="dropdown-title">Career Analytics & Job Tracker</span>
-                  <span className="dropdown-desc">Track applications, ATS trends & readiness</span>
+                  <span className="dropdown-title">Analytics & Job Tracker</span>
+                  <span className="dropdown-desc">Track applications & readiness score</span>
                 </div>
               </NavLink>
             </div>
           </div>
         </div>
 
-        {/* Right Actions Area */}
         <div className="nav-actions">
           {username ? (
             <div className="user-profile-badge">
-              <span className="user-avatar">
-                {username.charAt(0).toUpperCase()}
-              </span>
+              <span className="user-avatar">{username.charAt(0).toUpperCase()}</span>
               <span className="user-name">{username}</span>
               <button onClick={handleLogout} className="logout-btn" title="Sign Out">
-                <i className="fas fa-sign-out-alt"></i>
+                <LogOut size={16} />
               </button>
             </div>
           ) : (
             <Link to="/login" className="nav-signin-btn">
               <span>Sign In</span>
-              <i className="fas fa-arrow-right"></i>
+              <ArrowRight size={16} />
             </Link>
           )}
 
-          {/* Mobile Menu Hamburger Toggle */}
           <button
             type="button"
             className="menu-toggle"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle navigation"
           >
-            <i className={`fas ${isOpen ? 'fa-times' : 'fa-bars'}`}></i>
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>

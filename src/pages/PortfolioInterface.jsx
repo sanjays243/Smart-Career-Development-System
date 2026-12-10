@@ -1,5 +1,19 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import {
+  Briefcase,
+  Github,
+  Check,
+  Plus,
+  Eye,
+  Save,
+  Copy,
+  Inbox,
+  RefreshCw,
+  Trash2,
+  Mail,
+  Send
+} from 'lucide-react';
 
 const PORTFOLIO_TEMPLATES = [
   {
@@ -276,47 +290,23 @@ const PortfolioInterface = () => {
   };
 
   return (
-    <div style={{ padding: '40px 5%', maxWidth: '1200px', margin: '0 auto', color: '#f8fafc' }}>
-      {/* Banner - Deep Indigo & Neon Theme */}
-      <div style={{
-        background: 'linear-gradient(135deg, #181338 0%, #312e81 45%, #4338ca 85%, #6366f1 100%)',
-        color: '#fff',
-        padding: '50px 35px',
-        borderRadius: '24px',
-        textAlign: 'center',
-        marginBottom: '40px',
-        border: '1px solid rgba(99, 102, 241, 0.45)',
-        boxShadow: '0 14px 40px rgba(24, 19, 56, 0.6), 0 0 30px rgba(99, 102, 241, 0.25)'
-      }}>
-        <div style={{
-          display: 'inline-block',
-          background: 'rgba(99, 102, 241, 0.2)',
-          color: '#818cf8',
-          border: '1px solid rgba(165, 180, 252, 0.45)',
-          padding: '6px 20px',
-          borderRadius: '30px',
-          fontSize: '0.85rem',
-          marginBottom: '14px',
-          fontWeight: 700,
-          boxShadow: '0 0 16px rgba(99, 102, 241, 0.3)'
-        }}>
-          ⚡ 1-Click GitHub Sync & Live Recruiter Inbox
+    <div style={{ padding: '40px 5%', maxWidth: '1200px', margin: '0 auto', color: '#F8FAFC' }}>
+      {/* Unified Professional Header */}
+      <div className="pro-banner">
+        <div className="pro-badge">
+          <Briefcase size={15} />
+          <span>GitHub Sync & Live Recruiter Inbox</span>
         </div>
-        <h1 style={{ fontSize: '2.6rem', marginBottom: '12px', fontWeight: 800 }}>Dynamic Developer Portfolio Builder</h1>
-        <p style={{ fontSize: '1.1rem', color: '#e0e7ff', maxWidth: '750px', margin: '0 auto', lineHeight: '1.6' }}>
-          Instantly generate, host, and publish a modern web portfolio with public sharing links and automatic GitHub repository imports.
+        <h1 style={{ fontSize: '2.45rem', marginBottom: '12px', fontWeight: 800 }}>Developer Portfolio Builder</h1>
+        <p style={{ fontSize: '1.05rem', color: '#CBD5E1', maxWidth: '720px', margin: '0 auto', lineHeight: '1.65' }}>
+          Generate, host, and publish a clean developer portfolio with shareable public links and automatic GitHub repository imports.
         </p>
       </div>
 
       {/* GitHub 1-Click Sync Card */}
-      <div style={{
-        background: 'linear-gradient(135deg, rgba(23, 40, 63, 0.9) 0%, rgba(11, 23, 43, 0.95) 100%)',
-        color: '#fff',
+      <div className="dark-card" style={{
+        marginBottom: '36px',
         padding: '28px 32px',
-        borderRadius: '18px',
-        marginBottom: '40px',
-        border: '1px solid rgba(55, 213, 255, 0.25)',
-        boxShadow: '0 8px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(56, 189, 248, 0.1)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -324,47 +314,30 @@ const PortfolioInterface = () => {
         gap: '20px'
       }}>
         <div>
-          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-            ⚡ Instant Profile Auto-Fill
+          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#38BDF8', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <Github size={14} /> Instant Profile Auto-Fill
           </span>
-          <h3 style={{ margin: '6px 0 8px 0', fontSize: '1.45rem', fontWeight: 700, color: '#ffffff' }}>Sync with Your Public GitHub Profile</h3>
-          <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.92rem', maxWidth: '600px', lineHeight: '1.5' }}>
-            Enter your GitHub username to automatically import your bio, avatar, top repositories, star counts, and tech stack in 1 click!
+          <h3 style={{ margin: '6px 0 8px 0', fontSize: '1.35rem', fontWeight: 700, color: '#F8FAFC' }}>Sync with Your Public GitHub Profile</h3>
+          <p style={{ margin: 0, color: '#94A3B8', fontSize: '0.92rem', maxWidth: '580px', lineHeight: '1.5' }}>
+            Enter your GitHub username to import your bio, avatar, top repositories, and tech stack automatically.
           </p>
         </div>
-        <form onSubmit={handleSyncGitHub} style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+        <form onSubmit={handleSyncGitHub} style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
           <input
             type="text"
             value={githubUser}
             onChange={(e) => setGithubUser(e.target.value)}
-            placeholder="e.g. torvalds, sanjay"
-            style={{
-              padding: '12px 18px',
-              borderRadius: '8px',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              background: '#09101f',
-              color: '#ffffff',
-              fontSize: '0.95rem',
-              outline: 'none',
-              width: '210px'
-            }}
+            placeholder="GitHub username"
+            style={{ width: '210px' }}
           />
           <button
             type="submit"
             disabled={syncingGithub}
-            style={{
-              background: 'linear-gradient(135deg, #4f46e5 0%, #3730a3 100%)',
-              color: '#fff',
-              border: 'none',
-              padding: '12px 24px',
-              borderRadius: '8px',
-              fontWeight: 700,
-              fontSize: '0.95rem',
-              cursor: 'pointer',
-              boxShadow: '0 0 15px rgba(79, 70, 229, 0.4)'
-            }}
+            className="btn"
+            style={{ height: '48px' }}
           >
-            {syncingGithub ? 'Syncing...' : '⚡ Import GitHub'}
+            <Github size={16} />
+            <span>{syncingGithub ? 'Syncing...' : 'Import GitHub'}</span>
           </button>
         </form>
       </div>
@@ -539,62 +512,55 @@ const PortfolioInterface = () => {
         </div>
 
         {/* Action Buttons */}
-        <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center' }}>
           <button
             onClick={() => {
               setIsGenerated(true);
               previewRef.current?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="btn"
-            style={{ background: selectedTemplate.accentColor, boxShadow: `0 0 20px ${selectedTemplate.accentColor}55` }}
+            className="btn btn-secondary"
           >
-            🚀 View Live Preview
+            <Eye size={16} />
+            <span>View Live Preview</span>
           </button>
           <button
             onClick={handleSavePortfolio}
             disabled={saving}
             className="btn"
-            style={{ background: 'linear-gradient(135deg, #4f46e5 0%, #6366f1 100%)', boxShadow: '0 4px 15px rgba(79, 70, 229, 0.4)' }}
           >
-            {saving ? 'Publishing...' : '💾 Publish to Cloud & Generate Link'}
+            <Save size={16} />
+            <span>{saving ? 'Publishing...' : 'Publish to Profile & Generate Link'}</span>
           </button>
         </div>
 
         {/* Published Link Notification */}
         {publishedUrl && (
           <div style={{
-            marginTop: '25px',
-            background: 'rgba(16, 185, 129, 0.15)',
-            border: '1px solid rgba(16, 185, 129, 0.4)',
-            padding: '18px 22px',
+            marginTop: '22px',
+            background: '#0B172B',
+            border: '1px solid rgba(56, 189, 248, 0.35)',
+            padding: '16px 20px',
             borderRadius: '12px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
-            gap: '15px'
+            gap: '14px'
           }}>
             <div>
-              <strong style={{ color: '#34d399', fontSize: '0.9rem' }}>🎉 Your portfolio is LIVE and public:</strong>
-              <div style={{ fontSize: '1.05rem', color: '#ffffff', fontWeight: 600, wordBreak: 'break-all', marginTop: '4px' }}>
+              <strong style={{ color: '#38BDF8', fontSize: '0.88rem' }}>Public Portfolio URL:</strong>
+              <div style={{ fontSize: '1rem', color: '#F8FAFC', fontWeight: 600, wordBreak: 'break-all', marginTop: '4px' }}>
                 {publishedUrl}
               </div>
             </div>
             <button
               type="button"
               onClick={copyLink}
-              style={{
-                background: copiedLink ? '#059669' : '#10b981',
-                color: '#fff',
-                border: 'none',
-                padding: '10px 20px',
-                borderRadius: '8px',
-                fontWeight: 700,
-                cursor: 'pointer',
-                boxShadow: '0 0 15px rgba(16, 185, 129, 0.4)'
-              }}
+              className="btn"
+              style={{ padding: '9px 18px', fontSize: '0.88rem' }}
             >
-              {copiedLink ? '✓ Copied!' : '📋 Copy Link'}
+              {copiedLink ? <Check size={15} /> : <Copy size={15} />}
+              <span>{copiedLink ? 'Copied' : 'Copy Link'}</span>
             </button>
           </div>
         )}
@@ -733,16 +699,17 @@ const PortfolioInterface = () => {
             padding: '35px',
             border: '1px solid rgba(255,255,255,0.08)'
           }}>
-            <h3 style={{ fontSize: '1.35rem', color: selectedTemplate.textColor, margin: '0 0 10px 0' }}>
-              📬 Get in Touch / Recruiter Inquiry
+            <h3 style={{ fontSize: '1.35rem', color: selectedTemplate.textColor, margin: '0 0 10px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Mail size={19} color={selectedTemplate.accentColor} />
+              <span>Recruiter Inquiry</span>
             </h3>
             <p style={{ color: selectedTemplate.textColor, opacity: 0.8, fontSize: '0.92rem', marginBottom: '20px' }}>
               Interested in collaborating or discussing an open position? Send a direct message below.
             </p>
 
             {msgSent ? (
-              <div style={{ background: '#dcfce7', color: '#15803d', padding: '16px', borderRadius: '8px', fontWeight: 600 }}>
-                ✓ Message dispatched! Thank you for reaching out to {profile.name}.
+              <div style={{ background: 'rgba(37, 99, 235, 0.16)', color: '#38BDF8', border: '1px solid rgba(56, 189, 248, 0.35)', padding: '16px', borderRadius: '8px', fontWeight: 600 }}>
+                Message delivered to {profile.name}'s Live Recruiter Inbox.
               </div>
             ) : (
               <form onSubmit={handleRecruiterContact}>
@@ -752,7 +719,6 @@ const PortfolioInterface = () => {
                     value={recruiterName}
                     onChange={(e) => setRecruiterName(e.target.value)}
                     placeholder="Your Name / Company"
-                    style={{ padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }}
                     required
                   />
                   <input
@@ -760,7 +726,6 @@ const PortfolioInterface = () => {
                     value={recruiterEmail}
                     onChange={(e) => setRecruiterEmail(e.target.value)}
                     placeholder="Your Work Email"
-                    style={{ padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }}
                     required
                   />
                 </div>
@@ -769,24 +734,16 @@ const PortfolioInterface = () => {
                   value={contactMsg}
                   onChange={(e) => setContactMsg(e.target.value)}
                   placeholder="Tell me about the role, project, or opportunity..."
-                  style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', marginBottom: '15px', resize: 'vertical' }}
+                  style={{ marginBottom: '15px' }}
                   required
                 ></textarea>
                 <button
                   type="submit"
                   disabled={sendingMsg}
-                  style={{
-                    background: selectedTemplate.accentColor,
-                    color: '#fff',
-                    border: 'none',
-                    padding: '12px 28px',
-                    borderRadius: '8px',
-                    fontWeight: 700,
-                    fontSize: '0.95rem',
-                    cursor: 'pointer'
-                  }}
+                  className="btn"
                 >
-                  {sendingMsg ? 'Sending...' : '🚀 Send Message to Candidate'}
+                  <Send size={15} />
+                  <span>{sendingMsg ? 'Sending...' : 'Send Message'}</span>
                 </button>
               </form>
             )}
@@ -794,51 +751,51 @@ const PortfolioInterface = () => {
         </div>
       </div>
       {/* Live Recruiter Inbox Panel */}
-      <div className="dark-card" style={{ marginTop: '40px', borderTop: '4px solid #6366f1' }}>
+      <div className="dark-card" style={{ marginTop: '36px', borderTop: '3px solid #2563EB' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '20px' }}>
           <div>
-            <h3 style={{ fontSize: '1.45rem', color: '#ffffff', margin: 0, fontWeight: 800 }}>
-              📬 Live Recruiter Inbox
+            <h3 style={{ fontSize: '1.35rem', color: '#F8FAFC', margin: 0, fontWeight: 700, display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <Inbox size={20} color="#38BDF8" />
+              <span>Live Recruiter Inbox</span>
               {inboxMessages.filter(m => !m.is_read).length > 0 && (
                 <span style={{
-                  marginLeft: '12px',
-                  background: '#ef4444',
-                  color: '#fff',
-                  fontSize: '0.78rem',
+                  background: '#2563EB',
+                  color: '#FFFFFF',
+                  fontSize: '0.76rem',
                   padding: '3px 10px',
-                  borderRadius: '20px',
-                  verticalAlign: 'middle'
+                  borderRadius: '12px'
                 }}>
                   {inboxMessages.filter(m => !m.is_read).length} New
                 </span>
               )}
             </h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.9rem', margin: '5px 0 0' }}>
-              Messages submitted through your public portfolio contact form appear here in real time.
+            <p style={{ color: '#94A3B8', fontSize: '0.9rem', margin: '5px 0 0' }}>
+              Messages submitted through your public portfolio contact form appear here.
             </p>
           </div>
           <button
             type="button"
             onClick={loadInbox}
             className="btn btn-secondary"
-            style={{ padding: '8px 18px', fontSize: '0.88rem' }}
+            style={{ padding: '8px 16px', fontSize: '0.86rem' }}
           >
-            {loadingInbox ? 'Refreshing...' : '🔄 Refresh Inbox'}
+            <RefreshCw size={14} />
+            <span>{loadingInbox ? 'Refreshing...' : 'Refresh Inbox'}</span>
           </button>
         </div>
 
         {inboxMessages.length === 0 ? (
-          <div style={{ background: '#0B172B', padding: '26px', borderRadius: '12px', textAlign: 'center', color: '#94a3b8', border: '1px solid rgba(99, 102, 241, 0.2)' }}>
-            No recruiter inquiries yet. Test the contact form above to see a live message arrive here!
+          <div style={{ background: '#0B172B', padding: '24px', borderRadius: '12px', textAlign: 'center', color: '#94A3B8', border: '1px solid rgba(148, 163, 184, 0.16)' }}>
+            No recruiter inquiries yet. Submit a test inquiry in the preview form above to see it arrive here.
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {inboxMessages.map(msg => (
               <div key={msg.id} style={{
                 background: '#0B172B',
                 padding: '18px 20px',
                 borderRadius: '12px',
-                border: msg.is_read ? '1px solid rgba(82, 106, 137, 0.25)' : '1px solid rgba(99, 102, 241, 0.55)',
+                border: msg.is_read ? '1px solid rgba(148, 163, 184, 0.16)' : '1px solid rgba(56, 189, 248, 0.45)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'flex-start',
@@ -847,15 +804,15 @@ const PortfolioInterface = () => {
               }}>
                 <div style={{ flex: '1 1 320px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '6px' }}>
-                    <strong style={{ color: '#ffffff', fontSize: '1rem' }}>{msg.recruiter_name || 'Recruiter'}</strong>
-                    <span style={{ color: '#818cf8', fontSize: '0.88rem' }}>({msg.recruiter_email})</span>
+                    <strong style={{ color: '#F8FAFC', fontSize: '0.98rem' }}>{msg.recruiter_name || 'Recruiter'}</strong>
+                    <span style={{ color: '#38BDF8', fontSize: '0.86rem' }}>({msg.recruiter_email})</span>
                     {!msg.is_read && (
-                      <span style={{ background: 'rgba(99, 102, 241, 0.2)', color: '#a5b4fc', padding: '2px 8px', borderRadius: '10px', fontSize: '0.72rem', fontWeight: 700 }}>
+                      <span style={{ background: 'rgba(37, 99, 235, 0.2)', color: '#38BDF8', padding: '2px 8px', borderRadius: '8px', fontSize: '0.72rem', fontWeight: 700 }}>
                         UNREAD
                       </span>
                     )}
                   </div>
-                  <p style={{ margin: 0, color: '#cbd5e1', fontSize: '0.94rem', lineHeight: '1.6' }}>{msg.message}</p>
+                  <p style={{ margin: 0, color: '#CBD5E1', fontSize: '0.94rem', lineHeight: '1.6' }}>{msg.message}</p>
                 </div>
 
                 <div style={{ display: 'flex', gap: '8px' }}>
@@ -863,35 +820,20 @@ const PortfolioInterface = () => {
                     <button
                       type="button"
                       onClick={() => handleMarkRead(msg.id)}
-                      style={{
-                        background: 'rgba(16, 185, 129, 0.18)',
-                        color: '#34d399',
-                        border: '1px solid rgba(16, 185, 129, 0.35)',
-                        padding: '6px 12px',
-                        borderRadius: '8px',
-                        fontSize: '0.82rem',
-                        fontWeight: 600,
-                        cursor: 'pointer'
-                      }}
+                      className="btn btn-secondary"
+                      style={{ padding: '6px 12px', fontSize: '0.82rem' }}
                     >
-                      ✓ Mark Read
+                      <Check size={14} /> Mark Read
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={() => handleDeleteInboxMsg(msg.id)}
-                    style={{
-                      background: 'rgba(239, 68, 68, 0.15)',
-                      color: '#f87171',
-                      border: '1px solid rgba(239, 68, 68, 0.3)',
-                      padding: '6px 12px',
-                      borderRadius: '8px',
-                      fontSize: '0.82rem',
-                      fontWeight: 600,
-                      cursor: 'pointer'
-                    }}
+                    className="btn btn-secondary"
+                    style={{ padding: '6px 10px', fontSize: '0.82rem' }}
+                    title="Delete message"
                   >
-                    Delete
+                    <Trash2 size={14} />
                   </button>
                 </div>
               </div>

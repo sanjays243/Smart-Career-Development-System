@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Send, Mail, Linkedin, FileText, Copy, Check, CheckCircle2, Lightbulb, Sparkles } from 'lucide-react';
 
 const FALLBACK_TEMPLATES = {
   linkedin: ({ candidateName, role, company, skills, highlights }) => ({
@@ -114,68 +115,52 @@ const AiOutreach = () => {
   };
 
   return (
-    <div style={{ padding: '40px 5%', maxWidth: '1150px', margin: '0 auto', color: '#f8fafc' }}>
-      {/* Banner - Electric Cyan Theme */}
-      <div style={{
-        background: 'linear-gradient(135deg, #04243a 0%, #075985 45%, #0284c7 85%, #06b6d4 100%)',
-        color: '#fff',
-        padding: '50px 35px',
-        borderRadius: '24px',
-        textAlign: 'center',
-        marginBottom: '40px',
-        border: '1px solid rgba(6, 182, 212, 0.45)',
-        boxShadow: '0 14px 40px rgba(4, 36, 58, 0.6), 0 0 30px rgba(6, 182, 212, 0.25)'
-      }}>
-        <div style={{
-          display: 'inline-block',
-          background: 'rgba(6, 182, 212, 0.2)',
-          color: '#38bdf8',
-          padding: '6px 20px',
-          borderRadius: '30px',
-          fontSize: '0.85rem',
-          marginBottom: '15px',
-          fontWeight: 700,
-          border: '1px solid rgba(56, 189, 248, 0.45)',
-          boxShadow: '0 0 16px rgba(6, 182, 212, 0.3)'
-        }}>
-          ✉️ High-Conversion Recruiter Outreach Suite
+    <div style={{ padding: '40px 5%', maxWidth: '1150px', margin: '0 auto', color: '#F8FAFC' }}>
+      {/* Unified Professional Header */}
+      <div className="pro-banner">
+        <div className="pro-badge">
+          <Send size={15} />
+          <span>Recruiter Outreach Suite</span>
         </div>
-        <h1 style={{ fontSize: '2.6rem', marginBottom: '12px', fontWeight: 800 }}>
-          AI Cover Letter & Cold Outreach Generator
+        <h1 style={{ fontSize: '2.45rem', marginBottom: '12px', fontWeight: 800 }}>
+          Cover Letter & Cold Outreach Generator
         </h1>
-        <p style={{ fontSize: '1.1rem', color: '#e0f2fe', maxWidth: '750px', margin: '0 auto', lineHeight: '1.6' }}>
-          Craft tailored cold emails, high-acceptance LinkedIn connection requests, and professional cover letters in seconds.
+        <p style={{ fontSize: '1.05rem', color: '#CBD5E1', maxWidth: '720px', margin: '0 auto', lineHeight: '1.65' }}>
+          Craft tailored cold emails, concise LinkedIn connection notes, and formal cover letters in seconds.
         </p>
       </div>
 
       {/* Type Selector Tabs */}
-      <div style={{ display: 'flex', gap: '15px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '35px' }}>
+      <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '32px' }}>
         {[
-          { id: 'cold_email', label: '✉️ Cold Email to Hiring Manager' },
-          { id: 'linkedin', label: '💼 LinkedIn Connection Pitch' },
-          { id: 'cover_letter', label: '📄 Tailored Cover Letter' }
-        ].map((t) => (
+          { id: 'cold_email', label: 'Cold Email to Hiring Manager', Icon: Mail },
+          { id: 'linkedin', label: 'LinkedIn Connection Pitch', Icon: Linkedin },
+          { id: 'cover_letter', label: 'Tailored Cover Letter', Icon: FileText }
+        ].map(({ id, label, Icon }) => (
           <button
-            key={t.id}
+            key={id}
             type="button"
             onClick={() => {
-              setOutreachType(t.id);
-              handleGenerate(t.id);
+              setOutreachType(id);
+              handleGenerate(id);
             }}
             style={{
-              padding: '13px 26px',
-              borderRadius: '25px',
-              border: outreachType === t.id ? '2px solid #06b6d4' : '1px solid rgba(82, 106, 137, 0.35)',
-              background: outreachType === t.id ? 'rgba(6, 182, 212, 0.2)' : 'rgba(23, 40, 63, 0.82)',
-              color: outreachType === t.id ? '#38bdf8' : '#cbd5e1',
-              fontWeight: 700,
-              fontSize: '0.95rem',
+              padding: '12px 22px',
+              borderRadius: '10px',
+              border: outreachType === id ? '1px solid #38BDF8' : '1px solid rgba(148, 163, 184, 0.22)',
+              background: outreachType === id ? 'rgba(37, 99, 235, 0.22)' : '#132238',
+              color: outreachType === id ? '#38BDF8' : '#CBD5E1',
+              fontWeight: 600,
+              fontSize: '0.92rem',
               cursor: 'pointer',
-              boxShadow: outreachType === t.id ? '0 0 20px rgba(6, 182, 212, 0.35)' : 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
               transition: 'all 0.2s ease'
             }}
           >
-            {t.label}
+            <Icon size={16} />
+            <span>{label}</span>
           </button>
         ))}
       </div>
@@ -225,39 +210,32 @@ const AiOutreach = () => {
           onClick={() => handleGenerate()}
           disabled={loading}
           className="btn"
-          style={{
-            width: '100%',
-            padding: '16px',
-            fontSize: '1.05rem',
-            fontWeight: 700,
-            background: 'linear-gradient(135deg, #0284c7 0%, #06b6d4 100%)',
-            boxShadow: '0 4px 18px rgba(6, 182, 212, 0.45)'
-          }}
+          style={{ width: '100%', padding: '15px', fontSize: '1.02rem' }}
         >
-          {loading ? '⚡ Drafting with AI...' : `Generate ${outreachType === 'linkedin' ? 'LinkedIn Note' : outreachType === 'cold_email' ? 'Cold Email Pitch' : 'Cover Letter'}`}
+          <Sparkles size={17} />
+          <span>{loading ? 'Drafting Message...' : `Generate ${outreachType === 'linkedin' ? 'LinkedIn Note' : outreachType === 'cold_email' ? 'Cold Email Pitch' : 'Cover Letter'}`}</span>
         </button>
       </div>
 
       {/* Generated Result Output */}
       {result && (
-        <div className="dark-card" style={{ border: '1px solid rgba(56, 189, 248, 0.35)', boxShadow: '0 10px 35px rgba(0, 0, 0, 0.4), 0 0 25px rgba(56, 189, 248, 0.15)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '22px', flexWrap: 'wrap', gap: '15px' }}>
-            <span style={{ background: 'rgba(56, 189, 248, 0.2)', color: '#38bdf8', padding: '6px 18px', borderRadius: '20px', fontWeight: 700, fontSize: '0.85rem', border: '1px solid rgba(56, 189, 248, 0.4)' }}>
-              ✓ Ready to Send
+        <div className="dark-card" style={{ borderTop: '3px solid #2563EB' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '15px' }}>
+            <span style={{ background: 'rgba(37, 99, 235, 0.18)', color: '#38BDF8', padding: '6px 14px', borderRadius: '8px', fontWeight: 700, fontSize: '0.84rem', border: '1px solid rgba(56, 189, 248, 0.3)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <CheckCircle2 size={15} /> Ready to Send
             </span>
-            <span style={{ fontSize: '0.9rem', color: '#94a3b8' }}>
+            <span style={{ fontSize: '0.88rem', color: '#94A3B8' }}>
               {result.content.length} characters • ~{result.content.split(/\s+/).filter(Boolean).length} words
             </span>
           </div>
 
-          {/* Subject Line */}
           {result.subject && (
             <div style={{
-              background: '#09101f',
-              padding: '18px 22px',
-              borderRadius: '12px',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              marginBottom: '22px',
+              background: '#0B172B',
+              padding: '16px 20px',
+              borderRadius: '10px',
+              border: '1px solid rgba(148, 163, 184, 0.18)',
+              marginBottom: '18px',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
@@ -265,80 +243,66 @@ const AiOutreach = () => {
               gap: '12px'
             }}>
               <div>
-                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase' }}>SUBJECT LINE:</span>
-                <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#f8fafc', marginTop: '4px' }}>
+                <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase' }}>Subject Line</span>
+                <div style={{ fontSize: '1.02rem', fontWeight: 700, color: '#F8FAFC', marginTop: '4px' }}>
                   {result.subject}
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => copyText(result.subject, true)}
-                style={{
-                  background: copiedSubject ? '#10b981' : 'rgba(255, 255, 255, 0.1)',
-                  color: '#fff',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
-                  padding: '7px 16px',
-                  borderRadius: '8px',
-                  fontSize: '0.85rem',
-                  fontWeight: 600,
-                  cursor: 'pointer'
-                }}
+                className="btn btn-secondary"
+                style={{ padding: '7px 14px', fontSize: '0.84rem' }}
               >
-                {copiedSubject ? '✓ Copied' : '📋 Copy Subject'}
+                {copiedSubject ? <Check size={14} /> : <Copy size={14} />}
+                <span>{copiedSubject ? 'Copied' : 'Copy Subject'}</span>
               </button>
             </div>
           )}
 
-          {/* Message Content */}
           <div style={{
-            background: '#09101f',
-            padding: '28px',
-            borderRadius: '14px',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            marginBottom: '25px',
+            background: '#0B172B',
+            padding: '24px',
+            borderRadius: '12px',
+            border: '1px solid rgba(148, 163, 184, 0.18)',
+            marginBottom: '22px',
             position: 'relative'
           }}>
             <button
               type="button"
               onClick={() => copyText(result.content, false)}
+              className="btn"
               style={{
                 position: 'absolute',
                 top: '16px',
                 right: '16px',
-                background: copiedBody ? '#10b981' : '#2563eb',
-                color: '#fff',
-                border: 'none',
-                padding: '9px 18px',
-                borderRadius: '8px',
-                fontSize: '0.88rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                boxShadow: '0 0 15px rgba(37, 99, 235, 0.4)'
+                padding: '8px 16px',
+                fontSize: '0.85rem'
               }}
             >
-              {copiedBody ? '✓ Copied Entire Body!' : '📋 Copy Message'}
+              {copiedBody ? <Check size={15} /> : <Copy size={15} />}
+              <span>{copiedBody ? 'Copied Body' : 'Copy Message'}</span>
             </button>
 
             <pre style={{
               fontFamily: 'inherit',
-              fontSize: '1rem',
-              color: '#f8fafc',
+              fontSize: '0.98rem',
+              color: '#F8FAFC',
               lineHeight: '1.75',
               whiteSpace: 'pre-wrap',
               wordBreak: 'break-word',
-              margin: '35px 0 0 0'
+              margin: '38px 0 0 0'
             }}>
               {result.content}
             </pre>
           </div>
 
-          {/* Pro Tips */}
           {result.tips?.length > 0 && (
-            <div style={{ background: 'rgba(16, 185, 129, 0.12)', borderLeft: '4px solid #10b981', padding: '20px', borderRadius: '10px' }}>
-              <strong style={{ color: '#34d399', fontSize: '0.92rem', display: 'block', marginBottom: '8px' }}>
-                💡 Recruiter Best-Practice Tips:
+            <div style={{ background: '#0B172B', borderLeft: '4px solid #38BDF8', padding: '18px 20px', borderRadius: '10px', border: '1px solid rgba(148, 163, 184, 0.16)', borderLeftWidth: '4px' }}>
+              <strong style={{ color: '#38BDF8', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
+                <Lightbulb size={15} /> Recruiter Best-Practice Tips
               </strong>
-              <ul style={{ margin: 0, paddingLeft: '20px', color: '#a7f3d0', fontSize: '0.9rem', lineHeight: '1.65' }}>
+              <ul style={{ margin: 0, paddingLeft: '20px', color: '#CBD5E1', fontSize: '0.9rem', lineHeight: '1.65', listStyleType: 'disc' }}>
                 {result.tips.map((tip, i) => (
                   <li key={i}>{tip}</li>
                 ))}

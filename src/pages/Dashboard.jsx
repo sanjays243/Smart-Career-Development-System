@@ -1,12 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  BarChart3,
+  Briefcase,
+  FileSearch,
+  Mic,
+  Inbox,
+  TrendingUp,
+  Plus,
+  ExternalLink,
+  Trash2,
+  ArrowRight
+} from 'lucide-react';
 
-const STATUS_META = {
-  Wishlist: { bg: 'rgba(148, 163, 184, 0.18)', color: '#cbd5e1', border: 'rgba(148, 163, 184, 0.35)' },
-  Applied: { bg: 'rgba(22, 139, 255, 0.2)', color: '#37D5FF', border: 'rgba(55, 213, 255, 0.4)' },
-  Interviewing: { bg: 'rgba(245, 158, 11, 0.2)', color: '#fbbf24', border: 'rgba(251, 191, 36, 0.4)' },
-  Offer: { bg: 'rgba(16, 185, 129, 0.2)', color: '#34d399', border: 'rgba(52, 211, 153, 0.45)' },
-  Rejected: { bg: 'rgba(239, 68, 68, 0.18)', color: '#f87171', border: 'rgba(248, 113, 113, 0.35)' }
+const STATUS_BADGE = {
+  Wishlist: { bg: 'rgba(148, 163, 184, 0.14)', color: '#CBD5E1', border: 'rgba(148, 163, 184, 0.28)' },
+  Applied: { bg: 'rgba(37, 99, 235, 0.18)', color: '#38BDF8', border: 'rgba(56, 189, 248, 0.35)' },
+  Interviewing: { bg: 'rgba(56, 189, 248, 0.22)', color: '#F8FAFC', border: 'rgba(56, 189, 248, 0.45)' },
+  Offer: { bg: 'rgba(37, 99, 235, 0.3)', color: '#F8FAFC', border: 'rgba(56, 189, 248, 0.6)' },
+  Rejected: { bg: 'rgba(15, 29, 50, 0.9)', color: '#94A3B8', border: 'rgba(148, 163, 184, 0.22)' }
 };
 
 const Dashboard = () => {
@@ -39,7 +51,6 @@ const Dashboard = () => {
       }
       throw new Error('Summary unavailable');
     } catch {
-      // Resilient localStorage fallback if backend server is offline
       const cachedJobs = JSON.parse(localStorage.getItem('sc_jobs_cache') || '[]');
       const localAts = JSON.parse(localStorage.getItem('sc_ats_history') || '[]');
       const localInterviews = JSON.parse(localStorage.getItem('sc_interview_history') || '[]');
@@ -50,7 +61,7 @@ const Dashboard = () => {
 
       setJobs(cachedJobs);
       setSummary({
-        aiEngine: { provider: 'Built-in NLP Heuristics Engine', geminiConfigured: false },
+        aiEngine: { provider: 'Built-in NLP Engine', geminiConfigured: false },
         databaseMode: 'Offline Browser Cache',
         stats: {
           savedResumes: 0,
@@ -167,89 +178,53 @@ const Dashboard = () => {
 
   const visibleJobs = statusFilter === 'All' ? jobs : jobs.filter(j => j.status === statusFilter);
 
+  const kpiCards = [
+    { label: 'Overall Readiness', value: `${readinessScore}%`, sub: 'Combined ATS, Interview & Activity', Icon: TrendingUp },
+    { label: 'Best ATS Score', value: `${stats.bestAtsScore || 0}%`, sub: `${stats.atsScansCount || 0} scan(s) completed`, Icon: FileSearch },
+    { label: 'Avg Interview Score', value: `${stats.avgInterviewScore || 0}%`, sub: `${stats.interviewsCount || 0} session(s) evaluated`, Icon: Mic },
+    { label: 'Active Applications', value: jobs.length, sub: `${jobs.filter(j => j.status === 'Interviewing').length} interviewing • ${jobs.filter(j => j.status === 'Offer').length} offer(s)`, Icon: Briefcase },
+    { label: 'Recruiter Inbox', value: stats.inboxTotal || 0, sub: `${stats.inboxUnread || 0} unread message(s)`, Icon: Inbox }
+  ];
+
   return (
-    <div style={{ padding: '40px 5%', maxWidth: '1280px', margin: '0 auto', color: '#f8fafc' }}>
-      {/* Header Banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #0b172b 0%, #17283f 45%, #168bff 90%, #37d5ff 100%)',
-        color: '#fff',
-        padding: '48px 35px',
-        borderRadius: '24px',
-        textAlign: 'center',
-        marginBottom: '35px',
-        border: '1px solid rgba(55, 213, 255, 0.45)',
-        boxShadow: '0 14px 40px rgba(11, 23, 43, 0.65), 0 0 30px rgba(22, 139, 255, 0.25)'
-      }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '10px',
-          background: 'rgba(11, 23, 43, 0.55)',
-          color: '#37D5FF',
-          padding: '6px 20px',
-          borderRadius: '30px',
-          fontSize: '0.85rem',
-          marginBottom: '14px',
-          fontWeight: 700,
-          border: '1px solid rgba(55, 213, 255, 0.45)'
-        }}>
-          <span>📊 Career Command Center</span>
-          <span>•</span>
-          <span>AI Engine: {summary?.aiEngine?.geminiConfigured ? 'Gemini LLM Active' : 'NLP Heuristics Active'}</span>
+    <div style={{ padding: '40px 5%', maxWidth: '1280px', margin: '0 auto', color: '#F8FAFC' }}>
+      {/* Unified Professional Header */}
+      <div className="pro-banner">
+        <div className="pro-badge">
+          <BarChart3 size={15} />
+          <span>Career Command Center • {summary?.aiEngine?.geminiConfigured ? 'Gemini LLM Active' : 'NLP Engine Active'}</span>
         </div>
-        <h1 style={{ fontSize: '2.5rem', marginBottom: '10px', fontWeight: 800 }}>
+        <h1 style={{ fontSize: '2.45rem', marginBottom: '12px', fontWeight: 800 }}>
           Career Analytics & Job Application Tracker
         </h1>
-        <p style={{ fontSize: '1.05rem', color: '#e0f2fe', maxWidth: '760px', margin: '0 auto', lineHeight: '1.6' }}>
-          Monitor your ATS readiness, mock interview trajectory, roadmap milestones, recruiter inbox, and live job application pipeline in one place.
+        <p style={{ fontSize: '1.05rem', color: '#CBD5E1', maxWidth: '740px', margin: '0 auto', lineHeight: '1.65' }}>
+          Monitor ATS readiness, mock interview scores, portfolio inquiries, and your active job application pipeline in one place.
         </p>
       </div>
 
-      {/* KPI Metrics Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))', gap: '20px', marginBottom: '35px' }}>
-        <div className="dark-card" style={{ padding: '24px', borderTop: '4px solid #37D5FF' }}>
-          <div style={{ fontSize: '0.8rem', color: '#849BB8', fontWeight: 700, textTransform: 'uppercase' }}>Overall Readiness</div>
-          <div style={{ fontSize: '2.4rem', fontWeight: 800, color: '#37D5FF', marginTop: '6px' }}>{readinessScore}%</div>
-          <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginTop: '4px' }}>Combined ATS, Voice & Activity</div>
-        </div>
-
-        <div className="dark-card" style={{ padding: '24px', borderTop: '4px solid #2563eb' }}>
-          <div style={{ fontSize: '0.8rem', color: '#849BB8', fontWeight: 700, textTransform: 'uppercase' }}>Best ATS Score</div>
-          <div style={{ fontSize: '2.4rem', fontWeight: 800, color: '#60a5fa', marginTop: '6px' }}>{stats.bestAtsScore || 0}%</div>
-          <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginTop: '4px' }}>{stats.atsScansCount || 0} resume scan(s) completed</div>
-        </div>
-
-        <div className="dark-card" style={{ padding: '24px', borderTop: '4px solid #10b981' }}>
-          <div style={{ fontSize: '0.8rem', color: '#849BB8', fontWeight: 700, textTransform: 'uppercase' }}>Avg Interview Score</div>
-          <div style={{ fontSize: '2.4rem', fontWeight: 800, color: '#34d399', marginTop: '6px' }}>{stats.avgInterviewScore || 0}%</div>
-          <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginTop: '4px' }}>{stats.interviewsCount || 0} voice round(s) evaluated</div>
-        </div>
-
-        <div className="dark-card" style={{ padding: '24px', borderTop: '4px solid #f59e0b' }}>
-          <div style={{ fontSize: '0.8rem', color: '#849BB8', fontWeight: 700, textTransform: 'uppercase' }}>Active Applications</div>
-          <div style={{ fontSize: '2.4rem', fontWeight: 800, color: '#fbbf24', marginTop: '6px' }}>{jobs.length}</div>
-          <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginTop: '4px' }}>
-            {jobs.filter(j => j.status === 'Interviewing').length} interviewing • {jobs.filter(j => j.status === 'Offer').length} offer(s)
+      {/* KPI Metrics Grid - Unified 4-Color System */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))', gap: '18px', marginBottom: '32px' }}>
+        {kpiCards.map(({ label, value, sub, Icon }) => (
+          <div key={label} className="dark-card" style={{ padding: '22px', borderTop: '3px solid #2563EB' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontSize: '0.78rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>{label}</span>
+              <Icon size={16} color="#38BDF8" />
+            </div>
+            <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#38BDF8', marginTop: '8px' }}>{value}</div>
+            <div style={{ fontSize: '0.82rem', color: '#CBD5E1', marginTop: '4px' }}>{sub}</div>
           </div>
-        </div>
-
-        <div className="dark-card" style={{ padding: '24px', borderTop: '4px solid #8b5cf6' }}>
-          <div style={{ fontSize: '0.8rem', color: '#849BB8', fontWeight: 700, textTransform: 'uppercase' }}>Recruiter Inbox</div>
-          <div style={{ fontSize: '2.4rem', fontWeight: 800, color: '#c084fc', marginTop: '6px' }}>{stats.inboxTotal || 0}</div>
-          <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginTop: '4px' }}>
-            {stats.inboxUnread || 0} unread inquiry message(s)
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Job Application Tracker */}
-      <div className="dark-card" style={{ marginBottom: '35px' }}>
+      <div className="dark-card" style={{ marginBottom: '32px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '22px' }}>
           <div>
-            <h2 style={{ fontSize: '1.5rem', color: '#ffffff', fontWeight: 800, margin: 0 }}>
-              📌 Job Application Pipeline Tracker
+            <h2 style={{ fontSize: '1.4rem', color: '#F8FAFC', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Briefcase size={19} color="#38BDF8" />
+              <span>Job Application Pipeline</span>
             </h2>
-            <p style={{ color: '#94a3b8', fontSize: '0.9rem', margin: '4px 0 0' }}>
+            <p style={{ color: '#94A3B8', fontSize: '0.9rem', margin: '4px 0 0' }}>
               Log roles you applied for and update interview stages in real time.
             </p>
           </div>
@@ -261,12 +236,12 @@ const Dashboard = () => {
                 onClick={() => setStatusFilter(stage)}
                 style={{
                   padding: '6px 14px',
-                  borderRadius: '20px',
-                  border: statusFilter === stage ? '1px solid #37D5FF' : '1px solid rgba(82, 106, 137, 0.4)',
-                  background: statusFilter === stage ? 'rgba(22, 139, 255, 0.25)' : '#0B172B',
-                  color: statusFilter === stage ? '#37D5FF' : '#cbd5e1',
+                  borderRadius: '8px',
+                  border: statusFilter === stage ? '1px solid #38BDF8' : '1px solid rgba(148, 163, 184, 0.24)',
+                  background: statusFilter === stage ? 'rgba(37, 99, 235, 0.22)' : '#0B172B',
+                  color: statusFilter === stage ? '#38BDF8' : '#CBD5E1',
                   fontSize: '0.82rem',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   cursor: 'pointer'
                 }}
               >
@@ -279,10 +254,10 @@ const Dashboard = () => {
         {/* Add Application Form */}
         <form onSubmit={handleAddJob} style={{
           background: '#0B172B',
-          padding: '22px',
-          borderRadius: '14px',
-          border: '1px solid rgba(55, 213, 255, 0.16)',
-          marginBottom: '24px'
+          padding: '20px',
+          borderRadius: '12px',
+          border: '1px solid rgba(148, 163, 184, 0.18)',
+          marginBottom: '22px'
         }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px', marginBottom: '14px' }}>
             <div>
@@ -316,53 +291,55 @@ const Dashboard = () => {
             </div>
             <div>
               <label>Notes / Next Step</label>
-              <input type="text" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Referral sent, DSA round Friday" />
+              <input type="text" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Referral sent, technical round Friday" />
             </div>
-            <button type="submit" disabled={addingJob} className="btn" style={{ height: '48px', borderRadius: '10px' }}>
-              {addingJob ? 'Saving...' : '+ Add Application'}
+            <button type="submit" disabled={addingJob} className="btn" style={{ height: '48px' }}>
+              <Plus size={16} />
+              <span>{addingJob ? 'Saving...' : 'Add Application'}</span>
             </button>
           </div>
         </form>
 
         {/* Applications List */}
         {loading ? (
-          <p style={{ color: '#94a3b8' }}>Loading career pipeline...</p>
+          <p style={{ color: '#94A3B8' }}>Loading career pipeline...</p>
         ) : visibleJobs.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '32px', background: '#0B172B', borderRadius: '14px', color: '#94a3b8' }}>
-            No applications in this stage yet. Add your first target company above!
+          <div style={{ textAlign: 'center', padding: '28px', background: '#0B172B', borderRadius: '12px', color: '#94A3B8', border: '1px solid rgba(148, 163, 184, 0.14)' }}>
+            No applications in this stage yet. Add your first target company above.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {visibleJobs.map(job => {
-              const meta = STATUS_META[job.status] || STATUS_META.Applied;
+              const meta = STATUS_BADGE[job.status] || STATUS_BADGE.Applied;
               return (
                 <div key={job.id} style={{
                   background: '#0B172B',
-                  padding: '18px 20px',
+                  padding: '16px 20px',
                   borderRadius: '12px',
-                  border: '1px solid rgba(55, 213, 255, 0.14)',
+                  border: '1px solid rgba(148, 163, 184, 0.16)',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   flexWrap: 'wrap',
-                  gap: '15px'
+                  gap: '14px'
                 }}>
                   <div style={{ flex: '1 1 280px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                      <strong style={{ fontSize: '1.08rem', color: '#ffffff' }}>{job.role}</strong>
-                      <span style={{ color: '#37D5FF', fontWeight: 700 }}>@ {job.company}</span>
+                      <strong style={{ fontSize: '1.04rem', color: '#F8FAFC' }}>{job.role}</strong>
+                      <span style={{ color: '#38BDF8', fontWeight: 700 }}>@ {job.company}</span>
                       {job.salary && (
-                        <span style={{ fontSize: '0.8rem', background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', padding: '2px 10px', borderRadius: '12px', fontWeight: 600 }}>
+                        <span style={{ fontSize: '0.8rem', background: 'rgba(37, 99, 235, 0.16)', color: '#CBD5E1', padding: '2px 10px', borderRadius: '8px', fontWeight: 600 }}>
                           {job.salary}
                         </span>
                       )}
                     </div>
                     {(job.notes || job.job_url) && (
-                      <div style={{ fontSize: '0.86rem', color: '#94a3b8', marginTop: '6px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                        {job.notes && <span>📝 {job.notes}</span>}
+                      <div style={{ fontSize: '0.86rem', color: '#94A3B8', marginTop: '6px', display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+                        {job.notes && <span>{job.notes}</span>}
                         {job.job_url && (
-                          <a href={job.job_url} target="_blank" rel="noreferrer" style={{ color: '#60a5fa' }}>
-                            🔗 View JD
+                          <a href={job.job_url} target="_blank" rel="noreferrer" style={{ color: '#38BDF8', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                            <span>View JD</span>
+                            <ExternalLink size={13} />
                           </a>
                         )}
                       </div>
@@ -374,10 +351,10 @@ const Dashboard = () => {
                       value={job.status}
                       onChange={(e) => handleStatusChange(job.id, e.target.value)}
                       style={{
-                        width: '150px',
+                        width: '148px',
                         height: '38px',
                         padding: '6px 32px 6px 12px',
-                        fontSize: '0.85rem',
+                        fontSize: '0.84rem',
                         fontWeight: 700,
                         backgroundColor: meta.bg,
                         color: meta.color,
@@ -394,18 +371,10 @@ const Dashboard = () => {
                       type="button"
                       onClick={() => handleDeleteJob(job.id)}
                       title="Delete application"
-                      style={{
-                        background: 'rgba(239, 68, 68, 0.15)',
-                        color: '#f87171',
-                        border: '1px solid rgba(239, 68, 68, 0.3)',
-                        borderRadius: '8px',
-                        height: '38px',
-                        padding: '0 12px',
-                        cursor: 'pointer',
-                        fontWeight: 700
-                      }}
+                      className="btn btn-secondary"
+                      style={{ height: '38px', padding: '0 10px' }}
                     >
-                      ✕
+                      <Trash2 size={14} />
                     </button>
                   </div>
                 </div>
@@ -416,23 +385,28 @@ const Dashboard = () => {
       </div>
 
       {/* Recent Activity Split: ATS Scans & Interviews */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '25px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '24px' }}>
         <div className="dark-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <h3 style={{ fontSize: '1.2rem', color: '#60a5fa', margin: 0 }}>🔍 Recent ATS Scans</h3>
-            <Link to="/ats-resume" style={{ fontSize: '0.85rem', color: '#37D5FF', fontWeight: 700 }}>Open Scanner →</Link>
+            <h3 style={{ fontSize: '1.15rem', color: '#F8FAFC', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <FileSearch size={18} color="#38BDF8" /> Recent ATS Scans
+            </h3>
+            <Link to="/ats-resume" style={{ fontSize: '0.85rem', color: '#38BDF8', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <span>Open Scanner</span>
+              <ArrowRight size={14} />
+            </Link>
           </div>
           {(summary?.recentAtsScans || []).length === 0 ? (
-            <p style={{ color: '#94a3b8', fontSize: '0.9rem' }}>No scans recorded yet. Run your first resume check!</p>
+            <p style={{ color: '#94A3B8', fontSize: '0.9rem' }}>No scans recorded yet. Run your first resume check.</p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {summary.recentAtsScans.map((s, idx) => (
-                <div key={idx} style={{ background: '#0B172B', padding: '12px 16px', borderRadius: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div key={idx} style={{ background: '#0B172B', padding: '12px 16px', borderRadius: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: '1px solid rgba(148, 163, 184, 0.14)' }}>
                   <div>
-                    <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.92rem' }}>{s.target_role || s.targetRole || 'Software Developer'}</div>
-                    <div style={{ fontSize: '0.78rem', color: '#849BB8' }}>{s.feedback_level || s.level || 'Evaluated'}</div>
+                    <div style={{ fontWeight: 700, color: '#F8FAFC', fontSize: '0.92rem' }}>{s.target_role || s.targetRole || 'Software Developer'}</div>
+                    <div style={{ fontSize: '0.78rem', color: '#94A3B8' }}>{s.feedback_level || s.level || 'Evaluated'}</div>
                   </div>
-                  <span style={{ fontWeight: 800, fontSize: '1.15rem', color: s.score >= 80 ? '#34d399' : s.score >= 60 ? '#fbbf24' : '#f87171' }}>
+                  <span style={{ fontWeight: 800, fontSize: '1.15rem', color: '#38BDF8' }}>
                     {s.score}%
                   </span>
                 </div>
@@ -443,20 +417,25 @@ const Dashboard = () => {
 
         <div className="dark-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <h3 style={{ fontSize: '1.2rem', color: '#34d399', margin: 0 }}>🎙️ Recent Mock Interviews</h3>
-            <Link to="/mock-interview" style={{ fontSize: '0.85rem', color: '#34d399', fontWeight: 700 }}>Practice Now →</Link>
+            <h3 style={{ fontSize: '1.15rem', color: '#F8FAFC', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Mic size={18} color="#38BDF8" /> Recent Mock Interviews
+            </h3>
+            <Link to="/mock-interview" style={{ fontSize: '0.85rem', color: '#38BDF8', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <span>Practice Now</span>
+              <ArrowRight size={14} />
+            </Link>
           </div>
           {(summary?.recentInterviews || []).length === 0 ? (
-            <p style={{ color: '#94a3b8', fontSize: '0.9rem' }}>No mock rounds completed yet. Launch a voice interview!</p>
+            <p style={{ color: '#94A3B8', fontSize: '0.9rem' }}>No mock rounds completed yet. Launch a voice interview.</p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {summary.recentInterviews.map((iv, idx) => (
-                <div key={idx} style={{ background: '#0B172B', padding: '12px 16px', borderRadius: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div key={idx} style={{ background: '#0B172B', padding: '12px 16px', borderRadius: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: '1px solid rgba(148, 163, 184, 0.14)' }}>
                   <div>
-                    <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.92rem', textTransform: 'uppercase' }}>{iv.domain || 'fullstack'} Track</div>
-                    <div style={{ fontSize: '0.78rem', color: '#849BB8' }}>{iv.total_questions || 3} question(s)</div>
+                    <div style={{ fontWeight: 700, color: '#F8FAFC', fontSize: '0.92rem', textTransform: 'uppercase' }}>{iv.domain || 'fullstack'} Track</div>
+                    <div style={{ fontSize: '0.78rem', color: '#94A3B8' }}>{iv.total_questions || 3} question(s)</div>
                   </div>
-                  <span style={{ fontWeight: 800, fontSize: '1.15rem', color: iv.score >= 75 ? '#34d399' : '#fbbf24' }}>
+                  <span style={{ fontWeight: 800, fontSize: '1.15rem', color: '#38BDF8' }}>
                     {iv.score || iv.overallScore}%
                   </span>
                 </div>

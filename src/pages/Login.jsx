@@ -122,14 +122,7 @@ const Login = () => {
               type="submit"
               className="btn"
               disabled={loading}
-              style={{
-                width: '100%',
-                padding: '13px',
-                fontSize: '1rem',
-                fontWeight: 700,
-                background: 'linear-gradient(135deg, #168BFF 0%, #7655FF 100%)',
-                boxShadow: '0 4px 18px rgba(22, 139, 255, 0.45)'
-              }}
+              style={{ width: '100%', padding: '13px', fontSize: '1rem' }}
             >
               {loading ? 'Signing In...' : 'Sign In'}
             </button>
@@ -139,53 +132,41 @@ const Login = () => {
         {/* Panel Banner */}
         <div style={{
           width: '50%',
-          background: 'linear-gradient(135deg, #0B172B 0%, #17283F 100%)',
-          color: '#fff',
+          background: 'linear-gradient(135deg, #0B172B 0%, #132238 100%)',
+          color: '#F8FAFC',
           padding: '45px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
           alignItems: 'center',
           textAlign: 'center',
-          borderLeft: '1px solid rgba(55, 213, 255, 0.12)'
+          borderLeft: '1px solid rgba(148, 163, 184, 0.18)'
         }}>
-          <img src="/logo.png" alt="Emblem" style={{ width: '65px', height: '65px', marginBottom: '18px', filter: 'drop-shadow(0 0 15px rgba(55, 213, 255, 0.4))' }} />
+          <img src="/logo.png" alt="Emblem" style={{ width: '65px', height: '65px', marginBottom: '18px' }} />
           {!isRightPanelActive ? (
             <>
-              <h2 style={{ fontSize: '1.8rem', marginBottom: '10px', color: '#ffffff', fontWeight: 800 }}>New to Platform?</h2>
-              <p style={{ color: '#cbd5e1', fontSize: '0.92rem', marginBottom: '25px', lineHeight: '1.6' }}>
-                Join to unlock ATS scoring, voice mock interviews, 1-click GitHub portfolio hosting, and cold outreach generators.
+              <h2 style={{ fontSize: '1.75rem', marginBottom: '10px', color: '#F8FAFC', fontWeight: 800 }}>New to Platform?</h2>
+              <p style={{ color: '#CBD5E1', fontSize: '0.92rem', marginBottom: '25px', lineHeight: '1.6' }}>
+                Join to unlock ATS scoring, voice mock interviews, 1-click GitHub portfolio hosting, and job tracking.
               </p>
               <button
                 onClick={() => setIsRightPanelActive(true)}
-                className="btn"
-                style={{
-                  background: 'rgba(55, 213, 255, 0.12)',
-                  border: '1px solid rgba(55, 213, 255, 0.35)',
-                  color: '#37D5FF',
-                  padding: '10px 24px',
-                  fontWeight: 700
-                }}
+                className="btn btn-secondary"
+                style={{ padding: '10px 24px' }}
               >
                 Create Free Account
               </button>
             </>
           ) : (
             <>
-              <h2 style={{ fontSize: '1.8rem', marginBottom: '10px', color: '#ffffff', fontWeight: 800 }}>Welcome Back!</h2>
-              <p style={{ color: '#cbd5e1', fontSize: '0.92rem', marginBottom: '25px', lineHeight: '1.6' }}>
+              <h2 style={{ fontSize: '1.75rem', marginBottom: '10px', color: '#F8FAFC', fontWeight: 800 }}>Welcome Back</h2>
+              <p style={{ color: '#CBD5E1', fontSize: '0.92rem', marginBottom: '25px', lineHeight: '1.6' }}>
                 Already registered? Sign in to access your interview scorecards and career roadmap.
               </p>
               <button
                 onClick={() => setIsRightPanelActive(false)}
-                className="btn"
-                style={{
-                  background: 'rgba(55, 213, 255, 0.12)',
-                  border: '1px solid rgba(55, 213, 255, 0.35)',
-                  color: '#37D5FF',
-                  padding: '10px 24px',
-                  fontWeight: 700
-                }}
+                className="btn btn-secondary"
+                style={{ padding: '10px 24px' }}
               >
                 Sign In Instead
               </button>
@@ -249,14 +230,7 @@ const Login = () => {
                 type="submit"
                 className="btn"
                 disabled={loading}
-                style={{
-                  width: '100%',
-                  padding: '13px',
-                  fontSize: '1rem',
-                  fontWeight: 700,
-                  background: 'linear-gradient(135deg, #168BFF 0%, #7655FF 100%)',
-                  boxShadow: '0 4px 18px rgba(22, 139, 255, 0.45)'
-                }}
+                style={{ width: '100%', padding: '13px', fontSize: '1rem' }}
               >
                 {loading ? 'Creating Account...' : 'Register'}
               </button>

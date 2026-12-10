@@ -1,5 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  FileSearch,
+  Upload,
+  FileText,
+  Sparkles,
+  CheckCircle2,
+  AlertTriangle,
+  Copy,
+  Check,
+  Clock,
+  Lightbulb,
+  Target,
+  BarChart3,
+  ArrowRight
+} from 'lucide-react';
 
 const AtsResume = () => {
   const [file, setFile] = useState(null);
@@ -139,64 +154,38 @@ const AtsResume = () => {
   };
 
   return (
-    <div style={{ padding: '40px 5%', maxWidth: '1240px', margin: '0 auto', color: '#f8fafc' }}>
-      {/* Header Banner - Sapphire Blue matching Image 1 */}
-      <div style={{
-        background: 'linear-gradient(135deg, #091736 0%, #0e2e6d 45%, #1d4ed8 85%, #2563eb 100%)',
-        color: '#fff',
-        padding: '50px 35px',
-        borderRadius: '24px',
-        textAlign: 'center',
-        marginBottom: '40px',
-        border: '1px solid rgba(37, 99, 235, 0.45)',
-        boxShadow: '0 14px 40px rgba(9, 23, 54, 0.6), 0 0 30px rgba(37, 99, 235, 0.25)'
-      }}>
-        <div style={{
-          display: 'inline-block',
-          background: 'rgba(37, 99, 235, 0.2)',
-          color: '#60a5fa',
-          padding: '6px 20px',
-          borderRadius: '30px',
-          fontSize: '0.85rem',
-          marginBottom: '15px',
-          fontWeight: 700,
-          border: '1px solid rgba(96, 165, 250, 0.45)',
-          boxShadow: '0 0 16px rgba(37, 99, 235, 0.3)'
-        }}>
-          🚀 Next-Gen Semantic ATS & STAR Bullet Optimizer
+    <div style={{ padding: '40px 5%', maxWidth: '1240px', margin: '0 auto', color: '#F8FAFC' }}>
+      {/* Unified Professional Header */}
+      <div className="pro-banner">
+        <div className="pro-badge">
+          <FileSearch size={15} />
+          <span>Semantic ATS & STAR Bullet Optimizer</span>
         </div>
-        <h1 style={{ fontSize: '2.6rem', marginBottom: '12px', fontWeight: 800 }}>
-          AI-Powered ATS Resume Analyzer
+        <h1 style={{ fontSize: '2.45rem', marginBottom: '12px', fontWeight: 800 }}>
+          ATS Resume Analyzer
         </h1>
-        <p style={{ fontSize: '1.1rem', color: '#cbd5e1', maxWidth: '750px', margin: '0 auto', lineHeight: '1.6' }}>
-          Evaluate your resume against real applicant tracking systems with multi-pillar scoring: keyword density, STAR impact metrics, and readability.
+        <p style={{ fontSize: '1.05rem', color: '#CBD5E1', maxWidth: '720px', margin: '0 auto', lineHeight: '1.65' }}>
+          Evaluate your resume against applicant tracking systems with multi-pillar scoring: keyword density, STAR impact metrics, and readability.
         </p>
       </div>
 
       {/* Main Upload & Job Description Form */}
-      <div className="dark-card" style={{ marginBottom: '45px' }}>
+      <div className="dark-card" style={{ marginBottom: '36px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', marginBottom: '22px', gap: '15px' }}>
           <div>
-            <h2 style={{ fontSize: '1.7rem', color: '#ffffff', margin: 0, fontWeight: 700 }}>Resume & Target Job Analysis</h2>
-            <p style={{ color: '#94a3b8', fontSize: '0.95rem', margin: '5px 0 0 0' }}>
+            <h2 style={{ fontSize: '1.5rem', color: '#F8FAFC', margin: 0, fontWeight: 700 }}>Resume & Target Job Analysis</h2>
+            <p style={{ color: '#94A3B8', fontSize: '0.94rem', margin: '5px 0 0 0' }}>
               Upload your resume document or paste raw text to inspect keyword alignment.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setUseTextInput(!useTextInput)}
-            style={{
-              background: 'rgba(255, 255, 255, 0.08)',
-              color: '#38bdf8',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
-              padding: '10px 18px',
-              fontSize: '0.88rem',
-              borderRadius: '20px',
-              cursor: 'pointer',
-              fontWeight: 600
-            }}
+            className="btn btn-secondary"
+            style={{ padding: '9px 18px', fontSize: '0.88rem' }}
           >
-            {useTextInput ? '📁 Switch to File Upload' : '📝 Switch to Text Paste'}
+            {useTextInput ? <Upload size={16} /> : <FileText size={16} />}
+            <span>{useTextInput ? 'Switch to File Upload' : 'Switch to Text Paste'}</span>
           </button>
         </div>
 
@@ -280,138 +269,151 @@ const AtsResume = () => {
             type="submit"
             className="btn"
             disabled={analyzing}
-            style={{ width: '100%', padding: '16px', fontSize: '1.1rem', fontWeight: 700 }}
+            style={{ width: '100%', padding: '15px', fontSize: '1.05rem', fontWeight: 700 }}
           >
-            {analyzing ? '⚡ Running Deep ATS Analysis...' : '🔍 Scan & Analyze Resume with AI'}
+            <FileSearch size={18} />
+            <span>{analyzing ? 'Running ATS Analysis...' : 'Scan & Analyze Resume'}</span>
           </button>
         </form>
 
         {/* Results Card */}
         {scoreResult && (
           <div style={{
-            marginTop: '40px',
-            background: '#091122',
-            borderTop: `5px solid ${scoreResult.feedback.color}`,
-            borderRadius: '16px',
-            padding: '35px',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            boxShadow: '0 8px 30px rgba(0, 0, 0, 0.4)'
+            marginTop: '36px',
+            background: '#0B172B',
+            borderTop: '4px solid #2563EB',
+            borderRadius: '14px',
+            padding: '32px',
+            border: '1px solid rgba(148, 163, 184, 0.18)',
+            borderTopWidth: '4px'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px' }}>
               <div>
-                <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase' }}>
-                  OVERALL ATS READINESS SCORE
+                <span style={{ fontSize: '0.82rem', color: '#94A3B8', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase' }}>
+                  Overall ATS Readiness Score
                 </span>
-                <div style={{ fontSize: '3.8rem', fontWeight: 800, color: scoreResult.feedback.color, lineHeight: 1.1 }}>
+                <div style={{ fontSize: '3.6rem', fontWeight: 800, color: '#38BDF8', lineHeight: 1.1 }}>
                   {scoreResult.score}%
                 </div>
-                <div style={{ fontSize: '0.9rem', color: '#64748b', marginTop: '6px' }}>
+                <div style={{ fontSize: '0.9rem', color: '#94A3B8', marginTop: '6px' }}>
                   Document length: ~{scoreResult.wordCount} words
                 </div>
               </div>
               <div style={{
-                background: scoreResult.feedback.color,
-                color: '#fff',
-                padding: '10px 28px',
-                borderRadius: '30px',
+                background: 'rgba(37, 99, 235, 0.2)',
+                color: '#38BDF8',
+                border: '1px solid rgba(56, 189, 248, 0.35)',
+                padding: '10px 24px',
+                borderRadius: '10px',
                 fontWeight: 700,
-                fontSize: '1.1rem',
-                boxShadow: `0 0 20px ${scoreResult.feedback.color}66`
+                fontSize: '1.05rem'
               }}>
                 {scoreResult.feedback.level}
               </div>
             </div>
 
-            <p style={{ fontSize: '1.15rem', color: '#f1f5f9', marginTop: '22px', fontWeight: 600 }}>
+            <p style={{ fontSize: '1.08rem', color: '#F8FAFC', marginTop: '20px', fontWeight: 600 }}>
               {scoreResult.feedback.text}
             </p>
 
             {/* 3 Pillar Score Bars */}
             {scoreResult.feedback.breakdown && (
-              <div style={{ marginTop: '30px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
-                <div style={{ background: '#131f37', padding: '20px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                    <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#e2e8f0' }}>🎯 Keyword Match</span>
-                    <span style={{ fontWeight: 700, color: '#38bdf8' }}>{scoreResult.feedback.breakdown.keywordMatch}%</span>
+              <div style={{ marginTop: '28px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '18px' }}>
+                <div style={{ background: '#132238', padding: '18px', borderRadius: '12px', border: '1px solid rgba(148, 163, 184, 0.16)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', alignItems: 'center' }}>
+                    <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#CBD5E1', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                      <Target size={15} color="#38BDF8" /> Keyword Match
+                    </span>
+                    <span style={{ fontWeight: 700, color: '#38BDF8' }}>{scoreResult.feedback.breakdown.keywordMatch}%</span>
                   </div>
-                  <div style={{ height: '8px', background: '#09101f', borderRadius: '4px', overflow: 'hidden' }}>
-                    <div style={{ width: `${scoreResult.feedback.breakdown.keywordMatch}%`, background: '#38bdf8', height: '100%', boxShadow: '0 0 10px #38bdf8' }}></div>
-                  </div>
-                </div>
-
-                <div style={{ background: '#131f37', padding: '20px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                    <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#e2e8f0' }}>📊 STAR Impact & Metrics</span>
-                    <span style={{ fontWeight: 700, color: '#34d399' }}>{scoreResult.feedback.breakdown.impactAndMetrics}%</span>
-                  </div>
-                  <div style={{ height: '8px', background: '#09101f', borderRadius: '4px', overflow: 'hidden' }}>
-                    <div style={{ width: `${scoreResult.feedback.breakdown.impactAndMetrics}%`, background: '#34d399', height: '100%', boxShadow: '0 0 10px #34d399' }}></div>
+                  <div style={{ height: '7px', background: '#0B172B', borderRadius: '4px', overflow: 'hidden' }}>
+                    <div style={{ width: `${scoreResult.feedback.breakdown.keywordMatch}%`, background: '#2563EB', height: '100%' }}></div>
                   </div>
                 </div>
 
-                <div style={{ background: '#131f37', padding: '20px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                    <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#e2e8f0' }}>📄 ATS Readability</span>
-                    <span style={{ fontWeight: 700, color: '#c084fc' }}>{scoreResult.feedback.breakdown.atsReadability}%</span>
+                <div style={{ background: '#132238', padding: '18px', borderRadius: '12px', border: '1px solid rgba(148, 163, 184, 0.16)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', alignItems: 'center' }}>
+                    <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#CBD5E1', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                      <BarChart3 size={15} color="#38BDF8" /> STAR Impact & Metrics
+                    </span>
+                    <span style={{ fontWeight: 700, color: '#38BDF8' }}>{scoreResult.feedback.breakdown.impactAndMetrics}%</span>
                   </div>
-                  <div style={{ height: '8px', background: '#09101f', borderRadius: '4px', overflow: 'hidden' }}>
-                    <div style={{ width: `${scoreResult.feedback.breakdown.atsReadability}%`, background: '#c084fc', height: '100%', boxShadow: '0 0 10px #c084fc' }}></div>
+                  <div style={{ height: '7px', background: '#0B172B', borderRadius: '4px', overflow: 'hidden' }}>
+                    <div style={{ width: `${scoreResult.feedback.breakdown.impactAndMetrics}%`, background: '#38BDF8', height: '100%' }}></div>
+                  </div>
+                </div>
+
+                <div style={{ background: '#132238', padding: '18px', borderRadius: '12px', border: '1px solid rgba(148, 163, 184, 0.16)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', alignItems: 'center' }}>
+                    <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#CBD5E1', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                      <FileText size={15} color="#38BDF8" /> ATS Readability
+                    </span>
+                    <span style={{ fontWeight: 700, color: '#38BDF8' }}>{scoreResult.feedback.breakdown.atsReadability}%</span>
+                  </div>
+                  <div style={{ height: '7px', background: '#0B172B', borderRadius: '4px', overflow: 'hidden' }}>
+                    <div style={{ width: `${scoreResult.feedback.breakdown.atsReadability}%`, background: '#2563EB', height: '100%' }}></div>
                   </div>
                 </div>
               </div>
             )}
 
             {/* Keyword Pills */}
-            <div style={{ marginTop: '30px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
-              <div style={{ background: '#131f37', padding: '22px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                <h4 style={{ margin: '0 0 14px 0', color: '#34d399', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span>✅</span> Matched Keywords ({scoreResult.feedback.matchedKeywords?.length || 0})
+            <div style={{ marginTop: '24px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '18px' }}>
+              <div style={{ background: '#132238', padding: '20px', borderRadius: '12px', border: '1px solid rgba(148, 163, 184, 0.16)' }}>
+                <h4 style={{ margin: '0 0 14px 0', color: '#38BDF8', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <CheckCircle2 size={17} />
+                  <span>Matched Keywords ({scoreResult.feedback.matchedKeywords?.length || 0})</span>
                 </h4>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {scoreResult.feedback.matchedKeywords?.length > 0 ? (
                     scoreResult.feedback.matchedKeywords.map((kw, i) => (
-                      <span key={i} style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', border: '1px solid rgba(16, 185, 129, 0.3)', padding: '5px 12px', borderRadius: '15px', fontSize: '0.82rem', fontWeight: 600 }}>
+                      <span key={i} style={{ background: 'rgba(37, 99, 235, 0.18)', color: '#F8FAFC', border: '1px solid rgba(56, 189, 248, 0.3)', padding: '5px 12px', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 600 }}>
                         {kw}
                       </span>
                     ))
                   ) : (
-                    <span style={{ color: '#64748b', fontSize: '0.85rem' }}>No core keywords found</span>
+                    <span style={{ color: '#94A3B8', fontSize: '0.85rem' }}>No core keywords found</span>
                   )}
                 </div>
               </div>
 
-              <div style={{ background: '#131f37', padding: '22px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                <h4 style={{ margin: '0 0 14px 0', color: '#f87171', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span>⚠️</span> Missing Priority Keywords ({scoreResult.feedback.missingKeywords?.length || 0})
+              <div style={{ background: '#132238', padding: '20px', borderRadius: '12px', border: '1px solid rgba(148, 163, 184, 0.16)' }}>
+                <h4 style={{ margin: '0 0 14px 0', color: '#F8FAFC', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <AlertTriangle size={17} color="#38BDF8" />
+                  <span>Missing Priority Keywords ({scoreResult.feedback.missingKeywords?.length || 0})</span>
                 </h4>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {scoreResult.feedback.missingKeywords?.length > 0 ? (
                     scoreResult.feedback.missingKeywords.map((kw, i) => (
-                      <span key={i} style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.3)', padding: '5px 12px', borderRadius: '15px', fontSize: '0.82rem', fontWeight: 600 }}>
+                      <span key={i} style={{ background: '#0B172B', color: '#CBD5E1', border: '1px solid rgba(148, 163, 184, 0.25)', padding: '5px 12px', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 600 }}>
                         + {kw}
                       </span>
                     ))
                   ) : (
-                    <span style={{ color: '#34d399', fontSize: '0.85rem' }}>All essential target keywords detected!</span>
+                    <span style={{ color: '#38BDF8', fontSize: '0.85rem' }}>All essential target keywords detected</span>
                   )}
                 </div>
               </div>
             </div>
 
             {/* Strengths & Actionable Tips */}
-            <div style={{ marginTop: '22px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
-              <div style={{ background: '#131f37', padding: '22px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                <h4 style={{ margin: '0 0 12px 0', color: '#38bdf8', fontSize: '1rem' }}>🌟 Strong Signals Detected</h4>
-                <ul style={{ margin: 0, paddingLeft: '20px', color: '#cbd5e1', fontSize: '0.92rem', lineHeight: '1.7' }}>
+            <div style={{ marginTop: '20px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '18px' }}>
+              <div style={{ background: '#132238', padding: '20px', borderRadius: '12px', border: '1px solid rgba(148, 163, 184, 0.16)' }}>
+                <h4 style={{ margin: '0 0 12px 0', color: '#38BDF8', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <CheckCircle2 size={17} /> Strong Signals Detected
+                </h4>
+                <ul style={{ margin: 0, paddingLeft: '20px', color: '#CBD5E1', fontSize: '0.9rem', lineHeight: '1.7', listStyleType: 'disc' }}>
                   {(scoreResult.feedback.strengths || []).map((s, idx) => (
                     <li key={idx}>{s}</li>
                   ))}
                 </ul>
               </div>
 
-              <div style={{ background: '#131f37', padding: '22px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                <h4 style={{ margin: '0 0 12px 0', color: '#fbbf24', fontSize: '1rem' }}>💡 Optimization Checklist</h4>
-                <ul style={{ margin: 0, paddingLeft: '20px', color: '#cbd5e1', fontSize: '0.92rem', lineHeight: '1.7' }}>
+              <div style={{ background: '#132238', padding: '20px', borderRadius: '12px', border: '1px solid rgba(148, 163, 184, 0.16)' }}>
+                <h4 style={{ margin: '0 0 12px 0', color: '#38BDF8', fontSize: '0.96rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Lightbulb size={17} /> Optimization Checklist
+                </h4>
+                <ul style={{ margin: 0, paddingLeft: '20px', color: '#CBD5E1', fontSize: '0.9rem', lineHeight: '1.7', listStyleType: 'disc' }}>
                   {(Array.isArray(scoreResult.feedback.tips) ? scoreResult.feedback.tips : [scoreResult.feedback.tips]).map((tip, idx) => (
                     <li key={idx}>{tip}</li>
                   ))}
@@ -422,21 +424,17 @@ const AtsResume = () => {
         )}
       </div>
 
-      {/* AI Resume Bullet Point Enhancer (STAR Method) */}
-      <div className="dark-card" style={{
-        background: 'linear-gradient(135deg, rgba(19, 31, 55, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%)',
-        border: '1px solid rgba(99, 102, 241, 0.35)',
-        boxShadow: '0 10px 35px rgba(0, 0, 0, 0.4), 0 0 25px rgba(99, 102, 241, 0.15)',
-        marginBottom: '50px'
-      }}>
-        <div style={{ display: 'inline-block', background: 'rgba(99, 102, 241, 0.2)', color: '#818cf8', padding: '5px 14px', borderRadius: '20px', fontSize: '0.82rem', fontWeight: 700, marginBottom: '12px', border: '1px solid rgba(99, 102, 241, 0.4)' }}>
-          ✨ AI RESUME POLISHER
+      {/* Bullet Point Enhancer (STAR Method) */}
+      <div className="dark-card" style={{ marginBottom: '36px' }}>
+        <div className="pro-badge">
+          <Sparkles size={14} />
+          <span>STAR Bullet Enhancer</span>
         </div>
-        <h2 style={{ fontSize: '1.8rem', color: '#ffffff', marginBottom: '10px', fontWeight: 800 }}>
-          One-Click STAR Method Bullet Enhancer
+        <h2 style={{ fontSize: '1.65rem', color: '#F8FAFC', marginBottom: '10px', fontWeight: 800 }}>
+          One-Click STAR Method Bullet Rewriter
         </h2>
-        <p style={{ color: '#94a3b8', fontSize: '0.95rem', marginBottom: '22px', lineHeight: '1.6' }}>
-          Turn passive duties like <em>"worked on backend apis"</em> into recruiter-approved, metric-driven achievements following the <strong>Google XYZ / STAR formula</strong>.
+        <p style={{ color: '#94A3B8', fontSize: '0.94rem', marginBottom: '22px', lineHeight: '1.6' }}>
+          Turn passive duties like <em>"worked on backend apis"</em> into metric-driven achievements following the <strong>Google XYZ / STAR formula</strong>.
         </p>
 
         <form onSubmit={handleEnhanceBullet}>
@@ -447,25 +445,12 @@ const AtsResume = () => {
                 value={rawBullet}
                 onChange={(e) => setRawBullet(e.target.value)}
                 placeholder="Paste any bullet point (e.g. 'created login system with react and express')"
-                style={{
-                  width: '100%',
-                  padding: '14px 18px',
-                  fontSize: '0.95rem'
-                }}
                 required
               />
             </div>
-            <button
-              type="submit"
-              className="btn"
-              disabled={enhancing}
-              style={{
-                background: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
-                padding: '14px 28px',
-                fontSize: '0.95rem'
-              }}
-            >
-              {enhancing ? 'Enhancing with AI...' : '✨ Rewrite with STAR Formula'}
+            <button type="submit" className="btn" disabled={enhancing}>
+              <Sparkles size={16} />
+              <span>{enhancing ? 'Rewriting...' : 'Rewrite with STAR Formula'}</span>
             </button>
           </div>
         </form>
@@ -473,46 +458,41 @@ const AtsResume = () => {
         {enhancedResult && (
           <div style={{
             marginTop: '22px',
-            background: '#09101f',
-            borderLeft: '5px solid #6366f1',
+            background: '#0B172B',
+            borderLeft: '4px solid #2563EB',
             borderRadius: '12px',
-            padding: '24px',
-            border: '1px solid rgba(255, 255, 255, 0.08)'
+            padding: '22px',
+            border: '1px solid rgba(148, 163, 184, 0.18)',
+            borderLeftWidth: '4px'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '10px' }}>
               <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                <span style={{ background: '#6366f1', color: '#fff', padding: '4px 12px', borderRadius: '14px', fontSize: '0.8rem', fontWeight: 700 }}>
+                <span style={{ background: '#2563EB', color: '#FFFFFF', padding: '4px 12px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 700 }}>
                   Action Verb: {enhancedResult.actionVerb}
                 </span>
-                <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
+                <span style={{ fontSize: '0.85rem', color: '#94A3B8' }}>
                   {enhancedResult.formula || 'STAR Formula'}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => copyToClipboard(enhancedResult.improved)}
-                style={{
-                  background: copied ? '#10b981' : 'rgba(255, 255, 255, 0.12)',
-                  color: '#fff',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '0.85rem',
-                  cursor: 'pointer',
-                  fontWeight: 600
-                }}
+                className="btn btn-secondary"
+                style={{ padding: '7px 14px', fontSize: '0.84rem' }}
               >
-                {copied ? '✓ Copied!' : '📋 Copy Bullet'}
+                {copied ? <Check size={15} /> : <Copy size={15} />}
+                <span>{copied ? 'Copied' : 'Copy Bullet'}</span>
               </button>
             </div>
 
-            <p style={{ fontSize: '1.1rem', color: '#f8fafc', fontWeight: 600, margin: '10px 0 12px 0', lineHeight: '1.65' }}>
+            <p style={{ fontSize: '1.05rem', color: '#F8FAFC', fontWeight: 600, margin: '10px 0 12px 0', lineHeight: '1.65' }}>
               • {enhancedResult.improved}
             </p>
 
             {enhancedResult.explanation && (
-              <p style={{ fontSize: '0.88rem', color: '#94a3b8', margin: 0 }}>
-                💡 <em>{enhancedResult.explanation}</em>
+              <p style={{ fontSize: '0.88rem', color: '#94A3B8', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <Lightbulb size={15} color="#38BDF8" />
+                <span>{enhancedResult.explanation}</span>
               </p>
             )}
           </div>
@@ -521,13 +501,15 @@ const AtsResume = () => {
 
       {/* Recent ATS Scan History */}
       {scanHistory.length > 0 && (
-        <div className="dark-card" style={{ borderTop: '4px solid #2563eb' }}>
+        <div className="dark-card" style={{ borderTop: '3px solid #2563EB' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '10px' }}>
-            <h3 style={{ margin: 0, fontSize: '1.35rem', color: '#ffffff', fontWeight: 700 }}>
-              🕒 Recent ATS Scan History
+            <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#F8FAFC', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Clock size={18} color="#38BDF8" />
+              <span>Recent ATS Scan History</span>
             </h3>
-            <Link to="/dashboard" style={{ fontSize: '0.88rem', color: '#60a5fa', fontWeight: 700 }}>
-              Open Full Career Analytics →
+            <Link to="/dashboard" style={{ fontSize: '0.88rem', color: '#38BDF8', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <span>Open Full Career Analytics</span>
+              <ArrowRight size={15} />
             </Link>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
@@ -536,24 +518,20 @@ const AtsResume = () => {
                 background: '#0B172B',
                 padding: '16px',
                 borderRadius: '12px',
-                border: '1px solid rgba(55, 213, 255, 0.14)',
+                border: '1px solid rgba(148, 163, 184, 0.16)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center'
               }}>
                 <div>
-                  <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.95rem' }}>
+                  <div style={{ fontWeight: 700, color: '#F8FAFC', fontSize: '0.94rem' }}>
                     {item.target_role || item.targetRole || 'Software Developer'}
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#849BB8', marginTop: '3px' }}>
+                  <div style={{ fontSize: '0.8rem', color: '#94A3B8', marginTop: '3px' }}>
                     {item.feedback_level || item.feedback?.level || 'Scanned'}
                   </div>
                 </div>
-                <span style={{
-                  fontWeight: 800,
-                  fontSize: '1.25rem',
-                  color: item.score >= 80 ? '#34d399' : item.score >= 60 ? '#fbbf24' : '#f87171'
-                }}>
+                <span style={{ fontWeight: 800, fontSize: '1.2rem', color: '#38BDF8' }}>
                   {item.score}%
                 </span>
               </div>
