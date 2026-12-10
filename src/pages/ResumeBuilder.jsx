@@ -105,17 +105,17 @@ const ResumeBuilder = () => {
   };
 
   return (
-    <div style={{ padding: '40px 5%', maxWidth: '1400px', margin: '0 auto', color: '#F8FAFC' }}>
+    <div style={{ padding: '40px 5%', maxWidth: '1400px', margin: '0 auto', color: '#FAFAFA' }}>
       {/* Unified Professional Header */}
       <div className="pro-banner">
         <div className="pro-badge">
           <FileText size={15} />
           <span>ATS-Formatted Resume Generator</span>
         </div>
-        <h1 style={{ fontSize: '2.45rem', color: '#F8FAFC', fontWeight: 800, marginBottom: '10px' }}>
+        <h1 style={{ fontSize: '2.45rem', color: '#FAFAFA', fontWeight: 800, marginBottom: '10px' }}>
           Live Resume Builder
         </h1>
-        <p style={{ color: '#CBD5E1', fontSize: '1.05rem', marginBottom: '24px', maxWidth: '680px', margin: '0 auto 24px', lineHeight: '1.6' }}>
+        <p style={{ color: '#D4D4D8', fontSize: '1.05rem', marginBottom: '24px', maxWidth: '680px', margin: '0 auto 24px', lineHeight: '1.6' }}>
           Fill in your credentials to generate a real-time, print-ready ATS resume formatted for engineering hiring systems.
         </p>
 
@@ -150,19 +150,19 @@ const ResumeBuilder = () => {
 
       {/* Saved Resumes Library */}
       {savedResumes.length > 0 && (
-        <div className="dark-card" style={{ marginBottom: '30px', padding: '24px', borderTop: '3px solid #2563EB' }}>
+        <div className="dark-card" style={{ marginBottom: '30px', padding: '24px', borderTop: '3px solid #059669' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
-            <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#F8FAFC', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <FolderOpen size={18} color="#38BDF8" />
+            <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#FAFAFA', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <FolderOpen size={18} color="#10B981" />
               <span>Saved Resumes ({savedResumes.length})</span>
             </h3>
-            <span style={{ fontSize: '0.82rem', color: '#94A3B8' }}>Click any saved resume to load & edit</span>
+            <span style={{ fontSize: '0.82rem', color: '#A1A1AA' }}>Click any saved resume to load & edit</span>
           </div>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             {savedResumes.map(item => (
               <div key={item.id} style={{
-                background: '#0B172B',
-                border: editingId === item.id ? '1px solid #38BDF8' : '1px solid rgba(148, 163, 184, 0.2)',
+                background: '#111214',
+                border: editingId === item.id ? '1px solid #10B981' : '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '10px',
                 padding: '9px 14px',
                 display: 'flex',
@@ -175,7 +175,7 @@ const ResumeBuilder = () => {
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: editingId === item.id ? '#38BDF8' : '#F8FAFC',
+                    color: editingId === item.id ? '#10B981' : '#FAFAFA',
                     fontWeight: 600,
                     fontSize: '0.88rem',
                     cursor: 'pointer',
@@ -184,7 +184,7 @@ const ResumeBuilder = () => {
                     gap: '6px'
                   }}
                 >
-                  <FileText size={14} color="#38BDF8" />
+                  <FileText size={14} color="#10B981" />
                   <span>{item.title}</span>
                 </button>
                 <button
@@ -192,8 +192,8 @@ const ResumeBuilder = () => {
                   onClick={() => handleDeleteResume(item.id)}
                   title="Delete resume"
                   style={{
-                    background: 'rgba(148, 163, 184, 0.14)',
-                    color: '#CBD5E1',
+                    background: 'rgba(255, 255, 255, 0.08)',
+                    color: '#D4D4D8',
                     border: 'none',
                     borderRadius: '6px',
                     padding: '4px 6px',
@@ -213,79 +213,79 @@ const ResumeBuilder = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(460px, 1fr))', gap: '30px', alignItems: 'start' }}>
         {/* Form Inputs in Dark Card */}
         <div className="dark-card">
-          <h2 style={{ fontSize: '1.3rem', color: '#38bdf8', marginBottom: '20px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '10px', fontWeight: 700 }}>
+          <h2 style={{ fontSize: '1.3rem', color: '#10B981', marginBottom: '20px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '10px', fontWeight: 700 }}>
             1. Personal Details
           </h2>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '15px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>First Name</label>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>First Name</label>
               <input type="text" name="firstname" value={formData.firstname} onChange={handleChange} />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Last Name</label>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Last Name</label>
               <input type="text" name="lastname" value={formData.lastname} onChange={handleChange} />
             </div>
           </div>
 
           <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Job Title / Designation</label>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Job Title / Designation</label>
             <input type="text" name="designation" value={formData.designation} onChange={handleChange} />
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '15px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Email</label>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Email</label>
               <input type="email" name="email" value={formData.email} onChange={handleChange} />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Phone</label>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Phone</label>
               <input type="text" name="phone" value={formData.phone} onChange={handleChange} />
             </div>
           </div>
 
           <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Address / Location</label>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Address / Location</label>
             <input type="text" name="address" value={formData.address} onChange={handleChange} />
           </div>
 
           <div style={{ marginBottom: '25px' }}>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Professional Summary</label>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Professional Summary</label>
             <textarea name="summary" rows="3" value={formData.summary} onChange={handleChange}></textarea>
           </div>
 
-          <h2 style={{ fontSize: '1.3rem', color: '#38bdf8', marginBottom: '20px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '10px', fontWeight: 700 }}>
+          <h2 style={{ fontSize: '1.3rem', color: '#10B981', marginBottom: '20px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '10px', fontWeight: 700 }}>
             2. Experience & Education
           </h2>
 
           <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Experience Position & Company</label>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Experience Position & Company</label>
             <input type="text" name="experienceTitle" value={formData.experienceTitle} onChange={handleChange} placeholder="Position" style={{ marginBottom: '8px' }} />
             <input type="text" name="experienceCompany" value={formData.experienceCompany} onChange={handleChange} placeholder="Company" />
           </div>
 
           <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Duration</label>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Duration</label>
             <input type="text" name="experienceDuration" value={formData.experienceDuration} onChange={handleChange} placeholder="e.g. 2022 - Present" />
           </div>
 
           <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Experience Description</label>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Experience Description</label>
             <textarea name="experienceDescription" rows="2" value={formData.experienceDescription} onChange={handleChange}></textarea>
           </div>
 
           <div style={{ marginBottom: '25px' }}>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Degree & University</label>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Degree & University</label>
             <input type="text" name="educationDegree" value={formData.educationDegree} onChange={handleChange} placeholder="Degree" style={{ marginBottom: '8px' }} />
             <input type="text" name="educationSchool" value={formData.educationSchool} onChange={handleChange} placeholder="School / University" />
           </div>
 
-          <h2 style={{ fontSize: '1.3rem', color: '#38bdf8', marginBottom: '20px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '10px', fontWeight: 700 }}>
+          <h2 style={{ fontSize: '1.3rem', color: '#10B981', marginBottom: '20px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '10px', fontWeight: 700 }}>
             3. Skills & Achievements
           </h2>
 
           <div style={{ marginBottom: '25px' }}>
-            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Skills (comma separated)</label>
+            <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Skills (comma separated)</label>
             <input type="text" name="skills" value={formData.skills} onChange={handleChange} />
           </div>
 
@@ -302,7 +302,7 @@ const ResumeBuilder = () => {
         {/* Live Resume Preview Card */}
         <div style={{
           background: '#FFFFFF',
-          color: '#1E293B',
+          color: '#18181B',
           padding: '40px',
           borderRadius: '16px',
           boxShadow: '0 12px 40px rgba(0, 0, 0, 0.35)',
@@ -310,21 +310,21 @@ const ResumeBuilder = () => {
           top: '100px'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-            <span style={{ background: '#EFF6FF', color: '#2563EB', padding: '4px 12px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ background: '#ECFDF5', color: '#059669', padding: '4px 12px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               <FileText size={13} />
               ATS-OPTIMIZED DOCUMENT PREVIEW
             </span>
-            <span style={{ fontSize: '0.75rem', color: '#64748B' }}>Ready for PDF Export</span>
+            <span style={{ fontSize: '0.75rem', color: '#52525B' }}>Ready for PDF Export</span>
           </div>
-          <div style={{ borderBottom: '2px solid #2563eb', paddingBottom: '20px', marginBottom: '25px' }}>
-            <h1 style={{ fontSize: '2.2rem', color: '#1e293b', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 800 }}>
+          <div style={{ borderBottom: '2px solid #059669', paddingBottom: '20px', marginBottom: '25px' }}>
+            <h1 style={{ fontSize: '2.2rem', color: '#18181B', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 800 }}>
               {formData.firstname} {formData.lastname}
             </h1>
-            <h3 style={{ color: '#3e61ad', fontSize: '1.1rem', fontWeight: 600, marginTop: '4px' }}>
+            <h3 style={{ color: '#059669', fontSize: '1.1rem', fontWeight: 600, marginTop: '4px' }}>
               {formData.designation}
             </h3>
 
-            <div style={{ marginTop: '12px', fontSize: '0.88rem', color: '#64748b', display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
+            <div style={{ marginTop: '12px', fontSize: '0.88rem', color: '#52525B', display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
               <span><i className="fas fa-envelope"></i> {formData.email}</span>
               <span><i className="fas fa-phone"></i> {formData.phone}</span>
               <span><i className="fas fa-map-marker-alt"></i> {formData.address}</span>
@@ -334,44 +334,44 @@ const ResumeBuilder = () => {
           {/* Summary */}
           {formData.summary && (
             <div style={{ marginBottom: '20px' }}>
-              <h4 style={{ fontSize: '1rem', color: '#1e293b', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid #cbd5e1', paddingBottom: '4px', marginBottom: '8px' }}>
+              <h4 style={{ fontSize: '1rem', color: '#18181B', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid #E4E4E7', paddingBottom: '4px', marginBottom: '8px' }}>
                 Professional Summary
               </h4>
-              <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: '1.6' }}>{formData.summary}</p>
+              <p style={{ fontSize: '0.92rem', color: '#3F3F46', lineHeight: '1.6' }}>{formData.summary}</p>
             </div>
           )}
 
           {/* Experience */}
           <div style={{ marginBottom: '20px' }}>
-            <h4 style={{ fontSize: '1rem', color: '#1e293b', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid #cbd5e1', paddingBottom: '4px', marginBottom: '8px' }}>
+            <h4 style={{ fontSize: '1rem', color: '#18181B', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid #E4E4E7', paddingBottom: '4px', marginBottom: '8px' }}>
               Work Experience
             </h4>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-              <strong style={{ fontSize: '0.98rem', color: '#1e293b' }}>{formData.experienceTitle}</strong>
-              <span style={{ fontSize: '0.85rem', color: '#64748b' }}>{formData.experienceDuration}</span>
+              <strong style={{ fontSize: '0.98rem', color: '#18181B' }}>{formData.experienceTitle}</strong>
+              <span style={{ fontSize: '0.85rem', color: '#52525B' }}>{formData.experienceDuration}</span>
             </div>
-            <div style={{ fontSize: '0.9rem', color: '#3e61ad', fontWeight: 500, marginBottom: '6px' }}>{formData.experienceCompany}</div>
-            <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: '1.5' }}>{formData.experienceDescription}</p>
+            <div style={{ fontSize: '0.9rem', color: '#059669', fontWeight: 500, marginBottom: '6px' }}>{formData.experienceCompany}</div>
+            <p style={{ fontSize: '0.9rem', color: '#3F3F46', lineHeight: '1.5' }}>{formData.experienceDescription}</p>
           </div>
 
           {/* Education */}
           <div style={{ marginBottom: '20px' }}>
-            <h4 style={{ fontSize: '1rem', color: '#1e293b', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid #cbd5e1', paddingBottom: '4px', marginBottom: '8px' }}>
+            <h4 style={{ fontSize: '1rem', color: '#18181B', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid #E4E4E7', paddingBottom: '4px', marginBottom: '8px' }}>
               Education
             </h4>
-            <strong style={{ fontSize: '0.95rem', color: '#1e293b' }}>{formData.educationDegree}</strong>
-            <div style={{ fontSize: '0.9rem', color: '#64748b' }}>{formData.educationSchool} ({formData.educationYear})</div>
+            <strong style={{ fontSize: '0.95rem', color: '#18181B' }}>{formData.educationDegree}</strong>
+            <div style={{ fontSize: '0.9rem', color: '#52525B' }}>{formData.educationSchool} ({formData.educationYear})</div>
           </div>
 
           {/* Skills */}
           {formData.skills && (
             <div>
-              <h4 style={{ fontSize: '1rem', color: '#1e293b', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid #cbd5e1', paddingBottom: '4px', marginBottom: '8px' }}>
+              <h4 style={{ fontSize: '1rem', color: '#18181B', textTransform: 'uppercase', letterSpacing: '1px', borderBottom: '1px solid #E4E4E7', paddingBottom: '4px', marginBottom: '8px' }}>
                 Skills & Competencies
               </h4>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {formData.skills.split(',').map((skill, idx) => (
-                  <span key={idx} style={{ background: '#eef2fa', color: '#3e61ad', padding: '4px 10px', borderRadius: '4px', fontSize: '0.85rem', fontWeight: 500 }}>
+                  <span key={idx} style={{ background: '#ECFDF5', color: '#059669', padding: '4px 10px', borderRadius: '4px', fontSize: '0.85rem', fontWeight: 500 }}>
                     {skill.trim()}
                   </span>
                 ))}

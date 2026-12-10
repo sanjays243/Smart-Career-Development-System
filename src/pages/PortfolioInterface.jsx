@@ -18,20 +18,20 @@ import {
 const PORTFOLIO_TEMPLATES = [
   {
     id: 'modern',
-    name: 'Modern Developer Minimalist',
+    name: 'Modern Charcoal Minimalist',
     img: '/PORTFOLIO PAGE1.jpg',
-    desc: 'Sleek, dark-mode portfolio template for full stack developers with clean typography and grid sections.',
-    accentColor: '#38bdf8',
-    bg: '#0f172a',
-    cardBg: '#1e293b',
-    textColor: '#f8fafc'
+    desc: 'Sleek dark charcoal portfolio template for full stack developers with clean typography and grid sections.',
+    accentColor: '#10b981',
+    bg: '#111214',
+    cardBg: '#18191D',
+    textColor: '#fafafa'
   },
   {
     id: 'creative',
-    name: 'Cyberpunk Neon Glass',
+    name: 'Graphite Editorial Grid',
     img: '/Portfolio-img-3.jpg',
-    desc: 'Vibrant layout with neon accents, gradient borders, and modern interactive project cards.',
-    accentColor: '#a855f7',
+    desc: 'High-contrast graphite layout with emerald borders and structured interactive project cards.',
+    accentColor: '#059669',
     bg: '#18181b',
     cardBg: '#27272a',
     textColor: '#fafafa'
@@ -40,11 +40,11 @@ const PORTFOLIO_TEMPLATES = [
     id: 'executive',
     name: 'Clean Executive Suite',
     img: '/atsbg.jpg',
-    desc: 'Professional corporate portfolio layout featuring clean contrast, tech badges, and contact details.',
-    accentColor: '#10b981',
-    bg: '#f8fafc',
+    desc: 'Professional corporate portfolio layout featuring clean light contrast, tech badges, and contact details.',
+    accentColor: '#059669',
+    bg: '#fafafa',
     cardBg: '#ffffff',
-    textColor: '#1e293b'
+    textColor: '#18181b'
   }
 ];
 
@@ -290,7 +290,7 @@ const PortfolioInterface = () => {
   };
 
   return (
-    <div style={{ padding: '40px 5%', maxWidth: '1200px', margin: '0 auto', color: '#F8FAFC' }}>
+    <div style={{ padding: '40px 5%', maxWidth: '1200px', margin: '0 auto', color: '#FAFAFA' }}>
       {/* Unified Professional Header */}
       <div className="pro-banner">
         <div className="pro-badge">
@@ -298,7 +298,7 @@ const PortfolioInterface = () => {
           <span>GitHub Sync & Live Recruiter Inbox</span>
         </div>
         <h1 style={{ fontSize: '2.45rem', marginBottom: '12px', fontWeight: 800 }}>Developer Portfolio Builder</h1>
-        <p style={{ fontSize: '1.05rem', color: '#CBD5E1', maxWidth: '720px', margin: '0 auto', lineHeight: '1.65' }}>
+        <p style={{ fontSize: '1.05rem', color: '#D4D4D8', maxWidth: '720px', margin: '0 auto', lineHeight: '1.65' }}>
           Generate, host, and publish a clean developer portfolio with shareable public links and automatic GitHub repository imports.
         </p>
       </div>
@@ -314,11 +314,11 @@ const PortfolioInterface = () => {
         gap: '20px'
       }}>
         <div>
-          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#38BDF8', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#10B981', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
             <Github size={14} /> Instant Profile Auto-Fill
           </span>
-          <h3 style={{ margin: '6px 0 8px 0', fontSize: '1.35rem', fontWeight: 700, color: '#F8FAFC' }}>Sync with Your Public GitHub Profile</h3>
-          <p style={{ margin: 0, color: '#94A3B8', fontSize: '0.92rem', maxWidth: '580px', lineHeight: '1.5' }}>
+          <h3 style={{ margin: '6px 0 8px 0', fontSize: '1.35rem', fontWeight: 700, color: '#FAFAFA' }}>Sync with Your Public GitHub Profile</h3>
+          <p style={{ margin: 0, color: '#A1A1AA', fontSize: '0.92rem', maxWidth: '580px', lineHeight: '1.5' }}>
             Enter your GitHub username to import your bio, avatar, top repositories, and tech stack automatically.
           </p>
         </div>
@@ -343,7 +343,7 @@ const PortfolioInterface = () => {
       </div>
 
       {/* Template Selection Grid */}
-      <h2 style={{ fontSize: '1.8rem', color: '#ffffff', marginBottom: '20px', fontWeight: 700 }}>
+      <h2 style={{ fontSize: '1.8rem', color: '#FAFAFA', marginBottom: '20px', fontWeight: 700 }}>
         1. Select Portfolio Style Theme
       </h2>
 
@@ -355,11 +355,11 @@ const PortfolioInterface = () => {
               key={tmpl.id}
               onClick={() => handleSelectTemplate(tmpl)}
               style={{
-                background: '#131f37',
+                background: '#18191D',
                 borderRadius: '16px',
                 overflow: 'hidden',
                 border: isSelected ? `2px solid ${tmpl.accentColor}` : '1px solid rgba(255, 255, 255, 0.08)',
-                boxShadow: isSelected ? `0 0 25px ${tmpl.accentColor}44, 0 10px 25px rgba(0,0,0,0.3)` : '0 4px 15px rgba(0,0,0,0.2)',
+                boxShadow: isSelected ? '0 0 22px rgba(16, 185, 129, 0.22), 0 10px 25px rgba(0,0,0,0.3)' : '0 4px 15px rgba(0,0,0,0.2)',
                 cursor: 'pointer',
                 transition: 'all 0.3s ease',
                 display: 'flex',
@@ -367,7 +367,7 @@ const PortfolioInterface = () => {
                 justifyContent: 'space-between'
               }}
             >
-              <div style={{ height: '180px', overflow: 'hidden', background: '#09101f', position: 'relative' }}>
+              <div style={{ height: '180px', overflow: 'hidden', background: '#111214', position: 'relative' }}>
                 <img src={tmpl.img} alt={tmpl.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 {isSelected && (
                   <span style={{
@@ -382,7 +382,7 @@ const PortfolioInterface = () => {
                     fontWeight: 700,
                     boxShadow: '0 4px 10px rgba(0,0,0,0.4)'
                   }}>
-                    ✓ Active Theme
+                    Active Theme
                   </span>
                 )}
               </div>
@@ -390,8 +390,8 @@ const PortfolioInterface = () => {
                 <span style={{ color: tmpl.accentColor, fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
                   Theme Style
                 </span>
-                <h3 style={{ fontSize: '1.25rem', color: '#ffffff', margin: '4px 0 8px', fontWeight: 700 }}>{tmpl.name}</h3>
-                <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: '1.5', marginBottom: '16px' }}>{tmpl.desc}</p>
+                <h3 style={{ fontSize: '1.25rem', color: '#FAFAFA', margin: '4px 0 8px', fontWeight: 700 }}>{tmpl.name}</h3>
+                <p style={{ color: '#A1A1AA', fontSize: '0.88rem', lineHeight: '1.5', marginBottom: '16px' }}>{tmpl.desc}</p>
                 <button
                   type="button"
                   onClick={() => handleSelectTemplate(tmpl)}
@@ -406,7 +406,7 @@ const PortfolioInterface = () => {
                     cursor: 'pointer'
                   }}
                 >
-                  {isSelected ? '✓ Selected' : 'Choose This Theme'}
+                  {isSelected ? 'Selected' : 'Choose This Theme'}
                 </button>
               </div>
             </div>
@@ -415,59 +415,59 @@ const PortfolioInterface = () => {
       </div>
 
       {/* Customizer Form */}
-      <h2 style={{ fontSize: '1.8rem', color: '#ffffff', marginBottom: '20px', fontWeight: 700 }}>
+      <h2 style={{ fontSize: '1.8rem', color: '#FAFAFA', marginBottom: '20px', fontWeight: 700 }}>
         2. Customize Your Details
       </h2>
 
       <div className="dark-card" style={{ marginBottom: '50px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '20px' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Full Name</label>
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Full Name</label>
             <input type="text" name="name" value={profile.name} onChange={handleChange} />
           </div>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Headline / Title</label>
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Headline / Title</label>
             <input type="text" name="title" value={profile.title} onChange={handleChange} />
           </div>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Email</label>
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Email</label>
             <input type="email" name="email" value={profile.email} onChange={handleChange} />
           </div>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '20px' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>GitHub Profile URL</label>
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>GitHub Profile URL</label>
             <input type="text" name="github" value={profile.github} onChange={handleChange} />
           </div>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>LinkedIn Profile URL</label>
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>LinkedIn Profile URL</label>
             <input type="text" name="linkedin" value={profile.linkedin} onChange={handleChange} />
           </div>
           <div>
-            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Avatar Image URL (Optional)</label>
+            <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Avatar Image URL (Optional)</label>
             <input type="text" name="avatar" value={profile.avatar} onChange={handleChange} placeholder="https://..." />
           </div>
         </div>
 
         <div style={{ marginBottom: '20px' }}>
-          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Bio / Elevator Pitch</label>
+          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Bio / Elevator Pitch</label>
           <textarea name="bio" rows="3" value={profile.bio} onChange={handleChange} style={{ resize: 'vertical' }}></textarea>
         </div>
 
         <div style={{ marginBottom: '25px' }}>
-          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Technical Skills (Comma separated)</label>
+          <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Technical Skills (Comma separated)</label>
           <input type="text" name="skills" value={profile.skills} onChange={handleChange} />
         </div>
 
         {/* Dynamic Project Cards */}
         <div style={{ marginBottom: '25px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-            <h4 style={{ margin: 0, color: '#ffffff', fontSize: '1.1rem', fontWeight: 700 }}>Showcase Projects ({profile.projects?.length || 0})</h4>
+            <h4 style={{ margin: 0, color: '#FAFAFA', fontSize: '1.1rem', fontWeight: 700 }}>Showcase Projects ({profile.projects?.length || 0})</h4>
             <button
               type="button"
               onClick={handleAddProject}
-              style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.35)', padding: '6px 16px', borderRadius: '8px', fontSize: '0.85rem', cursor: 'pointer', fontWeight: 600 }}
+              style={{ background: 'rgba(16, 185, 129, 0.14)', color: '#10B981', border: '1px solid rgba(16, 185, 129, 0.35)', padding: '6px 16px', borderRadius: '8px', fontSize: '0.85rem', cursor: 'pointer', fontWeight: 600 }}
             >
               + Add Another Project
             </button>
@@ -475,7 +475,7 @@ const PortfolioInterface = () => {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
             {(profile.projects || []).map((proj, idx) => (
-              <div key={idx} style={{ background: '#09101f', padding: '20px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div key={idx} style={{ background: '#111214', padding: '20px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                 <input
                   type="text"
                   value={proj.title}
@@ -537,8 +537,8 @@ const PortfolioInterface = () => {
         {publishedUrl && (
           <div style={{
             marginTop: '22px',
-            background: '#0B172B',
-            border: '1px solid rgba(56, 189, 248, 0.35)',
+            background: '#111214',
+            border: '1px solid rgba(16, 185, 129, 0.35)',
             padding: '16px 20px',
             borderRadius: '12px',
             display: 'flex',
@@ -548,8 +548,8 @@ const PortfolioInterface = () => {
             gap: '14px'
           }}>
             <div>
-              <strong style={{ color: '#38BDF8', fontSize: '0.88rem' }}>Public Portfolio URL:</strong>
-              <div style={{ fontSize: '1rem', color: '#F8FAFC', fontWeight: 600, wordBreak: 'break-all', marginTop: '4px' }}>
+              <strong style={{ color: '#10B981', fontSize: '0.88rem' }}>Public Portfolio URL:</strong>
+              <div style={{ fontSize: '1rem', color: '#FAFAFA', fontWeight: 600, wordBreak: 'break-all', marginTop: '4px' }}>
                 {publishedUrl}
               </div>
             </div>
@@ -708,7 +708,7 @@ const PortfolioInterface = () => {
             </p>
 
             {msgSent ? (
-              <div style={{ background: 'rgba(37, 99, 235, 0.16)', color: '#38BDF8', border: '1px solid rgba(56, 189, 248, 0.35)', padding: '16px', borderRadius: '8px', fontWeight: 600 }}>
+              <div style={{ background: 'rgba(5, 150, 105, 0.16)', color: '#10B981', border: '1px solid rgba(16, 185, 129, 0.35)', padding: '16px', borderRadius: '8px', fontWeight: 600 }}>
                 Message delivered to {profile.name}'s Live Recruiter Inbox.
               </div>
             ) : (
@@ -751,15 +751,15 @@ const PortfolioInterface = () => {
         </div>
       </div>
       {/* Live Recruiter Inbox Panel */}
-      <div className="dark-card" style={{ marginTop: '36px', borderTop: '3px solid #2563EB' }}>
+      <div className="dark-card" style={{ marginTop: '36px', borderTop: '3px solid #059669' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '20px' }}>
           <div>
-            <h3 style={{ fontSize: '1.35rem', color: '#F8FAFC', margin: 0, fontWeight: 700, display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Inbox size={20} color="#38BDF8" />
+            <h3 style={{ fontSize: '1.35rem', color: '#FAFAFA', margin: 0, fontWeight: 700, display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <Inbox size={20} color="#10B981" />
               <span>Live Recruiter Inbox</span>
               {inboxMessages.filter(m => !m.is_read).length > 0 && (
                 <span style={{
-                  background: '#2563EB',
+                  background: '#059669',
                   color: '#FFFFFF',
                   fontSize: '0.76rem',
                   padding: '3px 10px',
@@ -769,7 +769,7 @@ const PortfolioInterface = () => {
                 </span>
               )}
             </h3>
-            <p style={{ color: '#94A3B8', fontSize: '0.9rem', margin: '5px 0 0' }}>
+            <p style={{ color: '#A1A1AA', fontSize: '0.9rem', margin: '5px 0 0' }}>
               Messages submitted through your public portfolio contact form appear here.
             </p>
           </div>
@@ -785,17 +785,17 @@ const PortfolioInterface = () => {
         </div>
 
         {inboxMessages.length === 0 ? (
-          <div style={{ background: '#0B172B', padding: '24px', borderRadius: '12px', textAlign: 'center', color: '#94A3B8', border: '1px solid rgba(148, 163, 184, 0.16)' }}>
+          <div style={{ background: '#111214', padding: '24px', borderRadius: '12px', textAlign: 'center', color: '#A1A1AA', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
             No recruiter inquiries yet. Submit a test inquiry in the preview form above to see it arrive here.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {inboxMessages.map(msg => (
               <div key={msg.id} style={{
-                background: '#0B172B',
+                background: '#111214',
                 padding: '18px 20px',
                 borderRadius: '12px',
-                border: msg.is_read ? '1px solid rgba(148, 163, 184, 0.16)' : '1px solid rgba(56, 189, 248, 0.45)',
+                border: msg.is_read ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(16, 185, 129, 0.45)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'flex-start',
@@ -804,15 +804,15 @@ const PortfolioInterface = () => {
               }}>
                 <div style={{ flex: '1 1 320px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '6px' }}>
-                    <strong style={{ color: '#F8FAFC', fontSize: '0.98rem' }}>{msg.recruiter_name || 'Recruiter'}</strong>
-                    <span style={{ color: '#38BDF8', fontSize: '0.86rem' }}>({msg.recruiter_email})</span>
+                    <strong style={{ color: '#FAFAFA', fontSize: '0.98rem' }}>{msg.recruiter_name || 'Recruiter'}</strong>
+                    <span style={{ color: '#10B981', fontSize: '0.86rem' }}>({msg.recruiter_email})</span>
                     {!msg.is_read && (
-                      <span style={{ background: 'rgba(37, 99, 235, 0.2)', color: '#38BDF8', padding: '2px 8px', borderRadius: '8px', fontSize: '0.72rem', fontWeight: 700 }}>
+                      <span style={{ background: 'rgba(5, 150, 105, 0.2)', color: '#10B981', padding: '2px 8px', borderRadius: '8px', fontSize: '0.72rem', fontWeight: 700 }}>
                         UNREAD
                       </span>
                     )}
                   </div>
-                  <p style={{ margin: 0, color: '#CBD5E1', fontSize: '0.94rem', lineHeight: '1.6' }}>{msg.message}</p>
+                  <p style={{ margin: 0, color: '#D4D4D8', fontSize: '0.94rem', lineHeight: '1.6' }}>{msg.message}</p>
                 </div>
 
                 <div style={{ display: 'flex', gap: '8px' }}>

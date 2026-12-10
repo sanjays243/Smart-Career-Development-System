@@ -74,31 +74,31 @@ const CareerCopilot = () => {
           width: '360px',
           maxWidth: 'calc(100vw - 32px)',
           height: '485px',
-          background: '#0B172B',
-          border: '1px solid rgba(148, 163, 184, 0.28)',
+          background: '#111214',
+          border: '1px solid rgba(255, 255, 255, 0.14)',
           borderRadius: '16px',
-          boxShadow: '0 20px 48px rgba(5, 11, 24, 0.7)',
+          boxShadow: '0 20px 48px rgba(0, 0, 0, 0.7)',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
           marginBottom: '12px'
         }}>
           <div style={{
-            background: '#132238',
-            borderBottom: '1px solid rgba(148, 163, 184, 0.18)',
+            background: '#18191D',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
             padding: '14px 18px',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            color: '#F8FAFC'
+            color: '#FAFAFA'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{
                 width: '32px',
                 height: '32px',
                 borderRadius: '8px',
-                background: 'rgba(37, 99, 235, 0.2)',
-                color: '#38BDF8',
+                background: 'rgba(16, 185, 129, 0.15)',
+                color: '#10B981',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
@@ -107,16 +107,16 @@ const CareerCopilot = () => {
               </div>
               <div>
                 <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Career Assistant</div>
-                <div style={{ fontSize: '0.72rem', color: '#94A3B8' }}>{engineLabel}</div>
+                <div style={{ fontSize: '0.72rem', color: '#A1A1AA' }}>{engineLabel}</div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
               style={{
-                background: 'rgba(148, 163, 184, 0.14)',
+                background: 'rgba(255, 255, 255, 0.08)',
                 border: 'none',
-                color: '#CBD5E1',
+                color: '#D4D4D8',
                 width: '28px',
                 height: '28px',
                 borderRadius: '8px',
@@ -137,9 +137,9 @@ const CareerCopilot = () => {
                 style={{
                   alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start',
                   maxWidth: '86%',
-                  background: m.role === 'user' ? '#2563EB' : '#132238',
-                  color: '#F8FAFC',
-                  border: m.role === 'user' ? 'none' : '1px solid rgba(148, 163, 184, 0.2)',
+                  background: m.role === 'user' ? '#059669' : '#18191D',
+                  color: '#FAFAFA',
+                  border: m.role === 'user' ? 'none' : '1px solid rgba(255, 255, 255, 0.1)',
                   padding: '10px 14px',
                   borderRadius: m.role === 'user' ? '12px 12px 2px 12px' : '12px 12px 12px 2px',
                   fontSize: '0.86rem',
@@ -151,14 +151,14 @@ const CareerCopilot = () => {
               </div>
             ))}
             {loading && (
-              <div style={{ alignSelf: 'flex-start', color: '#38BDF8', fontSize: '0.82rem', padding: '6px 10px' }}>
+              <div style={{ alignSelf: 'flex-start', color: '#10B981', fontSize: '0.82rem', padding: '6px 10px' }}>
                 Generating response...
               </div>
             )}
             <div ref={bottomRef} />
           </div>
 
-          <div style={{ padding: '8px 12px', display: 'flex', gap: '6px', overflowX: 'auto', borderTop: '1px solid rgba(148, 163, 184, 0.14)' }}>
+          <div style={{ padding: '8px 12px', display: 'flex', gap: '6px', overflowX: 'auto', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
             {QUICK_PROMPTS.map((q, i) => (
               <button
                 key={i}
@@ -166,9 +166,9 @@ const CareerCopilot = () => {
                 onClick={() => sendMessage(q)}
                 style={{
                   whiteSpace: 'nowrap',
-                  background: 'rgba(37, 99, 235, 0.14)',
-                  color: '#38BDF8',
-                  border: '1px solid rgba(56, 189, 248, 0.25)',
+                  background: 'rgba(16, 185, 129, 0.12)',
+                  color: '#10B981',
+                  border: '1px solid rgba(16, 185, 129, 0.28)',
                   borderRadius: '14px',
                   padding: '4px 10px',
                   fontSize: '0.73rem',
@@ -185,7 +185,7 @@ const CareerCopilot = () => {
               e.preventDefault();
               sendMessage();
             }}
-            style={{ padding: '10px 12px', display: 'flex', gap: '8px', background: '#0F1D32', borderTop: '1px solid rgba(148, 163, 184, 0.16)' }}
+            style={{ padding: '10px 12px', display: 'flex', gap: '8px', background: '#141518', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}
           >
             <input
               type="text"
@@ -198,7 +198,7 @@ const CareerCopilot = () => {
               type="submit"
               disabled={loading || !input.trim()}
               style={{
-                background: '#2563EB',
+                background: '#059669',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: '10px',

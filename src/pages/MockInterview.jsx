@@ -619,7 +619,7 @@ const MockInterview = () => {
   }, 0);
 
   return (
-    <div style={{ padding: '40px 5%', maxWidth: '1100px', margin: '0 auto', color: '#F8FAFC' }}>
+    <div style={{ padding: '40px 5%', maxWidth: '1100px', margin: '0 auto', color: '#FAFAFA' }}>
       {/* Unified Professional Header */}
       <div className="pro-banner">
         <div className="pro-badge">
@@ -629,15 +629,15 @@ const MockInterview = () => {
         <h1 style={{ fontSize: '2.45rem', marginBottom: '12px', fontWeight: 800 }}>
           Mock Technical Interview
         </h1>
-        <p style={{ fontSize: '1.05rem', color: '#CBD5E1', maxWidth: '720px', margin: '0 auto', lineHeight: '1.65' }}>
+        <p style={{ fontSize: '1.05rem', color: '#D4D4D8', maxWidth: '720px', margin: '0 auto', lineHeight: '1.65' }}>
           Simulate real technical rounds with speech-to-text dictation, spoken prompts, pacing analytics, and dynamic follow-up questions.
         </p>
       </div>
 
       {!activeSession && !isCompleted && (
         <div className="dark-card" style={{ textAlign: 'center' }}>
-          <h2 style={{ fontSize: '1.65rem', color: '#F8FAFC', marginBottom: '10px', fontWeight: 700 }}>Choose Your Engineering Track</h2>
-          <p style={{ color: '#94A3B8', marginBottom: '28px', maxWidth: '580px', margin: '0 auto 28px', fontSize: '0.96rem' }}>
+          <h2 style={{ fontSize: '1.65rem', color: '#FAFAFA', marginBottom: '10px', fontWeight: 700 }}>Choose Your Engineering Track</h2>
+          <p style={{ color: '#A1A1AA', marginBottom: '28px', maxWidth: '580px', margin: '0 auto 28px', fontSize: '0.96rem' }}>
             Select the domain you want to practice. The evaluator simulates real hiring rounds.
           </p>
 
@@ -656,9 +656,9 @@ const MockInterview = () => {
                 style={{
                   padding: '11px 20px',
                   borderRadius: '10px',
-                  border: domain === id ? '1px solid #38BDF8' : '1px solid rgba(148, 163, 184, 0.2)',
-                  background: domain === id ? 'rgba(37, 99, 235, 0.22)' : '#0B172B',
-                  color: domain === id ? '#38BDF8' : '#CBD5E1',
+                  border: domain === id ? '1px solid #10B981' : '1px solid rgba(255, 255, 255, 0.12)',
+                  background: domain === id ? 'rgba(5, 150, 105, 0.18)' : '#111214',
+                  color: domain === id ? '#10B981' : '#D4D4D8',
                   fontWeight: 600,
                   fontSize: '0.92rem',
                   cursor: 'pointer',
@@ -674,11 +674,11 @@ const MockInterview = () => {
             ))}
           </div>
 
-          <div style={{ background: '#0B172B', padding: '22px 26px', borderRadius: '12px', maxWidth: '640px', margin: '0 auto 28px', textAlign: 'left', border: '1px solid rgba(148, 163, 184, 0.18)' }}>
-            <h4 style={{ margin: '0 0 12px 0', color: '#38BDF8', fontSize: '0.98rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ background: '#111214', padding: '22px 26px', borderRadius: '12px', maxWidth: '640px', margin: '0 auto 28px', textAlign: 'left', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+            <h4 style={{ margin: '0 0 12px 0', color: '#10B981', fontSize: '0.98rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
               <CheckCircle2 size={16} /> Interview Capabilities
             </h4>
-            <ul style={{ margin: 0, paddingLeft: '20px', color: '#CBD5E1', lineHeight: '1.85', fontSize: '0.92rem', listStyleType: 'disc' }}>
+            <ul style={{ margin: 0, paddingLeft: '20px', color: '#D4D4D8', lineHeight: '1.85', fontSize: '0.92rem', listStyleType: 'disc' }}>
               <li><strong>Speech-to-Text:</strong> Speak aloud to transcribe your response with a live audio level meter.</li>
               <li><strong>Audio Playback:</strong> Listen to spoken interview questions or hear your response read back.</li>
               <li><strong>Sample Answers:</strong> Populate senior-level example answers for quick practice.</li>
@@ -697,26 +697,26 @@ const MockInterview = () => {
           </button>
 
           {interviewHistory.length > 0 && (
-            <div style={{ marginTop: '34px', textAlign: 'left', borderTop: '1px solid rgba(148, 163, 184, 0.16)', paddingTop: '22px' }}>
-              <h4 style={{ margin: '0 0 14px 0', color: '#38BDF8', fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ marginTop: '34px', textAlign: 'left', borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '22px' }}>
+              <h4 style={{ margin: '0 0 14px 0', color: '#10B981', fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <BarChart3 size={17} /> Recent Practice Sessions ({interviewHistory.length})
               </h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
                 {interviewHistory.slice(0, 4).map((s, idx) => (
                   <div key={s.id || idx} style={{
-                    background: '#0B172B',
+                    background: '#111214',
                     padding: '14px 16px',
                     borderRadius: '10px',
-                    border: '1px solid rgba(148, 163, 184, 0.18)',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center'
                   }}>
                     <div>
-                      <div style={{ fontWeight: 700, color: '#F8FAFC', textTransform: 'uppercase', fontSize: '0.86rem' }}>{s.domain}</div>
-                      <div style={{ fontSize: '0.78rem', color: '#94A3B8' }}>{s.total_questions || 3} question(s)</div>
+                      <div style={{ fontWeight: 700, color: '#FAFAFA', textTransform: 'uppercase', fontSize: '0.86rem' }}>{s.domain}</div>
+                      <div style={{ fontSize: '0.78rem', color: '#A1A1AA' }}>{s.total_questions || 3} question(s)</div>
                     </div>
-                    <span style={{ fontWeight: 800, fontSize: '1.15rem', color: '#38BDF8' }}>
+                    <span style={{ fontWeight: 800, fontSize: '1.15rem', color: '#10B981' }}>
                       {s.score || s.overallScore}%
                     </span>
                   </div>
@@ -732,13 +732,13 @@ const MockInterview = () => {
         <div className="dark-card">
           {/* Top Bar with Timer & Progress */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '22px', flexWrap: 'wrap', gap: '15px' }}>
-            <span style={{ fontWeight: 700, color: '#94A3B8', fontSize: '0.92rem' }}>
-              QUESTION {currentIndex + 1} OF {questions.length} • <span style={{ textTransform: 'uppercase', color: '#38BDF8' }}>{domain}</span>
+            <span style={{ fontWeight: 700, color: '#A1A1AA', fontSize: '0.92rem' }}>
+              QUESTION {currentIndex + 1} OF {questions.length} • <span style={{ textTransform: 'uppercase', color: '#10B981' }}>{domain}</span>
             </span>
             <div style={{
-              background: timer < 30 ? 'rgba(239, 68, 68, 0.15)' : 'rgba(37, 99, 235, 0.16)',
-              color: timer < 30 ? '#FCA5A5' : '#38BDF8',
-              border: `1px solid ${timer < 30 ? 'rgba(239, 68, 68, 0.45)' : 'rgba(56, 189, 248, 0.35)'}`,
+              background: timer < 30 ? 'rgba(220, 38, 38, 0.15)' : 'rgba(5, 150, 105, 0.16)',
+              color: timer < 30 ? '#FCA5A5' : '#10B981',
+              border: `1px solid ${timer < 30 ? 'rgba(220, 38, 38, 0.45)' : 'rgba(16, 185, 129, 0.35)'}`,
               padding: '7px 18px',
               borderRadius: '10px',
               fontWeight: 700,
@@ -754,16 +754,16 @@ const MockInterview = () => {
 
           {/* Question Box with Speaker */}
           <div style={{
-            background: '#0B172B',
-            borderLeft: '4px solid #2563EB',
+            background: '#111214',
+            borderLeft: '4px solid #059669',
             padding: '24px',
             borderRadius: '12px',
             marginBottom: '24px',
-            border: '1px solid rgba(148, 163, 184, 0.18)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
             borderLeftWidth: '4px'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '15px' }}>
-              <h3 style={{ fontSize: '1.32rem', color: '#F8FAFC', margin: 0, lineHeight: '1.5', fontWeight: 700 }}>
+              <h3 style={{ fontSize: '1.32rem', color: '#FAFAFA', margin: 0, lineHeight: '1.5', fontWeight: 700 }}>
                 {questions[currentIndex].q}
               </h3>
               <button
@@ -782,9 +782,9 @@ const MockInterview = () => {
               </button>
             </div>
             {questions[currentIndex].hint && (
-              <p style={{ margin: '14px 0 0 0', fontSize: '0.88rem', color: '#94A3B8', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Lightbulb size={15} color="#38BDF8" />
-                <span><strong style={{ color: '#38BDF8' }}>Key Angle:</strong> {questions[currentIndex].hint}</span>
+              <p style={{ margin: '14px 0 0 0', fontSize: '0.88rem', color: '#A1A1AA', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <Lightbulb size={15} color="#10B981" />
+                <span><strong style={{ color: '#10B981' }}>Key Angle:</strong> {questions[currentIndex].hint}</span>
               </p>
             )}
           </div>
@@ -792,8 +792,8 @@ const MockInterview = () => {
           {/* Microphone Blocked / Error Notification Banner */}
           {micError && (
             <div style={{
-              background: 'rgba(239, 68, 68, 0.12)',
-              border: '1px solid rgba(239, 68, 68, 0.4)',
+              background: 'rgba(220, 38, 38, 0.12)',
+              border: '1px solid rgba(220, 38, 38, 0.4)',
               borderRadius: '12px',
               padding: '16px 20px',
               marginBottom: '20px',
@@ -804,7 +804,7 @@ const MockInterview = () => {
             }}>
               <Mic size={22} color="#FCA5A5" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div style={{ flex: 1, fontSize: '0.92rem', lineHeight: '1.5' }}>
-                <strong style={{ color: '#F8FAFC', display: 'block', fontSize: '0.98rem', marginBottom: '4px' }}>
+                <strong style={{ color: '#FAFAFA', display: 'block', fontSize: '0.98rem', marginBottom: '4px' }}>
                   Microphone Permission Required
                 </strong>
                 {micError}
@@ -841,7 +841,7 @@ const MockInterview = () => {
                     onClick={() => setMicError(null)}
                     style={{
                       background: 'transparent',
-                      color: '#94A3B8',
+                      color: '#A1A1AA',
                       border: 'none',
                       padding: '7px 12px',
                       fontSize: '0.85rem',
@@ -856,13 +856,13 @@ const MockInterview = () => {
                   <div style={{
                     marginTop: '14px',
                     padding: '14px 18px',
-                    background: '#0B172B',
+                    background: '#111214',
                     borderRadius: '10px',
-                    border: '1px solid rgba(56, 189, 248, 0.3)',
-                    color: '#E2E8F0',
+                    border: '1px solid rgba(16, 185, 129, 0.3)',
+                    color: '#D4D4D8',
                     fontSize: '0.88rem'
                   }}>
-                    <strong style={{ color: '#38BDF8', display: 'block', fontSize: '0.95rem', marginBottom: '6px' }}>
+                    <strong style={{ color: '#10B981', display: 'block', fontSize: '0.95rem', marginBottom: '6px' }}>
                       Enable Microphone in Microsoft Edge / Chrome:
                     </strong>
                     <ol style={{ margin: 0, paddingLeft: '20px', lineHeight: '1.75' }}>
@@ -878,7 +878,7 @@ const MockInterview = () => {
 
           {/* Voice Input Toolbar */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '10px' }}>
-            <label style={{ fontWeight: 600, color: '#CBD5E1', fontSize: '0.94rem', margin: 0 }}>
+            <label style={{ fontWeight: 600, color: '#D4D4D8', fontSize: '0.94rem', margin: 0 }}>
               Your Candidate Response
             </label>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
@@ -888,7 +888,7 @@ const MockInterview = () => {
                 className="btn btn-secondary"
                 style={{ padding: '8px 14px', fontSize: '0.85rem' }}
               >
-                <Sparkles size={14} color="#38BDF8" />
+                <Sparkles size={14} color="#10B981" />
                 <span>Fill Sample Answer</span>
               </button>
 
@@ -899,7 +899,7 @@ const MockInterview = () => {
                   className="btn btn-secondary"
                   style={{ padding: '8px 14px', fontSize: '0.85rem' }}
                 >
-                  {isSpeaking && speakingType === 'answer' ? <Square size={14} /> : <Volume2 size={14} color="#38BDF8" />}
+                  {isSpeaking && speakingType === 'answer' ? <Square size={14} /> : <Volume2 size={14} color="#10B981" />}
                   <span>{isSpeaking && speakingType === 'answer' ? 'Stop Reading' : 'Read Answer'}</span>
                 </button>
               )}
@@ -923,8 +923,8 @@ const MockInterview = () => {
           {/* Active Voice Waveform Indicator */}
           {isListening && (
             <div style={{
-              background: 'rgba(37, 99, 235, 0.14)',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
+              background: 'rgba(5, 150, 105, 0.14)',
+              border: '1px solid rgba(16, 185, 129, 0.3)',
               borderRadius: '10px',
               padding: '12px 18px',
               marginBottom: '12px',
@@ -941,12 +941,12 @@ const MockInterview = () => {
                   <div className="eq-bar"></div>
                   <div className="eq-bar"></div>
                 </div>
-                <span style={{ color: '#38BDF8', fontWeight: 600, fontSize: '0.9rem' }}>
+                <span style={{ color: '#10B981', fontWeight: 600, fontSize: '0.9rem' }}>
                   Listening... Speak naturally into your microphone.
                 </span>
               </div>
-              <span style={{ fontSize: '0.82rem', color: '#94A3B8' }}>
-                Audio Level: <strong style={{ color: '#38BDF8' }}>{audioLevel > 5 ? `${audioLevel}%` : 'Active'}</strong>
+              <span style={{ fontSize: '0.82rem', color: '#A1A1AA' }}>
+                Audio Level: <strong style={{ color: '#10B981' }}>{audioLevel > 5 ? `${audioLevel}%` : 'Active'}</strong>
               </span>
             </div>
           )}
@@ -966,22 +966,22 @@ const MockInterview = () => {
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
-            background: '#0B172B',
+            background: '#111214',
             padding: '12px 18px',
             borderRadius: '10px',
             fontSize: '0.88rem',
-            color: '#94A3B8',
-            border: '1px solid rgba(148, 163, 184, 0.16)'
+            color: '#A1A1AA',
+            border: '1px solid rgba(255, 255, 255, 0.08)'
           }}>
             <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
-              <span><strong style={{ color: '#F8FAFC' }}>{wordCount}</strong> words</span>
+              <span><strong style={{ color: '#FAFAFA' }}>{wordCount}</strong> words</span>
               <span>•</span>
-              <span style={{ color: fillerCount > 0 ? '#CBD5E1' : '#38BDF8' }}>
+              <span style={{ color: fillerCount > 0 ? '#D4D4D8' : '#10B981' }}>
                 <strong>{fillerCount}</strong> filler word(s)
               </span>
               <span>•</span>
               <span>
-                Clarity Rating: <strong style={{ color: '#38BDF8' }}>{Math.max(40, 100 - (fillerCount * 12))}%</strong>
+                Clarity Rating: <strong style={{ color: '#10B981' }}>{Math.max(40, 100 - (fillerCount * 12))}%</strong>
               </span>
             </div>
 
@@ -992,7 +992,7 @@ const MockInterview = () => {
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  color: '#94A3B8',
+                  color: '#A1A1AA',
                   cursor: 'pointer',
                   fontSize: '0.85rem',
                   display: 'inline-flex',
@@ -1009,23 +1009,23 @@ const MockInterview = () => {
           {stepAnalysis && (
             <div style={{
               marginTop: '20px',
-              background: 'rgba(37, 99, 235, 0.12)',
-              border: '1px solid rgba(56, 189, 248, 0.28)',
+              background: 'rgba(5, 150, 105, 0.12)',
+              border: '1px solid rgba(16, 185, 129, 0.28)',
               padding: '20px',
               borderRadius: '12px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <span style={{ fontWeight: 700, color: '#38BDF8', fontSize: '0.94rem', display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+                <span style={{ fontWeight: 700, color: '#10B981', fontSize: '0.94rem', display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
                   <CheckCircle2 size={16} /> Evaluator: {stepAnalysis.verdict} ({stepAnalysis.score}/100)
                 </span>
               </div>
-              <p style={{ margin: '0 0 12px 0', fontSize: '0.94rem', color: '#E2E8F0', lineHeight: '1.6' }}>
+              <p style={{ margin: '0 0 12px 0', fontSize: '0.94rem', color: '#D4D4D8', lineHeight: '1.6' }}>
                 {stepAnalysis.feedback}
               </p>
               {stepAnalysis.followUpQuestion && (
-                <div style={{ background: '#0B172B', padding: '14px 16px', borderRadius: '10px', borderLeft: '4px solid #38BDF8' }}>
-                  <strong style={{ color: '#38BDF8', fontSize: '0.85rem' }}>Follow-Up Challenge:</strong>
-                  <p style={{ margin: '4px 0 0 0', color: '#F8FAFC', fontSize: '0.96rem', fontWeight: 600 }}>
+                <div style={{ background: '#111214', padding: '14px 16px', borderRadius: '10px', borderLeft: '4px solid #10B981' }}>
+                  <strong style={{ color: '#10B981', fontSize: '0.85rem' }}>Follow-Up Challenge:</strong>
+                  <p style={{ margin: '4px 0 0 0', color: '#FAFAFA', fontSize: '0.96rem', fontWeight: 600 }}>
                     "{stepAnalysis.followUpQuestion}"
                   </p>
                 </div>
@@ -1045,7 +1045,7 @@ const MockInterview = () => {
                 opacity: userAnswer.trim() ? 1 : 0.6
               }}
             >
-              <Search size={15} color="#38BDF8" />
+              <Search size={15} color="#10B981" />
               <span>{analyzingStep ? 'Analyzing...' : 'Instant Feedback & Follow-Up'}</span>
             </button>
 
@@ -1065,8 +1065,8 @@ const MockInterview = () => {
       {/* Evaluating State */}
       {evaluating && (
         <div className="dark-card" style={{ padding: '56px', textAlign: 'center' }}>
-          <h2 style={{ color: '#F8FAFC', marginBottom: '10px', fontWeight: 700 }}>Synthesizing Interview Report...</h2>
-          <p style={{ color: '#94A3B8', fontSize: '1rem', maxWidth: '580px', margin: '0 auto' }}>
+          <h2 style={{ color: '#FAFAFA', marginBottom: '10px', fontWeight: 700 }}>Synthesizing Interview Report...</h2>
+          <p style={{ color: '#A1A1AA', fontSize: '1rem', maxWidth: '580px', margin: '0 auto' }}>
             Analyzing technical depth, keyword coverage, pacing, and communication clarity.
           </p>
         </div>
@@ -1074,40 +1074,40 @@ const MockInterview = () => {
 
       {/* Final Results Report */}
       {isCompleted && evaluationResult && (
-        <div className="dark-card" style={{ borderTop: '3px solid #2563EB' }}>
+        <div className="dark-card" style={{ borderTop: '3px solid #059669' }}>
           <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-            <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '1px' }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#A1A1AA', textTransform: 'uppercase', letterSpacing: '1px' }}>
               Final Interview Readiness Score
             </span>
             <div style={{
               fontSize: '4.2rem',
               fontWeight: 800,
-              color: '#38BDF8',
+              color: '#10B981',
               lineHeight: 1.1,
               marginTop: '10px'
             }}>
               {evaluationResult.overallScore}%
             </div>
-            <p style={{ fontSize: '1.12rem', color: '#F8FAFC', fontWeight: 600, maxWidth: '660px', margin: '16px auto 0', lineHeight: '1.6' }}>
+            <p style={{ fontSize: '1.12rem', color: '#FAFAFA', fontWeight: 600, maxWidth: '660px', margin: '16px auto 0', lineHeight: '1.6' }}>
               {evaluationResult.summary}
             </p>
           </div>
 
-          <h3 style={{ fontSize: '1.35rem', color: '#F8FAFC', marginBottom: '22px', borderBottom: '1px solid rgba(148, 163, 184, 0.18)', paddingBottom: '12px', fontWeight: 700 }}>
+          <h3 style={{ fontSize: '1.35rem', color: '#FAFAFA', marginBottom: '22px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '12px', fontWeight: 700 }}>
             Detailed Question-by-Question Breakdown
           </h3>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {evaluationResult.results.map((r, i) => (
-              <div key={i} style={{ background: '#0B172B', padding: '22px', borderRadius: '12px', border: '1px solid rgba(148, 163, 184, 0.16)' }}>
+              <div key={i} style={{ background: '#111214', padding: '22px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '10px' }}>
-                  <strong style={{ fontSize: '1.05rem', color: '#F8FAFC' }}>
+                  <strong style={{ fontSize: '1.05rem', color: '#FAFAFA' }}>
                     Q{i + 1}: {r.question}
                   </strong>
                   <span style={{
-                    background: 'rgba(37, 99, 235, 0.2)',
-                    color: '#38BDF8',
-                    border: '1px solid rgba(56, 189, 248, 0.35)',
+                    background: 'rgba(5, 150, 105, 0.2)',
+                    color: '#10B981',
+                    border: '1px solid rgba(16, 185, 129, 0.35)',
                     padding: '4px 12px',
                     borderRadius: '8px',
                     fontWeight: 700,
@@ -1117,23 +1117,23 @@ const MockInterview = () => {
                   </span>
                 </div>
 
-                <div style={{ background: '#132238', padding: '14px', borderRadius: '10px', marginBottom: '12px', border: '1px solid rgba(148, 163, 184, 0.12)' }}>
-                  <span style={{ fontSize: '0.76rem', color: '#94A3B8', fontWeight: 700, letterSpacing: '0.5px' }}>YOUR CANDIDATE ANSWER</span>
-                  <p style={{ margin: '6px 0 0 0', color: '#E2E8F0', fontSize: '0.94rem', lineHeight: '1.6' }}>
+                <div style={{ background: '#18191D', padding: '14px', borderRadius: '10px', marginBottom: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                  <span style={{ fontSize: '0.76rem', color: '#A1A1AA', fontWeight: 700, letterSpacing: '0.5px' }}>YOUR CANDIDATE ANSWER</span>
+                  <p style={{ margin: '6px 0 0 0', color: '#D4D4D8', fontSize: '0.94rem', lineHeight: '1.6' }}>
                     {r.userAnswer}
                   </p>
                 </div>
 
-                <p style={{ fontSize: '0.92rem', color: '#CBD5E1', margin: '0 0 12px 0', lineHeight: '1.6', display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
-                  <Lightbulb size={16} color="#38BDF8" style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <span><strong style={{ color: '#38BDF8' }}>Evaluation Feedback:</strong> {r.feedback}</span>
+                <p style={{ fontSize: '0.92rem', color: '#D4D4D8', margin: '0 0 12px 0', lineHeight: '1.6', display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
+                  <Lightbulb size={16} color="#10B981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <span><strong style={{ color: '#10B981' }}>Evaluation Feedback:</strong> {r.feedback}</span>
                 </p>
 
                 {r.matchedKeywords?.length > 0 && (
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center', marginTop: '10px' }}>
-                    <span style={{ fontSize: '0.8rem', color: '#38BDF8', fontWeight: 700 }}>Keywords Hit:</span>
+                    <span style={{ fontSize: '0.8rem', color: '#10B981', fontWeight: 700 }}>Keywords Hit:</span>
                     {r.matchedKeywords.map((kw, ki) => (
-                      <span key={ki} style={{ background: 'rgba(37, 99, 235, 0.16)', color: '#CBD5E1', border: '1px solid rgba(56, 189, 248, 0.25)', padding: '3px 10px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 600 }}>
+                      <span key={ki} style={{ background: 'rgba(5, 150, 105, 0.16)', color: '#D4D4D8', border: '1px solid rgba(16, 185, 129, 0.25)', padding: '3px 10px', borderRadius: '8px', fontSize: '0.78rem', fontWeight: 600 }}>
                         {kw}
                       </span>
                     ))}

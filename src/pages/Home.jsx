@@ -84,11 +84,11 @@ const SUITE_FEATURES = [
 
 const Home = () => {
   return (
-    <div className="home-page" style={{ color: '#F8FAFC' }}>
-      {/* Hero Section */}
+    <div className="home-page" style={{ color: '#FAFAFA' }}>
+      {/* Hero Section - Charcoal + Emerald */}
       <section style={{
         padding: '72px 8% 80px',
-        background: 'radial-gradient(circle 750px at 85% 35%, rgba(37, 99, 235, 0.16) 0%, transparent 68%), linear-gradient(180deg, #112038 0%, #0B172B 100%)',
+        background: 'radial-gradient(circle 750px at 85% 35%, rgba(16, 185, 129, 0.09) 0%, transparent 68%), linear-gradient(180deg, #16171B 0%, #111214 100%)',
         marginBottom: '60px',
         display: 'flex',
         alignItems: 'center',
@@ -97,7 +97,7 @@ const Home = () => {
         gap: '40px',
         position: 'relative',
         overflow: 'hidden',
-        borderBottom: '1px solid rgba(148, 163, 184, 0.16)'
+        borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
       }}>
         <div style={{ flex: '1 1 520px', maxWidth: '660px', zIndex: 1 }}>
           <div className="pro-badge">
@@ -107,7 +107,7 @@ const Home = () => {
 
           <h1 style={{
             fontSize: 'clamp(2.6rem, 4.8vw, 4rem)',
-            color: '#F8FAFC',
+            color: '#FAFAFA',
             lineHeight: '1.14',
             fontWeight: 800,
             marginBottom: '20px',
@@ -118,7 +118,7 @@ const Home = () => {
 
           <p style={{
             fontSize: 'clamp(1.02rem, 1.6vw, 1.18rem)',
-            color: '#CBD5E1',
+            color: '#D4D4D8',
             lineHeight: '1.68',
             marginBottom: '34px',
             maxWidth: '600px'
@@ -161,8 +161,8 @@ const Home = () => {
               height: 'auto',
               objectFit: 'contain',
               borderRadius: '14px',
-              border: '1px solid rgba(148, 163, 184, 0.2)',
-              boxShadow: '0 20px 48px rgba(5, 11, 24, 0.65)'
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              boxShadow: '0 20px 48px rgba(0, 0, 0, 0.65)'
             }}
           />
         </div>
@@ -181,7 +181,7 @@ const Home = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              color: '#38BDF8',
+              color: '#10B981',
               fontWeight: 700,
               letterSpacing: '0.8px',
               textTransform: 'uppercase',
@@ -190,10 +190,10 @@ const Home = () => {
               <Layers size={14} />
               About Platform
             </span>
-            <h2 style={{ fontSize: '2.1rem', color: '#F8FAFC', margin: '10px 0 16px', fontWeight: 800 }}>
+            <h2 style={{ fontSize: '2.1rem', color: '#FAFAFA', margin: '10px 0 16px', fontWeight: 800 }}>
               Smart Career Development System
             </h2>
-            <p style={{ fontSize: '1.03rem', color: '#CBD5E1', lineHeight: '1.75' }}>
+            <p style={{ fontSize: '1.03rem', color: '#D4D4D8', lineHeight: '1.75' }}>
               Smart Career Coach unifies the full job-search workflow into one clean workspace. Built for developers, students, and engineers, the platform connects ATS resume scoring, STAR bullet optimization, voice-enabled mock interviews, GitHub developer portfolios, transition roadmaps, and job application tracking.
             </p>
           </div>
@@ -204,21 +204,21 @@ const Home = () => {
               style={{
                 maxWidth: '100%',
                 borderRadius: '14px',
-                border: '1px solid rgba(148, 163, 184, 0.22)',
-                boxShadow: '0 12px 30px rgba(5, 11, 24, 0.5)'
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                boxShadow: '0 12px 30px rgba(0, 0, 0, 0.5)'
               }}
             />
           </div>
         </div>
       </section>
 
-      {/* Feature Cards Grid - Unified 4-Color System */}
+      {/* Feature Cards Grid */}
       <section id="features-suite" style={{ maxWidth: '1240px', margin: '0 auto 70px', padding: '0 24px', scrollMarginTop: '100px' }}>
         <div style={{ textAlign: 'center', marginBottom: '42px' }}>
-          <span style={{ color: '#38BDF8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.82rem' }}>
+          <span style={{ color: '#10B981', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.82rem' }}>
             Platform Suite
           </span>
-          <h2 style={{ fontSize: '2.25rem', color: '#F8FAFC', marginTop: '8px', fontWeight: 800 }}>
+          <h2 style={{ fontSize: '2.25rem', color: '#FAFAFA', marginTop: '8px', fontWeight: 800 }}>
             Everything You Need to Land Top Tech Roles
           </h2>
         </div>
@@ -232,7 +232,7 @@ const Home = () => {
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                borderTop: '3px solid #2563EB',
+                borderTop: '3px solid #059669',
                 padding: '28px'
               }}
             >
@@ -242,9 +242,9 @@ const Home = () => {
                     width: '42px',
                     height: '42px',
                     borderRadius: '10px',
-                    background: 'rgba(37, 99, 235, 0.16)',
-                    border: '1px solid rgba(56, 189, 248, 0.28)',
-                    color: '#38BDF8',
+                    background: 'rgba(16, 185, 129, 0.14)',
+                    border: '1px solid rgba(16, 185, 129, 0.28)',
+                    color: '#10B981',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'
@@ -252,9 +252,9 @@ const Home = () => {
                     <Icon size={20} />
                   </div>
                   <span style={{
-                    background: 'rgba(37, 99, 235, 0.14)',
-                    color: '#38BDF8',
-                    border: '1px solid rgba(56, 189, 248, 0.25)',
+                    background: 'rgba(16, 185, 129, 0.12)',
+                    color: '#10B981',
+                    border: '1px solid rgba(16, 185, 129, 0.25)',
                     padding: '4px 12px',
                     borderRadius: '16px',
                     fontSize: '0.78rem',
@@ -264,8 +264,8 @@ const Home = () => {
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: '1.35rem', margin: '0 0 10px', color: '#F8FAFC', fontWeight: 700 }}>{title}</h3>
-                <p style={{ color: '#94A3B8', lineHeight: '1.65', marginBottom: '22px', fontSize: '0.95rem' }}>
+                <h3 style={{ fontSize: '1.35rem', margin: '0 0 10px', color: '#FAFAFA', fontWeight: 700 }}>{title}</h3>
+                <p style={{ color: '#A1A1AA', lineHeight: '1.65', marginBottom: '22px', fontSize: '0.95rem' }}>
                   {desc}
                 </p>
               </div>

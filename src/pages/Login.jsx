@@ -71,17 +71,16 @@ const Login = () => {
       padding: '40px 20px'
     }}>
       <div style={{
-        background: 'rgba(23, 40, 63, 0.94)',
-        borderRadius: '24px',
-        border: '1px solid rgba(55, 213, 255, 0.22)',
-        boxShadow: '0 20px 50px rgba(11, 23, 43, 0.7), 0 0 30px rgba(22, 139, 255, 0.2)',
+        background: '#18191D',
+        borderRadius: '18px',
+        border: '1px solid rgba(255, 255, 255, 0.12)',
+        boxShadow: '0 20px 50px rgba(0, 0, 0, 0.65)',
         width: '820px',
         maxWidth: '100%',
         minHeight: '490px',
         display: 'flex',
         overflow: 'hidden',
-        position: 'relative',
-        backdropFilter: 'blur(16px)'
+        position: 'relative'
       }}>
         {/* Sign In Form */}
         <div style={{
@@ -92,12 +91,12 @@ const Login = () => {
           justifyContent: 'center',
           transition: 'all 0.4s ease'
         }}>
-          <h2 style={{ fontSize: '2rem', color: '#ffffff', marginBottom: '8px', fontWeight: 800 }}>Sign In</h2>
-          <p style={{ color: '#cbd5e1', fontSize: '0.92rem', marginBottom: '25px' }}>Access your Smart Career AI account</p>
+          <h2 style={{ fontSize: '2rem', color: '#FAFAFA', marginBottom: '8px', fontWeight: 800 }}>Sign In</h2>
+          <p style={{ color: '#A1A1AA', fontSize: '0.92rem', marginBottom: '25px' }}>Access your Smart Career account</p>
 
           <form onSubmit={handleLoginSubmit}>
             <div style={{ marginBottom: '16px' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Email Address</label>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Email Address</label>
               <input
                 type="email"
                 required
@@ -108,7 +107,7 @@ const Login = () => {
             </div>
 
             <div style={{ marginBottom: '22px' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Password</label>
+              <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Password</label>
               <input
                 type="password"
                 required
@@ -132,21 +131,21 @@ const Login = () => {
         {/* Panel Banner */}
         <div style={{
           width: '50%',
-          background: 'linear-gradient(135deg, #0B172B 0%, #132238 100%)',
-          color: '#F8FAFC',
+          background: '#111214',
+          color: '#FAFAFA',
           padding: '45px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
           alignItems: 'center',
           textAlign: 'center',
-          borderLeft: '1px solid rgba(148, 163, 184, 0.18)'
+          borderLeft: '1px solid rgba(255, 255, 255, 0.1)'
         }}>
           <img src="/logo.png" alt="Emblem" style={{ width: '65px', height: '65px', marginBottom: '18px' }} />
           {!isRightPanelActive ? (
             <>
-              <h2 style={{ fontSize: '1.75rem', marginBottom: '10px', color: '#F8FAFC', fontWeight: 800 }}>New to Platform?</h2>
-              <p style={{ color: '#CBD5E1', fontSize: '0.92rem', marginBottom: '25px', lineHeight: '1.6' }}>
+              <h2 style={{ fontSize: '1.75rem', marginBottom: '10px', color: '#FAFAFA', fontWeight: 800 }}>New to Platform?</h2>
+              <p style={{ color: '#A1A1AA', fontSize: '0.92rem', marginBottom: '25px', lineHeight: '1.6' }}>
                 Join to unlock ATS scoring, voice mock interviews, 1-click GitHub portfolio hosting, and job tracking.
               </p>
               <button
@@ -159,8 +158,8 @@ const Login = () => {
             </>
           ) : (
             <>
-              <h2 style={{ fontSize: '1.75rem', marginBottom: '10px', color: '#F8FAFC', fontWeight: 800 }}>Welcome Back</h2>
-              <p style={{ color: '#CBD5E1', fontSize: '0.92rem', marginBottom: '25px', lineHeight: '1.6' }}>
+              <h2 style={{ fontSize: '1.75rem', marginBottom: '10px', color: '#FAFAFA', fontWeight: 800 }}>Welcome Back</h2>
+              <p style={{ color: '#A1A1AA', fontSize: '0.92rem', marginBottom: '25px', lineHeight: '1.6' }}>
                 Already registered? Sign in to access your interview scorecards and career roadmap.
               </p>
               <button
@@ -182,19 +181,19 @@ const Login = () => {
             left: 0,
             width: '50%',
             height: '100%',
-            background: 'rgba(23, 40, 63, 0.98)',
+            background: '#18191D',
             padding: '45px',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
             zIndex: 10
           }}>
-            <h2 style={{ fontSize: '2rem', color: '#ffffff', marginBottom: '8px', fontWeight: 800 }}>Create Account</h2>
-            <p style={{ color: '#cbd5e1', fontSize: '0.92rem', marginBottom: '25px' }}>Enter your details to register</p>
+            <h2 style={{ fontSize: '2rem', color: '#FAFAFA', marginBottom: '8px', fontWeight: 800 }}>Create Account</h2>
+            <p style={{ color: '#A1A1AA', fontSize: '0.92rem', marginBottom: '25px' }}>Enter your details to register</p>
 
             <form onSubmit={handleRegisterSubmit}>
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Full Name</label>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Full Name</label>
                 <input
                   type="text"
                   required
@@ -205,7 +204,7 @@ const Login = () => {
               </div>
 
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Email Address</label>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Email Address</label>
                 <input
                   type="email"
                   required
@@ -216,7 +215,7 @@ const Login = () => {
               </div>
 
               <div style={{ marginBottom: '22px' }}>
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '6px' }}>Create Password</label>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '6px' }}>Create Password</label>
                 <input
                   type="password"
                   required

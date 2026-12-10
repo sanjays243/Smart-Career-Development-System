@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="footer-grid">
         <div>
           <h3>Smart Career Coach</h3>
-          <p style={{ fontSize: '0.9rem', color: '#94A3B8', lineHeight: '1.65' }}>
+          <p style={{ fontSize: '0.9rem', color: '#A1A1AA', lineHeight: '1.65' }}>
             Empowering job seekers and software engineers with ATS resume analysis, live resume building, voice mock interviews, and portfolio hosting.
           </p>
         </div>
@@ -40,15 +40,15 @@ const Footer = () => {
           <h3>Contact</h3>
           <ul>
             <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Mail size={15} color="#38BDF8" />
+              <Mail size={15} color="#10B981" />
               <span>support@smartcareer.com</span>
             </li>
             <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Phone size={15} color="#38BDF8" />
+              <Phone size={15} color="#10B981" />
               <span>+1 (800) 555-SMART</span>
             </li>
             <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <MapPin size={15} color="#38BDF8" />
+              <MapPin size={15} color="#10B981" />
               <span>Tech Park, Innovation Hub</span>
             </li>
           </ul>
